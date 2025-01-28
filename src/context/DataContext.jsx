@@ -1,0 +1,40 @@
+import { createContext, useState } from "react";
+
+
+
+
+
+const DataContext = createContext({})
+
+export const DataProvider = ({ children }) => {
+    //Тук се създава всичко,което ще се използва в компонентите
+    const [cart, setCart] = useState([])
+
+
+
+
+    return (
+        <DataContext.Provider value={{
+            //Тук слагаме всичко,което ще се използва от компонентите
+            cart, setCart
+        }}>
+            {children}
+        </DataContext.Provider>
+
+    )
+}
+
+export default DataContext
+
+/*
+         Използване на провайдъра
+    import { useContext } from "react";
+    import DataContext from '../../context/DataContext';
+    const {cart} = useContext(DataContext)
+
+      
+         работен имейл
+  email :  reactFood.store@gmail.com
+  pass: reactFood.store25
+
+*/
