@@ -10,7 +10,7 @@ function App() {
 
 
   return (
-    <main>
+    <>
       <Nav />
 
       <DataProvider>
@@ -20,7 +20,7 @@ function App() {
       </DataProvider>
 
 
-    </main>
+    </>
   )
 }
 

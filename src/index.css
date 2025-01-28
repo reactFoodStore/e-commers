@@ -2,5 +2,5 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-size: clamp(10px, 3vw, 16px);
+  font-size: clamp(12px, 3vw, 20px);
 }

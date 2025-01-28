@@ -1,13 +1,14 @@
 import React from 'react';
+import '@/Styles/nav.css';
 
 const Nav = () => {
 
 
     
   return (
-    <div>
-      <nav>Navbar</nav>
-    </div>
+    <nav>
+      Navbar
+    </nav>
   );
 }
 
