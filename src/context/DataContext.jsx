@@ -37,4 +37,8 @@ export default DataContext
   email :  reactFood.store@gmail.com
   pass: reactFood.store25
 
+             GitHub
+        reactFoodStore
+        pass: reactFood.store25
+
 */
