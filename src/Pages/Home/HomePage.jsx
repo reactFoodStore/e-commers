@@ -1,7 +1,7 @@
 import React from 'react';
 import { useContext } from "react";
 import DataContext from '@/context/DataContext';
-import '../../Styles/homePage.css'
+import '@/Styles/homePage.css'
 
 const HomePage = () => {
     const { cart } = useContext(DataContext)
