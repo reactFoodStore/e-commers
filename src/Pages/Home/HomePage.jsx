@@ -5,13 +5,13 @@ import '@/Styles/HomePage.css'
 
 const HomePage = () => {
     const { cart } = useContext(DataContext)
-   
+
 
 
     return (
-        <div>
-            Home
-        </div>
+        <main>
+         <h1>Home page</h1>
+        </main>
     );
 }
 
