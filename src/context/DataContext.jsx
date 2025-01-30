@@ -1,4 +1,5 @@
 import { createContext, useState } from "react";
+import products from "../Products/product";
 
 
 
@@ -16,7 +17,7 @@ export const DataProvider = ({ children }) => {
     return (
         <DataContext.Provider value={{
             //Тук слагаме всичко,което ще се използва от компонентите
-            cart, setCart
+            cart, setCart, products
         }}>
             {children}
         </DataContext.Provider>
