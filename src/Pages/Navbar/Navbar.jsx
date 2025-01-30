@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import "@/Styles/nav.css";
 
 const Navbar = () => {
@@ -34,12 +35,10 @@ const Navbar = () => {
 
         {/* Навигационни линкове */}
         <ul className={`nav-links ${menuOpen ? "active" : ""}`}>
-          <li><a href="#" onClick={closeMenu}>About</a></li>
-          <li><a href="#">Portfolio</a></li>
-          <li><a href="#">Services</a></li>
-          <li><a href="#">Contact</a></li>
-          <li> <input type="search" placeholder="Search"/></li>
-         
+          <li><Link to='/' onClick={closeMenu}>About</Link></li>
+          <li><Link to='/' onClick={closeMenu}>Contact</Link></li>
+          <li><Link to='/' onClick={closeMenu}>Something else</Link></li>
+          <li> <input type="search" placeholder="Search" /></li>
         </ul>
 
         <div>
