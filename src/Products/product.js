@@ -1,5 +1,7 @@
 import { bosch } from "./BOSCH/bosch"
 import { eukanuba } from "./EUCANUBA/eukanuba"
+import { royalCanin } from "./ROYAL CANIN/royalCanin"
+import { wolfOfWilderness } from "./WOLF OF WILDERNESS/wolfOfWilderness"
 
 
 const products = [
@@ -14,11 +16,11 @@ const products = [
     },
     {
         name: "ROYAL CANIN",
-        types: [1, 2, 3, 4, 5]
+        types: royalCanin
     },
     {
         name: "WOLF OF WILDERNESS",
-        types: [1, 2, 3, 4, 5]
+        types: wolfOfWilderness
     }
 ]
 
