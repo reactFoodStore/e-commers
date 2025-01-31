@@ -12,9 +12,11 @@ const HomePage = () => {
     return (
         <main>
             <h1>Home page</h1>
-            {products.map((item, i) =>
-            <button key={i}>{item.name}</button>
-            )}
+            <div style={{ display: 'flex', justifyContent: 'space-around', margin: '3em', flexWrap: 'wrap', gap: '0.6em' }}>
+                {products.map((item, i) =>
+                    <button key={i}>{item.name}</button>
+                )}
+            </div>
             <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis accusantium eius architecto repudiandae consequatur, molestiae ut! Reprehenderit, facere cupiditate. Dicta voluptates neque odio cupiditate eius assumenda asperiores nisi laboriosam debitis!</p>
             <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis accusantium eius architecto repudiandae consequatur, molestiae ut! Reprehenderit, facere cupiditate. Dicta voluptates neque odio cupiditate eius assumenda asperiores nisi laboriosam debitis!</p>
             <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis accusantium eius architecto repudiandae consequatur, molestiae ut! Reprehenderit, facere cupiditate. Dicta voluptates neque odio cupiditate eius assumenda asperiores nisi laboriosam debitis!</p>

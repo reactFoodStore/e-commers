@@ -7,6 +7,8 @@ import pic2 from './pic2.jpg'
 export const adultFishPotato = {
     id: generatorID(),
 
+    inStock: true,
+
     name: 'Adult with Fish & Potato Dry Dog Food',
 
     img: frontPic,

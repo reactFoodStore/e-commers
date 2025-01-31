@@ -1,4 +1,5 @@
 import { bosch } from "./BOSCH/bosch"
+import { eukanuba } from "./EUCANUBA/eukanuba"
 
 
 const products = [
@@ -9,7 +10,7 @@ const products = [
     },
     {
         name: "EUCANUBA",
-        types: [1, 2, 3, 4, 5, 6, 7]
+        types: eukanuba
     },
     {
         name: "ROYAL CANIN",
