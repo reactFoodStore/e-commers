@@ -5,8 +5,7 @@ import '@/Styles/homePage.css'
 
 const HomePage = () => {
     const { products } = useContext(DataContext)
-
-    console.log(products);
+    //console.log(products);
 
 
     return (

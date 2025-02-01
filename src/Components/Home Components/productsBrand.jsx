@@ -11,7 +11,7 @@ const ProductsBrand = () => {
     return (
         <ul className="ul-name-of-product">
             {products.map((item, i) =>
-                <li key={i}><Link to='/'>{item.name}</Link></li>
+                <li key={i}><Link to={`/${item.name}`}>{item.name}</Link></li>
             )}
         </ul>
     );

@@ -23,7 +23,7 @@ const Navbar = () => {
     <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
       <div className="container">
         <div className="logo">
-          <a href="/">Your Logo</a>
+          <Link to='/' onClick={closeMenu}>Zoo Store</Link>
         </div>
 
         {/* Хамбургер бутон */}
