@@ -2,18 +2,18 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  
+
 }
 
-body{
-  padding-top: 4em;
+body {
+  padding-top: 3em;
 }
 
-html{
-  font-size: clamp(12px, 2.9vw, 20px);
+html {
+  font-size: clamp(12px, 2.9vw, 18px);
 }
 
-button, a{
+button,
+a {
   cursor: pointer;
 }
-

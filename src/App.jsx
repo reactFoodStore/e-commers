@@ -2,12 +2,12 @@ import { Route, Routes } from 'react-router-dom';
 import { DataProvider } from '@/context/DataContext';
 import './App.css';
 import HomePage from '@/Pages/Home/HomePage';
-import Navbar from '@/Pages/Navbar/Navbar';  // Импортирай новия Navbar
+import Navbar from '@/Pages/Navbar/Navbar';  
 
 function App() {
   return (
     <main className='app-container'>
-      <Navbar />  {/* Използвай новия Navbar */}
+      <Navbar />  
 
       <DataProvider>
         <Routes>

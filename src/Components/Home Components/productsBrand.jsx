@@ -4,7 +4,7 @@ import '@/Styles/homePage.css';
 import { Link } from "react-router-dom";
 
 
-const ProductsName = () => {
+const ProductsBrand = () => {
 
     const { products } = useContext(DataContext)
 
@@ -17,4 +17,4 @@ const ProductsName = () => {
     );
 }
 
-export default ProductsName;
+export default ProductsBrand;

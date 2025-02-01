@@ -1,13 +1,14 @@
-/* productsName Component */
+/* productsBrand Component */
 .ul-name-of-product {
     display: flex;
     width: 100%;
-    max-width: 1200px;
+    padding: 0.5em;
     margin: 1em auto;
     justify-content: space-around;
     gap: 1em;
     list-style: none;
     flex-wrap: wrap;
+    background-color: rgb(241, 241, 241);
 }
 
 .ul-name-of-product a {
