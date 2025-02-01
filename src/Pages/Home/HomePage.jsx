@@ -9,32 +9,14 @@ const HomePage = () => {
 
 
     return (
-        <main>
-    
+        <main className="home-page-container">
+
             <ProductsBrand />
 
+            <h2>Home Page</h2>
 
 
 
-            
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis accusantium eius architecto repudiandae consequatur, molestiae ut! Reprehenderit, facere cupiditate. Dicta voluptates neque odio cupiditate eius assumenda asperiores nisi laboriosam debitis!</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis accusantium eius architecto repudiandae consequatur, molestiae ut! Reprehenderit, facere cupiditate. Dicta voluptates neque odio cupiditate eius assumenda asperiores nisi laboriosam debitis!</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis accusantium eius architecto repudiandae consequatur, molestiae ut! Reprehenderit, facere cupiditate. Dicta voluptates neque odio cupiditate eius assumenda asperiores nisi laboriosam debitis!</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis accusantium eius architecto repudiandae consequatur, molestiae ut! Reprehenderit, facere cupiditate. Dicta voluptates neque odio cupiditate eius assumenda asperiores nisi laboriosam debitis!</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis accusantium eius architecto repudiandae consequatur, molestiae ut! Reprehenderit, facere cupiditate. Dicta voluptates neque odio cupiditate eius assumenda asperiores nisi laboriosam debitis!</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis accusantium eius architecto repudiandae consequatur, molestiae ut! Reprehenderit, facere cupiditate. Dicta voluptates neque odio cupiditate eius assumenda asperiores nisi laboriosam debitis!</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis accusantium eius architecto repudiandae consequatur, molestiae ut! Reprehenderit, facere cupiditate. Dicta voluptates neque odio cupiditate eius assumenda asperiores nisi laboriosam debitis!</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis accusantium eius architecto repudiandae consequatur, molestiae ut! Reprehenderit, facere cupiditate. Dicta voluptates neque odio cupiditate eius assumenda asperiores nisi laboriosam debitis!</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis accusantium eius architecto repudiandae consequatur, molestiae ut! Reprehenderit, facere cupiditate. Dicta voluptates neque odio cupiditate eius assumenda asperiores nisi laboriosam debitis!</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis accusantium eius architecto repudiandae consequatur, molestiae ut! Reprehenderit, facere cupiditate. Dicta voluptates neque odio cupiditate eius assumenda asperiores nisi laboriosam debitis!</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis accusantium eius architecto repudiandae consequatur, molestiae ut! Reprehenderit, facere cupiditate. Dicta voluptates neque odio cupiditate eius assumenda asperiores nisi laboriosam debitis!</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis accusantium eius architecto repudiandae consequatur, molestiae ut! Reprehenderit, facere cupiditate. Dicta voluptates neque odio cupiditate eius assumenda asperiores nisi laboriosam debitis!</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis accusantium eius architecto repudiandae consequatur, molestiae ut! Reprehenderit, facere cupiditate. Dicta voluptates neque odio cupiditate eius assumenda asperiores nisi laboriosam debitis!</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis accusantium eius architecto repudiandae consequatur, molestiae ut! Reprehenderit, facere cupiditate. Dicta voluptates neque odio cupiditate eius assumenda asperiores nisi laboriosam debitis!</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis accusantium eius architecto repudiandae consequatur, molestiae ut! Reprehenderit, facere cupiditate. Dicta voluptates neque odio cupiditate eius assumenda asperiores nisi laboriosam debitis!</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis accusantium eius architecto repudiandae consequatur, molestiae ut! Reprehenderit, facere cupiditate. Dicta voluptates neque odio cupiditate eius assumenda asperiores nisi laboriosam debitis!</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis accusantium eius architecto repudiandae consequatur, molestiae ut! Reprehenderit, facere cupiditate. Dicta voluptates neque odio cupiditate eius assumenda asperiores nisi laboriosam debitis!</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reiciendis accusantium eius architecto repudiandae consequatur, molestiae ut! Reprehenderit, facere cupiditate. Dicta voluptates neque odio cupiditate eius assumenda asperiores nisi laboriosam debitis!</p>
         </main>
     );
 }

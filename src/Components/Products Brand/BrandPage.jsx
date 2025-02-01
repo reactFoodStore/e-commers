@@ -17,10 +17,13 @@ const BrandPage = () => {
             <ProductsBrand />
             <main className='brand-page-container'>
 
-                <h2>{productBrand.name}</h2>
+                {models.map((product, i) =>
+                    <div key={i} className='product-title'>
+                        <img src={product.img} alt="" />
+                        <p>{product.name}</p>
+                    </div>
+                )}
 
-
-               
             </main>
         </>
 
