@@ -18,9 +18,18 @@ const BrandPage = () => {
             <main className='brand-page-container'>
 
                 {models.map((product, i) =>
-                    <div key={i} className='product-title'>
+                    <div key={i} className='product-short-description'>
                         <img src={product.img} alt="" />
-                        <p>{product.name}</p>
+                        <section>
+                            <p>{product.name}</p>
+                            <kbd>Price: &pound;<b>{product.choiceItem[0].price}</b> </kbd>
+
+                            {product.inStock ?
+                                <span className='in-stock'>In Stock ✔</span>
+                                :
+                                <span className='oth-of-order'>Out of stock ✖</span>
+                            }
+                        </section>
                     </div>
                 )}
 
