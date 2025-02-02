@@ -10,7 +10,7 @@ const BrandPage = () => {
     const { brand } = useParams(); //Извлича id от url (http://localhost:3000/products/productPage/1)-в случая 1
     const productBrand = products.find(product => product.name == brand)
     const models = productBrand.types
-    console.log(models);
+    
 
     return (
         <>

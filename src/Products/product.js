@@ -1,26 +1,35 @@
-import { bosch } from "./BOSCH/bosch"
-import { eukanuba } from "./EUCANUBA/eukanuba"
-import { royalCanin } from "./ROYAL CANIN/royalCanin"
-import { wolfOfWilderness } from "./WOLF OF WILDERNESS/wolfOfWilderness"
+import { bosch } from "./BOSCH/bosch";
+import { eukanuba } from "./EUCANUBA/eukanuba";
+import { royalCanin } from "./ROYAL CANIN/royalCanin";
+import { wolfOfWilderness } from "./WOLF OF WILDERNESS/wolfOfWilderness";
+import logoBosch from "../assets/Logo's/Bosch.jpg";
+import logoEucanuba from "../assets/Logo's/eukanuba.jpg";
+import logoRoyal from "../assets/Logo's/royalCanin.jpg";
+import logoWolf from "../assets/Logo's/wolf.jpg"
 
 
 const products = [
     {
         name: "BOSCH",
-        types: bosch
+        types: bosch,
+        logo: logoBosch
 
     },
     {
         name: "EUCANUBA",
-        types: eukanuba
+        types: eukanuba,
+        logo: logoEucanuba
+        
     },
     {
         name: "ROYAL CANIN",
-        types: royalCanin
+        types: royalCanin,
+        logo: logoRoyal
     },
     {
         name: "WOLF OF WILDERNESS",
-        types: wolfOfWilderness
+        types: wolfOfWilderness,
+        logo: logoWolf
     }
 ]
 

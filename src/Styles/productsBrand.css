@@ -1,0 +1,108 @@
+.ul-name-of-product {
+    display: flex;
+    width: 100vw;
+    padding: 0.5em;
+    margin: 1em auto;
+    justify-content: space-around;
+    gap: 1em;
+    list-style: none;
+    flex-wrap: wrap;
+    background-color: rgb(252, 245, 245);
+    position: relative;
+}
+
+.ul-name-of-product a {
+    text-decoration: none;
+    font-size: 0.65em;
+    font-style: italic;
+    font-family: Arial, Helvetica, sans-serif;
+    letter-spacing: 1px;
+    color: rgb(104, 104, 104);
+}
+
+.ul-name-of-product li:hover {
+    scale: 1.1;
+    transition: 0.3s;
+}
+
+.after-div-brand {
+    color: rgb(92, 99, 105);
+    background-color: rgba(239, 240, 241, 0.897);
+    width: 100%;
+    text-align: center;
+    position: fixed;
+    font-size: 1.3em;
+    text-decoration: underline;
+    padding: 0.5em;
+    top: 3em;
+    display: none;
+}
+
+.hidden-brand {
+    background-color: rgb(223, 223, 223);
+    width: 100%;
+    height: auto;
+    display: flex;
+    gap: 1em;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    list-style: none;
+    position: fixed;
+    top: 6.3em;
+    bottom: 0;
+    z-index: 1;
+    transition: 0.3s;
+    margin-left: -100%;
+    overflow: auto;
+}
+
+.active {
+    margin: 0;
+    
+}
+
+.hidden-brand li {
+    border: 3px solid gray;
+    border-radius: 1em;
+    overflow: hidden;
+
+}
+
+.hidden-brand li a{}
+
+
+@media (max-width:600px) {
+    .ul-name-of-product li {
+        font-size: 1.3em;
+    }
+}
+
+
+@media (max-width:496px) {
+    .ul-name-of-product {
+        width: 100%;
+    }
+}
+
+@media (max-width:428px) {
+
+    .ul-name-of-product {
+        padding: 1.1em;
+    }
+
+    .ul-name-of-product li {
+        display: none;
+
+    }
+
+    .after-div-brand {
+        display: block;
+    }
+}
+
+@media (max-width:326px) {
+    .active li img{
+        width: 6em;
+    }
+}
