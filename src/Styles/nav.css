@@ -11,7 +11,7 @@
     display: flex;
     align-items: center;
     transition: background-color 0.2s ease-in-out;
-    z-index: 10;
+    z-index: 15;
     background: linear-gradient(to left, rgba(191, 148, 202, 0.938), rgb(135, 185, 18));
 
 }
@@ -163,6 +163,7 @@
         justify-content: space-around;
         overflow: hidden;
         transition: height 0.3s ease-in-out;
+    
     }
 
     .nav-links.active {

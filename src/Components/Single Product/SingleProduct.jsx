@@ -6,6 +6,7 @@ import ProductsBrand from '../Home Components/productsBrand';
 import '@/Styles/singleProduct.css'
 import "react-image-gallery/styles/css/image-gallery.css";
 import ImageGallery from "react-image-gallery";
+import StarRatings from 'react-star-ratings';
 
 const SingleProduct = () => {
 
@@ -22,6 +23,8 @@ const SingleProduct = () => {
 
     }));
 
+ 
+
     return (
         <main className='single-product-content'>
 
@@ -29,11 +32,32 @@ const SingleProduct = () => {
 
                 <ImageGallery items={images} />
 
-                <div className='header-right-section'>
+                <section className='header-right-section'>
                     <h2>{product.name}</h2>
-                    <p>{product.title}</p>
-                </div>
+                    <div>
+                        <StarRatings
+                            rating={4.2}
+                            starRatedColor="darkorange"
+                            numberOfStars={5}
+                            name='rating'
+                            starDimension="1.3em"
+                            starSpacing="2px"
+                        //changeRating
+                        />
+                        <span>(2)</span>
+                    </div>
+                    <p>{product.title}...</p>
 
+                    <div className='product-price-section'>
+                        <h4>Price: &pound;</h4>
+
+                    </div>
+
+
+                </section>
+
+
+               
             </header>
 
             <main className='main'>

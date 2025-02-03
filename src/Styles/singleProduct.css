@@ -16,50 +16,94 @@
 }
 
 .image-gallery {
-    width: 20em;
+    max-width: 25em;
 }
 
 .image-gallery-svg {
     max-width: 2em;
     margin: 1em;
+    z-index: 1;
 }
-
-/* За нормален изглед */
-.image-gallery-image {}
 
 .image-gallery-content.fullscreen .image-gallery-image {
     height: 90vh;
 }
 
-.image-gallery-thumbnails {
-    height: auto;
-}
-
-
 
 .image-gallery-thumbnails-container button {
     max-width: 4em;
-    /*display: none;*/
 }
 
+
+
+/*   header right section*/
 .header-right-section {
     flex: 1 1;
     display: flex;
     min-width: 40%;
     flex-direction: column;
-    align-items: center;
+
 }
+
+.header-right-section h2 {
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.star-ratings {
+    margin-top: 0.5em;
+}
+
+.header-right-section span {
+    color: rgb(139, 139, 139);
+    margin-left: 0.3em;
+    font-family: 'Times New Roman', Times, serif;
+}
+
 
 .header-right-section p {
     margin-top: 0.5em;
     max-width: 66ch;
-    color: grey;
+    color: rgb(143, 143, 143);
     font-size: 0.9em;
+    font-family: Georgia, 'Times New Roman', Times, serif;
 }
 
 
 
 
+/* product price-section */
+
+.product-price-section {
+    margin-top: 2em;
+}
+
+
+
+
+
+
+
+
+
+@media(min-width:1400px) {
+    .header-right-section {
+        margin-left: 10%;
+    }
+}
+
+@media(max-width: 1150px) {
+    .image-gallery {
+        max-width: 17em;
+    }
+}
+
+
+
+@media(max-width: 650px) {
+    .image-gallery {
+        max-width: 22em;
+    }
+}
 
 @media(max-width: 450px) {
     .image-gallery-thumbnails-container button {
