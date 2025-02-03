@@ -4,23 +4,52 @@ import { useContext } from "react";
 import DataContext from '@/context/DataContext';
 import ProductsBrand from '../Home Components/productsBrand';
 import '@/Styles/singleProduct.css'
+import "react-image-gallery/styles/css/image-gallery.css";
+import ImageGallery from "react-image-gallery";
 
 const SingleProduct = () => {
 
-    const { id } = useParams(); 
+    const { id } = useParams();
     const { brand } = useParams();
     const { products } = useContext(DataContext);
     const productBrand = products.find(product => product.name == brand)
     const product = (productBrand.types).find(t => t.id == id)
     console.log(product);
 
+    const images = product.pictures.map((img) => ({
+        original: img,
+        thumbnail: img,
 
+    }));
 
     return (
-        <main>
-           
+        <main className='single-product-content'>
 
-            <h2>{product.name}</h2>
+            <header className='header'>
+
+                <ImageGallery items={images} />
+
+                <div className='header-right-section'>
+                    <h2>{product.name}</h2>
+                    <p>{product.title}</p>
+                </div>
+
+            </header>
+
+            <main className='main'>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    Quibusdam blanditiis a neque,
+                    non sequi dicta illum iure perferendis incidunt
+                    deleniti optio? Corrupti eligendi rem in ea impedit facilis,
+                    repudiandae ipsum.
+                </p>
+            </main>
+
+            <footer className='footer'>
+
+            </footer>
+
+
         </main>
     );
 }
