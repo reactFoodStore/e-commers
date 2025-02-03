@@ -2,17 +2,24 @@ import React from 'react';
 import { useParams } from "react-router-dom"
 import { useContext } from "react";
 import DataContext from '@/context/DataContext';
+import ProductsBrand from '../Home Components/productsBrand';
 
 const SingleProduct = () => {
 
-    const { id } = useParams(); //Извлича id от url (http://localhost:3000/products/productPage/1)-в случая 1
+    const { id } = useParams(); 
+    const { brand } = useParams();
     const { products } = useContext(DataContext);
-    const product = products.find(item => item.types.filter(t => t.id === id))
+    const productBrand = products.find(product => product.name == brand)
+    const product = (productBrand.types).find(t => t.id == id)
     console.log(product);
+
+
 
     return (
         <div>
-            Test
+            <ProductsBrand />
+
+            <h2>{product.name}</h2>
         </div>
     );
 }

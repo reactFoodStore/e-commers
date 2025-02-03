@@ -8,11 +8,9 @@ import '@/Styles/singleBrandPage.css'
 
 const SingleBrandPage = () => {
     const { products } = useContext(DataContext);
-    const { brand } = useParams(); //Извлича id от url (http://localhost:3000/products/productPage/1)-в случая 1
+    const { brand } = useParams(); 
     const productBrand = products.find(product => product.name == brand)
     const models = productBrand.types
-    console.log(products);
-
 
     return (
         <>
@@ -20,7 +18,7 @@ const SingleBrandPage = () => {
             <main className='brand-page-container'>
 
                 {models.map((product, i) =>
-                    <Link to={`/:brand/${product.id}`} key={i} className='product-short-description'>
+                    <Link to={`/${productBrand.name}/${product.id}`} key={i} className='product-short-description'>
                         <img src={product.img} alt="" />
                         <section>
                             <p>{product.name}</p>
