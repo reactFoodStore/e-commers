@@ -39,14 +39,14 @@
 }
 
 .hidden-brand {
-    background-color: rgb(223, 223, 223);
+    background-color: rgb(243, 243, 243);
     width: 100%;
     height: auto;
     display: flex;
     gap: 1em;
     flex-wrap: wrap;
     justify-content: center;
-    align-items: center;
+    align-content: center;
     list-style: none;
     position: fixed;
     top: 6.3em;
@@ -59,17 +59,17 @@
 
 .active {
     margin: 0;
-    
 }
 
-.hidden-brand li {
-    border: 3px solid gray;
-    border-radius: 1em;
+.hidden-brand li a {
     overflow: hidden;
-
 }
 
-.hidden-brand li a{}
+.hidden-brand li img {
+    border: 3px solid rgb(209, 204, 204);
+    border-radius: 50%;
+    width: 8em;
+}
 
 
 @media (max-width:600px) {
@@ -98,11 +98,5 @@
 
     .after-div-brand {
         display: block;
-    }
-}
-
-@media (max-width:326px) {
-    .active li img{
-        width: 6em;
     }
 }

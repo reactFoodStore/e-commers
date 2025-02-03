@@ -176,5 +176,11 @@
     .container :last-child {
         order: -1;
     }
+}
 
+@media (max-height: 400px) {
+    .nav-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
 }

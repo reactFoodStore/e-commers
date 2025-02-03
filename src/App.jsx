@@ -3,7 +3,8 @@ import { DataProvider } from '@/context/DataContext';
 import './App.css';
 import HomePage from '@/Pages/Home/HomePage';
 import Navbar from '@/Pages/Navbar/Navbar';  
-import BrandPage from './Components/Products Brand/BrandPage';
+import SingleBrandPage from './Components/Products Brand/SingleBrandPage';
+import SingleProduct from './Components/Single Product/SingleProduct';
 
 function App() {
   return (
@@ -13,7 +14,8 @@ function App() {
       <DataProvider>
         <Routes>
           <Route path='/' element={<HomePage />} />
-          <Route path='/:brand' element={<BrandPage />} />
+          <Route path='/:brand' element={<SingleBrandPage />} />
+          <Route path='/:brand/:id' element={<SingleProduct />} />
         </Routes>
       </DataProvider>
     </main>

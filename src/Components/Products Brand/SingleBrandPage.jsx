@@ -3,14 +3,16 @@ import { useParams } from "react-router-dom"
 import { useContext } from "react";
 import DataContext from '@/context/DataContext';
 import ProductsBrand from '../Home Components/productsBrand';
-import '@/Styles/brandPage.css'
+import { Link } from "react-router-dom";
+import '@/Styles/singleBrandPage.css'
 
-const BrandPage = () => {
+const SingleBrandPage = () => {
     const { products } = useContext(DataContext);
     const { brand } = useParams(); //Извлича id от url (http://localhost:3000/products/productPage/1)-в случая 1
     const productBrand = products.find(product => product.name == brand)
     const models = productBrand.types
-    
+    console.log(products);
+
 
     return (
         <>
@@ -18,7 +20,7 @@ const BrandPage = () => {
             <main className='brand-page-container'>
 
                 {models.map((product, i) =>
-                    <div key={i} className='product-short-description'>
+                    <Link to={`/:brand/${product.id}`} key={i} className='product-short-description'>
                         <img src={product.img} alt="" />
                         <section>
                             <p>{product.name}</p>
@@ -30,7 +32,7 @@ const BrandPage = () => {
                                 <span className='oth-of-order'>Out of stock ✖</span>
                             }
                         </section>
-                    </div>
+                    </Link>
                 )}
 
             </main>
@@ -39,4 +41,4 @@ const BrandPage = () => {
     );
 }
 
-export default BrandPage;
+export default SingleBrandPage;
