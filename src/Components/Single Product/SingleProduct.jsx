@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom"
 import { useContext } from "react";
 import DataContext from '@/context/DataContext';
 import ProductsBrand from '../Home Components/productsBrand';
+import '@/Styles/singleProduct.css'
 
 const SingleProduct = () => {
 
@@ -16,11 +17,11 @@ const SingleProduct = () => {
 
 
     return (
-        <div>
-            <ProductsBrand />
+        <main>
+           
 
             <h2>{product.name}</h2>
-        </div>
+        </main>
     );
 }
 

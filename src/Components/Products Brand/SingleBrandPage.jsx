@@ -8,33 +8,31 @@ import '@/Styles/singleBrandPage.css'
 
 const SingleBrandPage = () => {
     const { products } = useContext(DataContext);
-    const { brand } = useParams(); 
+    const { brand } = useParams();
     const productBrand = products.find(product => product.name == brand)
     const models = productBrand.types
 
     return (
-        <>
-            <ProductsBrand />
-            <main className='brand-page-container'>
 
-                {models.map((product, i) =>
-                    <Link to={`/${productBrand.name}/${product.id}`} key={i} className='product-short-description'>
-                        <img src={product.img} alt="" />
-                        <section>
-                            <p>{product.name}</p>
-                            <kbd>Price: &pound;<b>{product.choiceItem[0].price}</b> </kbd>
+        <main className='brand-page-container'>
 
-                            {product.inStock ?
-                                <span className='in-stock'>In Stock ✔</span>
-                                :
-                                <span className='oth-of-order'>Out of stock ✖</span>
-                            }
-                        </section>
-                    </Link>
-                )}
+            {models.map((product, i) =>
+                <Link to={`/${productBrand.name}/${product.id}`} key={i} className='product-short-description'>
+                    <img src={product.img} alt="" />
+                    <section>
+                        <p>{product.name}</p>
+                        <kbd>Price: &pound;<b>{product.choiceItem[0].price}</b> </kbd>
 
-            </main>
-        </>
+                        {product.inStock ?
+                            <span className='in-stock'>In Stock ✔</span>
+                            :
+                            <span className='oth-of-order'>Out of stock ✖</span>
+                        }
+                    </section>
+                </Link>
+            )}
+
+        </main>
 
     );
 }

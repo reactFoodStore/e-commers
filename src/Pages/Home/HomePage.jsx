@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import DataContext from '@/context/DataContext';
-import ProductsBrand from "@/Components/Home Components/productsBrand";
+
 import '@/Styles/homePage.css'
 
 const HomePage = () => {
@@ -11,7 +11,7 @@ const HomePage = () => {
     return (
         <main className="home-page-container">
 
-            <ProductsBrand />
+          
 
             <h2>Home Page</h2>
 
