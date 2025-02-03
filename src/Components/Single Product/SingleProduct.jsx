@@ -23,7 +23,7 @@ const SingleProduct = () => {
 
     }));
 
- 
+
 
     return (
         <main className='single-product-content'>
@@ -32,7 +32,7 @@ const SingleProduct = () => {
 
                 <ImageGallery items={images} />
 
-                <section className='header-right-section'>
+                <section className='rating-info-section'>
                     <h2>{product.name}</h2>
                     <div>
                         <StarRatings
@@ -46,18 +46,20 @@ const SingleProduct = () => {
                         />
                         <span>(2)</span>
                     </div>
-                    <p>{product.title}...</p>
 
-                    <div className='product-price-section'>
-                        <h4>Price: &pound;</h4>
-
-                    </div>
-
-
+                    <p className='product-title'>{product.title}...</p>
                 </section>
 
+                <div className='product-price-section'>
+                    <h4>Price: &pound;</h4>
+                  
+                </div>
 
-               
+
+
+
+
+
             </header>
 
             <main className='main'>
@@ -67,12 +69,12 @@ const SingleProduct = () => {
                     deleniti optio? Corrupti eligendi rem in ea impedit facilis,
                     repudiandae ipsum.
                 </p>
+
             </main>
 
             <footer className='footer'>
 
             </footer>
-
 
         </main>
     );
