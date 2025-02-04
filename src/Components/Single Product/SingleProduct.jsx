@@ -31,7 +31,9 @@ const SingleProduct = () => {
     }
 
     useEffect(() => {
-        setTotalPrice(quantity * choicePackage.price)
+        const currPrice = choicePackage.price * 100
+        const result = (quantity * currPrice) / 100
+        setTotalPrice(result)
     }, [choicePackage, quantity])
 
     return (
