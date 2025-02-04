@@ -1,12 +1,12 @@
 //https://www.zooplus.co.uk/shop/dogs/dry_dog_food/wolf_of_wilderness/junior/575042?activeVariant=575042.1
 
 import { generatorID } from "@/Hooks/idGenerator";
-import frontPic from './Wolf of Wilderness Junior Wild Hills - Duck.jpg';
-import pic2 from './Wolf of Wilderness Junior Wild Hills - Duck1.jpg';
-import pic3 from './Wolf of Wilderness Junior Wild Hills - Duck2.jpg';
-import pic4 from './Wolf of Wilderness Junior Wild Hills - Duck3.jpg';
-import pic5 from './Wolf of Wilderness Junior Wild Hills - Duck4.jpg';
-import pic6 from './Wolf of Wilderness Junior Wild Hills - Duck5.jpg';
+import frontPic from './Wolf of Wilderness Junior Wild Hills - Duck.webp';
+import pic2 from './Wolf of Wilderness Junior Wild Hills - Duck1.webp';
+import pic3 from './Wolf of Wilderness Junior Wild Hills - Duck2.webp';
+import pic4 from './Wolf of Wilderness Junior Wild Hills - Duck3.webp';
+import pic5 from './Wolf of Wilderness Junior Wild Hills - Duck4.webp';
+import pic6 from './Wolf of Wilderness Junior Wild Hills - Duck5.webp';
 
 
 export const juniorWildHills = {

@@ -1,13 +1,13 @@
 //https://www.zooplus.co.uk/shop/dogs/dry_dog_food/royal_canin_size/maxi/13416?activeVariant=13416.29
 
 import { generatorID } from "@/Hooks/idGenerator"
-import frontPic from './royal canin.jpg'
-import pic2 from './royal canin 1.jpg'
-import pic3 from './royal canin 2.jpg'
-import pic4 from './royal canin 3.jpg'
-import pic5 from './royal canin 4.jpg'
-import pic6 from './royal canin 5.jpg'
-import pic7 from './royal canin 6.jpg'
+import frontPic from './royal canin.webp'
+import pic2 from './royal canin 1.webp'
+import pic3 from './royal canin 2.webp'
+import pic4 from './royal canin 3.webp'
+import pic5 from './royal canin 4.webp'
+import pic6 from './royal canin 5.webp'
+import pic7 from './royal canin 6.webp'
 
 
 export const maxiAdult = {

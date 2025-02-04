@@ -1,11 +1,11 @@
 //https://www.zooplus.co.uk/shop/dogs/dry_dog_food/wolf_of_wilderness/semi_moist/683844?activeVariant=683844.2
 
 import { generatorID } from "@/Hooks/idGenerator";
-import frontPic from './Soft Wide Acres - Chicken.jpg';
-import pic2 from './Soft Wide Acres - Chicken1.jpg';
-import pic3 from './Soft Wide Acres - Chicken2.jpg';
-import pic4 from './Soft Wide Acres - Chicken3.jpg';
-import pic5 from './Soft Wide Acres - Chicken4.jpg';
+import frontPic from './Soft Wide Acres - Chicken.webp';
+import pic2 from './Soft Wide Acres - Chicken1.webp';
+import pic3 from './Soft Wide Acres - Chicken2.webp';
+import pic4 from './Soft Wide Acres - Chicken3.webp';
+import pic5 from './Soft Wide Acres - Chicken4.webp';
 
 
 export const softWideAcres = {

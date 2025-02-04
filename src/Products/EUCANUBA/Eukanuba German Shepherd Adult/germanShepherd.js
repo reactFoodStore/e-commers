@@ -1,10 +1,10 @@
 //https://www.zooplus.co.uk/shop/dogs/dry_dog_food/eukanuba/breed_nutrition/46042?activeVariant=46042.13
 
 import { generatorID } from "@/Hooks/idGenerator"
-import frontPic from './Eukanuba German Shepherd Adult.jpg'
-import pic2 from './Eukanuba German Shepherd Adult1.jpg'
-import pic3 from './Eukanuba German Shepherd Adult2.jpg'
-import pic4 from './Eukanuba German Shepherd Adult3.jpg'
+import frontPic from './Eukanuba German Shepherd Adult.webp'
+import pic2 from './Eukanuba German Shepherd Adult1.webp'
+import pic3 from './Eukanuba German Shepherd Adult2.webp'
+import pic4 from './Eukanuba German Shepherd Adult3.webp'
 
 
 export const germanShepherd = {

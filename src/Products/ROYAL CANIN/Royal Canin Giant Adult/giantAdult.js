@@ -1,13 +1,13 @@
 //https://www.zooplus.co.uk/shop/dogs/dry_dog_food/royal_canin_size/giant/13522?activeVariant=13522.19
 
 import { generatorID } from "@/Hooks/idGenerator"
-import frontPic from './Royal Canin Giant Adult.jpg'
-import pic2 from './Royal Canin Giant Adult1.jpg'
-import pic3 from './Royal Canin Giant Adult2.jpg'
-import pic4 from './Royal Canin Giant Adult3.jpg'
-import pic5 from './Royal Canin Giant Adult4.jpg'
-import pic6 from './Royal Canin Giant Adult5.jpg'
-import pic7 from './Royal Canin Giant Adult6.jpg'
+import frontPic from './Royal Canin Giant Adult.webp'
+import pic2 from './Royal Canin Giant Adult1.webp'
+import pic3 from './Royal Canin Giant Adult2.webp'
+import pic4 from './Royal Canin Giant Adult3.webp'
+import pic5 from './Royal Canin Giant Adult4.webp'
+import pic6 from './Royal Canin Giant Adult5.webp'
+import pic7 from './Royal Canin Giant Adult6.webp'
 
 
 export const giantAdult = {

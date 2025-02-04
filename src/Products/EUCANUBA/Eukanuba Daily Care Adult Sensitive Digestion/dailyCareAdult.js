@@ -1,8 +1,8 @@
 //https://www.zooplus.co.uk/shop/dogs/dry_dog_food/eukanuba/eukanuba_special_care/35986?activeVariant=35986.15
 
 import { generatorID } from "@/Hooks/idGenerator"
-import frontPic from './Eukanuba Daily Care Adult Sensitive Digestion.jpg'
-import pic2 from './Eukanuba Daily Care Adult Sensitive Digestion1.jpg'
+import frontPic from './Eukanuba Daily Care Adult Sensitive Digestion.webp'
+import pic2 from './Eukanuba Daily Care Adult Sensitive Digestion1.webp'
 
 
 export const dailyCareAdult = {

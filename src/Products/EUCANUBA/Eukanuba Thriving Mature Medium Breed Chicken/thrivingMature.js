@@ -1,11 +1,11 @@
 //https://www.zooplus.co.uk/shop/dogs/dry_dog_food/eukanuba/senior/14664?activeVariant=14664.19
 
 import { generatorID } from "@/Hooks/idGenerator"
-import frontPic from './Eukanuba Thriving Mature Medium Breed Chicken.jpg'
-import pic2 from './Eukanuba Thriving Mature Medium Breed Chicken1.jpg'
-import pic3 from './Eukanuba Thriving Mature Medium Breed Chicken2.jpg'
-import pic4 from './Eukanuba Thriving Mature Medium Breed Chicken3.jpg'
-import pic5 from './Eukanuba Thriving Mature Medium Breed Chicken4.jpg'
+import frontPic from './Eukanuba Thriving Mature Medium Breed Chicken.webp'
+import pic2 from './Eukanuba Thriving Mature Medium Breed Chicken1.webp'
+import pic3 from './Eukanuba Thriving Mature Medium Breed Chicken2.webp'
+import pic4 from './Eukanuba Thriving Mature Medium Breed Chicken3.webp'
+import pic5 from './Eukanuba Thriving Mature Medium Breed Chicken4.webp'
 
 
 export const thrivingMature = {

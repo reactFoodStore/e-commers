@@ -1,7 +1,7 @@
 // https://www.zooplus.co.uk/shop/dogs/dry_dog_food/bosch/bosch_sensitive_light/14607?activeVariant=14607.4
 import { generatorID } from "@/Hooks/idGenerator"
-import frontPic from './frontPic.jpg';
-import pic2 from './pic2.jpg'
+import frontPic from './frontPic.webp';
+import pic2 from './pic2.webp'
 
 
 export const lightDry = {

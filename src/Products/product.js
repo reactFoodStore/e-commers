@@ -2,10 +2,10 @@ import { bosch } from "./BOSCH/bosch";
 import { eukanuba } from "./EUCANUBA/eukanuba";
 import { royalCanin } from "./ROYAL CANIN/royalCanin";
 import { wolfOfWilderness } from "./WOLF OF WILDERNESS/wolfOfWilderness";
-import logoBosch from "../assets/Logo's/Bosch.jpg";
-import logoEucanuba from "../assets/Logo's/eukanuba.jpg";
-import logoRoyal from "../assets/Logo's/royalCanin.jpg";
-import logoWolf from "../assets/Logo's/wolf.jpg"
+import logoBosch from "../assets/Logo's/Bosch.webp";
+import logoEucanuba from "../assets/Logo's/eukanuba.webp";
+import logoRoyal from "../assets/Logo's/royalCanin.webp";
+import logoWolf from "../assets/Logo's/wolf.webp"
 
 
 const products = [

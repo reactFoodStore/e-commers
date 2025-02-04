@@ -1,8 +1,8 @@
 //https://www.zooplus.co.uk/shop/dogs/dry_dog_food/eukanuba/senior/701134?activeVariant=701134.2
 
 import { generatorID } from "@/Hooks/idGenerator"
-import frontPic from './Eukanuba Caring Senior Large Breed - Chicken.jpg'
-import pic2 from './Eukanuba Caring Senior Large Breed - Chicken1.jpg'
+import frontPic from './Eukanuba Caring Senior Large Breed - Chicken.webp'
+import pic2 from './Eukanuba Caring Senior Large Breed - Chicken1.webp'
 
 
 export const caringSenior = {

@@ -1,10 +1,10 @@
 //https://www.zooplus.co.uk/shop/dogs/dry_dog_food/eukanuba/adult/13461?activeVariant=13461.30
 
 import { generatorID } from "@/Hooks/idGenerator"
-import frontPic from './Eukanuba Adult Medium Breed - Chicken.jpg'
-import pic2 from './Eukanuba Adult Medium Breed - Chicken1.jpg'
-import pic3 from './Eukanuba Adult Medium Breed - Chicken2.jpg'
-import pic4 from './Eukanuba Adult Medium Breed - Chicken3.jpg'
+import frontPic from './Eukanuba Adult Medium Breed - Chicken.webp'
+import pic2 from './Eukanuba Adult Medium Breed - Chicken1.webp'
+import pic3 from './Eukanuba Adult Medium Breed - Chicken2.webp'
+import pic4 from './Eukanuba Adult Medium Breed - Chicken3.webp'
 
 export const adultMediumBreed = {
     id: generatorID(),

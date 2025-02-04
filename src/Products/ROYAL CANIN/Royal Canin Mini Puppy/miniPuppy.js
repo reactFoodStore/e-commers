@@ -1,13 +1,13 @@
 //https://www.zooplus.co.uk/shop/dogs/dry_dog_food/royal_canin_size/mini/13425?activeVariant=13425.27
 
 import { generatorID } from "@/Hooks/idGenerator"
-import frontPic from './Royal Canin Mini Puppy.jpg'
-import pic2 from './Royal Canin Mini Puppy1.jpg'
-import pic3 from './Royal Canin Mini Puppy3.jpg'
-import pic4 from './Royal Canin Mini Puppy5.jpg'
-import pic5 from './Royal Canin Mini Puppy8.jpg'
-import pic6 from './Royal Canin Mini Puppy9.jpg'
-import pic7 from './Royal Canin Mini Puppy10.jpg'
+import frontPic from './Royal Canin Mini Puppy.webp'
+import pic2 from './Royal Canin Mini Puppy1.webp'
+import pic3 from './Royal Canin Mini Puppy3.webp'
+import pic4 from './Royal Canin Mini Puppy5.webp'
+import pic5 from './Royal Canin Mini Puppy8.webp'
+import pic6 from './Royal Canin Mini Puppy9.webp'
+import pic7 from './Royal Canin Mini Puppy10.webp'
 
 
 export const miniPuppy = {

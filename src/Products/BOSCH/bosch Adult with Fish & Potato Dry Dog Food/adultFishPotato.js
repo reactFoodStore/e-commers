@@ -1,7 +1,7 @@
 // https://www.zooplus.co.uk/shop/dogs/dry_dog_food/bosch/bosch_adult/58297?activeVariant=58297.4
 import { generatorID } from "@/Hooks/idGenerator"
-import frontPic from './frontPic.jpg';
-import pic2 from './pic2.jpg'
+import frontPic from './frontPic.webp';
+import pic2 from './pic2.webp'
 
 
 export const adultFishPotato = {

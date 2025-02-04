@@ -1,12 +1,12 @@
 //https://www.zooplus.co.uk/shop/dogs/dry_dog_food/wolf_of_wilderness/semi_moist/683845?activeVariant=683845.2
 
 import { generatorID } from "@/Hooks/idGenerator";
-import frontPic from './High Valley - Beef.jpg';
-import pic2 from './High Valley - Beef1.jpg';
-import pic3 from './High Valley - Beef2.jpg';
-import pic4 from './High Valley - Beef3.jpg';
-import pic5 from './High Valley - Beef4.jpg';
-import pic6 from './High Valley - Beef5.jpg';
+import frontPic from './High Valley - Beef.webp';
+import pic2 from './High Valley - Beef1.webp';
+import pic3 from './High Valley - Beef2.webp';
+import pic4 from './High Valley - Beef3.webp';
+import pic5 from './High Valley - Beef4.webp';
+import pic6 from './High Valley - Beef5.webp';
 
 
 export const softHighValley = {

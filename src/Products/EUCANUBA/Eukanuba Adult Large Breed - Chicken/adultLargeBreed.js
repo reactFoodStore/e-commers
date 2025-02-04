@@ -1,10 +1,10 @@
 //https://www.zooplus.co.uk/shop/dogs/dry_dog_food/eukanuba/eukanuba_adult_large/13459?activeVariant=13459.25
 
 import { generatorID } from "@/Hooks/idGenerator"
-import frontPic from './frontPic.jpg'
-import pic2 from './pic2.jpg'
-import pic3 from './pic3.jpg'
-import pic4 from './pic4.jpg'
+import frontPic from './frontPic.webp'
+import pic2 from './pic2.webp'
+import pic3 from './pic3.webp'
+import pic4 from './pic4.webp'
 
 export const adultLargeBreed = {
     id: generatorID(),
