@@ -25,10 +25,6 @@ export const adultRuby = {
 
     choiceItem: [
         {
-            package: '1kg',
-            price: 6.49
-        },
-        {
             package: "5kg",
             price: 28.99
         },

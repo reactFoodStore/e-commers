@@ -26,14 +26,6 @@ export const maxiAdult = {
 
     choiceItem: [
         {
-            package: "15kg + 3kg free!",
-            price: 54.99,
-        },
-        {
-            package: "15kg",
-            price: 54.99
-        },
-        {
             package: "4kg",
             price: 21.79
         },
@@ -41,6 +33,15 @@ export const maxiAdult = {
             package: "10kg",
             price: 39.29
         },
+        {
+            package: "15kg",
+            price: 54.99
+        },
+        {
+            package: "15kg + 3kg free!",
+            price: 54.99,
+        },
+
     ],
 
     description: [

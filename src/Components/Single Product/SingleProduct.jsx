@@ -1,12 +1,12 @@
 import React from 'react';
 import { useParams } from "react-router-dom"
-import { useContext } from "react";
+import { useContext, useState, useEffect } from "react";
 import DataContext from '@/context/DataContext';
-import ProductsBrand from '../Home Components/productsBrand';
 import '@/Styles/singleProduct.css'
 import "react-image-gallery/styles/css/image-gallery.css";
 import ImageGallery from "react-image-gallery";
 import StarRatings from 'react-star-ratings';
+import { MdAddShoppingCart } from "react-icons/md";
 
 const SingleProduct = () => {
 
@@ -15,6 +15,9 @@ const SingleProduct = () => {
     const { products } = useContext(DataContext);
     const productBrand = products.find(product => product.name == brand)
     const product = (productBrand.types).find(t => t.id == id)
+    const [choicePackage, setChoicePackage] = useState(product.choiceItem[0])
+    const [quantity, setQuantity] = useState(5)
+    const [totalPrice, setTotalPrice] = useState(quantity * choicePackage.price)
     console.log(product);
 
     const images = product.pictures.map((img) => ({
@@ -23,7 +26,13 @@ const SingleProduct = () => {
 
     }));
 
+    const handleChoicePackage = (item) => {
+        setChoicePackage(item)
+    }
 
+    useEffect(() => {
+        setTotalPrice(quantity * choicePackage.price)
+    }, [choicePackage, quantity])
 
     return (
         <main className='single-product-content'>
@@ -51,14 +60,36 @@ const SingleProduct = () => {
                 </section>
 
                 <div className='product-price-section'>
-                    <h4>Price: &pound;</h4>
-                  
+
+                    <section>
+                        <p>Package: <b>{choicePackage.package}</b> / Price: <b>&pound;{choicePackage.price}</b></p>
+
+                        <div className='package-choice-container'>
+                            {product.choiceItem.map((choice, i) =>
+                                <div key={i} className='package-choice' onClick={() => handleChoicePackage(choice)}>
+                                    <kbd>{choice.package}</kbd>
+                                    <span>&pound;{choice.price}</span>
+                                </div>
+                            )}
+                        </div>
+                        <fieldset className='quantity-buttons'>
+                            <legend>Quantity</legend>
+                            <button
+                                disabled={quantity > 1 ? false : true}
+                                onClick={() => setQuantity(t => t - 1)}
+                            >➖</button>
+
+                            <b>{quantity}</b>
+
+                            <button onClick={() => setQuantity(t => t + 1)}>➕</button>
+                        </fieldset>
+                    </section>
+                    <p>Total price: &pound; <b>{totalPrice}</b></p>
+                    <button><MdAddShoppingCart className='button-icon' /></button>
+
+
+
                 </div>
-
-
-
-
-
 
             </header>
 
