@@ -14,9 +14,12 @@ function App() {
   return (
 
     <DataProvider>
-      
+
+
+
       <Navbar />
       <ProductsBrand />
+
 
       <Routes>
         <Route path='/' element={<HomePage />} />
