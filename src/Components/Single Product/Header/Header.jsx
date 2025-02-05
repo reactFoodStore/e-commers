@@ -28,8 +28,12 @@ const Header = ({ product }) => {
 
     return (
         <header className='header'>
-
-            <ImageGallery items={images} lazyLoad={true} />
+            <ImageGallery
+                showThumbnails={true}
+                slideInterval={4000}
+                items={images}
+                lazyLoad={true}
+            />
 
             <section className='rating-info-section'>
                 <h2>{product.name}</h2>
