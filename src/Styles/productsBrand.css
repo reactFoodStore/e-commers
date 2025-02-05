@@ -20,9 +20,19 @@
     color: rgb(104, 104, 104);
 }
 
-.ul-name-of-product li:hover {
-    scale: 1.1;
-    transition: 0.3s;
+ul .active2 {
+    color: black;
+    position: relative;
+}
+
+ul .active2::after {
+    content: '';
+    position: absolute;
+    top: 115%;
+    left: -1px;
+    right: -1px;
+    background-color: rgb(133, 133, 133);
+    height: 0.2em;
 }
 
 .after-div-brand {
@@ -82,13 +92,6 @@
     .ul-name-of-product {
         width: 100%;
     }
-}
-
-@media (max-width:428px) {
-
-    .ul-name-of-product {
-        padding: 1.1em;
-    }
 
     .ul-name-of-product li {
         display: none;
@@ -98,4 +101,6 @@
     .after-div-brand {
         display: block;
     }
+
 }
+

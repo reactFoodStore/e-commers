@@ -21,7 +21,6 @@ const SingleProduct = () => {
     return (
         <main className='single-product-content'>
             
-            
             <Header product={product} />
 
             <main className='main'>

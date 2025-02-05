@@ -179,9 +179,11 @@
 }
 
 /*  Респонсив навигация */
-@media (max-width: 824px) {
+@media (max-width: 900px) {
     .menu-icon {
         display: flex;
+        margin-right: 0.3em;
+        align-self: center;
     }
 
     .nav-links {

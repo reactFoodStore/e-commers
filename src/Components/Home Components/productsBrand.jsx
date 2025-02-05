@@ -1,45 +1,51 @@
-import {  useState } from "react";
+import { useState, useEffect } from "react";
 import products from "@/Products/product";
 import '@/Styles/productsBrand.css';
-import { Link } from "react-router-dom";
-
+import { useLocation } from "react-router-dom";
+import HeadComponent from "./HeadComponent";
+import ResponseButtons from "./ResponseButtons";
 
 const ProductsBrand = () => {
+    const location = useLocation();
+    const [activeLink, setActiveLink] = useState(null);
+    const [className, setClassName] = useState('hidden-brand');
 
-    
-    const [className, setClassName] = useState('hidden-brand' || 'hidden-brand active')
+    const handleLinkClick = (itemName) => {
+        setActiveLink(itemName);
+    };
+
     const handleClassChange = () => {
         setClassName(prevClass => prevClass === 'hidden-brand' ? 'hidden-brand active' : 'hidden-brand');
-    }
+    };
+
+    useEffect(() => {
+        const decodedPath = decodeURIComponent(location.pathname); // Декодираме URL-а
+        const activeProduct = products.find(product => `/${product.name}` === decodedPath);
+        if (activeProduct) {
+            setActiveLink(activeProduct.name);
+        } else {
+            setActiveLink(null);
+        }
+    }, [location]);
 
     return (
         <>
-            <ul className="ul-name-of-product">
+            <HeadComponent
+                products={products}
+                handleClassChange={handleClassChange}
+                handleLinkClick={handleLinkClick}
+                activeLink={activeLink}
+            />
 
-                {products.map((item, i) =>
-                    <li key={i}>
-                        <Link to={`/${item.name}`}>{item.name}</Link>
-                    </li>
-                )}
-
-                <div className="after-div-brand" onClick={handleClassChange}>Our products...</div>
-            </ul>
-
-            <ul className={className}>
-
-                {products.map((item, i) =>
-                    <li key={i}>
-                        <Link to={`/${item.name}`} onClick={handleClassChange}>
-                            <img src={item.logo} alt="logo" width="100" height="auto" loading="lazy" />
-                        </Link>
-                    </li>
-                )}
-            </ul>
-
-
+            <ResponseButtons
+                products={products}
+                handleClassChange={handleClassChange}
+                className={className}
+            />
         </>
-
     );
 }
 
 export default ProductsBrand;
+
+
