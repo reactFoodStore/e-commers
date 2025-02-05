@@ -24,27 +24,28 @@ export const DataProvider = ({ children }) => {
 export default DataContext
 
 /*
-         Използване на провайдъра
+                       Използване на провайдъра
     import { useContext } from "react";
     import DataContext from '../../context/DataContext';
     const {cart} = useContext(DataContext)
 
   
-              site name
+                               site name
      zoostore.co.uk
 
 
      
-         работен имейл
+                                  работен имейл
   email :  reactFood.store@gmail.com
   pass: reactFood.store25
 
-             GitHub
+                                      GitHub
         reactFoodStore
         pass: reactFood.store25
 
 
-        
-
+        !!! Tрябва да се промени с реалния url  когато се пусне сайта !!!
+               Sitemap: https://e-commerse-store.netlify.app/sitemap.xml
+               във файла robots.txt /  public folder
    
 */

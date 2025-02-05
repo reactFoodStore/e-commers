@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://e-commerse-store.netlify.app/sitemap.xml
