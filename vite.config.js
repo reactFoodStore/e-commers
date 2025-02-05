@@ -6,9 +6,16 @@ import viteCompression from 'vite-plugin-compression';
 export default defineConfig({
   plugins: [
     react(),
-    viteCompression({ algorithm: 'gzip' }),  // Генерира .gz файлове
-    viteCompression({ algorithm: 'brotliCompress' }) // Генерира .br файлове
+    viteCompression({ algorithm: 'gzip', ext: '.gz' }),
+    viteCompression({ algorithm: 'brotliCompress', ext: '.br' })
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: undefined, // Избягва проблеми с разделянето на код
+      }
+    }
+  },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src'),
