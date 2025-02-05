@@ -17,7 +17,7 @@ const SingleBrandPage = () => {
 
             {models.map((product, i) =>
                 <Link to={`/${productBrand.name}/${product.id}`} key={i} className='product-short-description'>
-                    <img src={product.img} alt="img" loading="lazy" />
+                    <img src={product.img} alt="img" loading="lazy" width="150" height="auto" />
                     <section>
                         <p>{product.name}</p>
                         <kbd>Price: &pound;<b>{product.choiceItem[0].price}</b> </kbd>

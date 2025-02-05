@@ -30,7 +30,7 @@ const ProductsBrand = () => {
                 {products.map((item, i) =>
                     <li key={i}>
                         <Link to={`/${item.name}`} onClick={handleClassChange}>
-                            <img src={item.logo} alt="logo" />
+                            <img src={item.logo} alt="logo" width="100" height="auto" loading="lazy" />
                         </Link>
                     </li>
                 )}

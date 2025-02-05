@@ -18,6 +18,8 @@ const Header = ({ product }) => {
 
     }));
 
+
+
     useEffect(() => {
         const currPrice = choicePackage.price * 100
         const result = ((quantity * currPrice) / 100).toFixed(2)
@@ -33,6 +35,7 @@ const Header = ({ product }) => {
                 slideInterval={4000}
                 items={images}
                 lazyLoad={true}
+                 
             />
 
             <section className='rating-info-section'>
