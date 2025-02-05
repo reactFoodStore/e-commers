@@ -209,6 +209,12 @@
     .rating-info-section {
         align-items: center;
     }
+
+    .quantity-buttons {
+        gap: 3em;
+        padding-left: 1em;
+        padding-right: 1em;
+    }
 }
 
 @media(max-width: 450px) {
@@ -217,7 +223,6 @@
     }
 
     .total-price-message {
-        background-color: rgb(230, 221, 211);
         color: rgb(87, 29, 29);
         font-size: 1.4em;
         margin: auto;
