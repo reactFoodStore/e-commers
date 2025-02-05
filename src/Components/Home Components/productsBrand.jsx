@@ -1,12 +1,12 @@
-import { useContext, useState } from "react";
-import DataContext from '@/context/DataContext';
+import {  useState } from "react";
+import products from "@/Products/product";
 import '@/Styles/productsBrand.css';
 import { Link } from "react-router-dom";
 
 
 const ProductsBrand = () => {
 
-    const { products } = useContext(DataContext)
+    
     const [className, setClassName] = useState('hidden-brand' || 'hidden-brand active')
     const handleClassChange = () => {
         setClassName(prevClass => prevClass === 'hidden-brand' ? 'hidden-brand active' : 'hidden-brand');

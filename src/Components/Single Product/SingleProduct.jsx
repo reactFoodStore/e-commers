@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom"
-import { useContext, useState, useEffect } from "react";
-import DataContext from '@/context/DataContext';
+import { useState, useEffect } from "react";
+import products from "@/Products/product";
 import '@/Styles/singleProduct.css'
 import "react-image-gallery/styles/css/image-gallery.css";
 
@@ -11,7 +11,6 @@ const SingleProduct = () => {
 
     const { id } = useParams();
     const { brand } = useParams();
-    const { products } = useContext(DataContext);
     const productBrand = products.find(product => product.name == brand)
     const product = (productBrand.types).find(t => t.id == id)
 

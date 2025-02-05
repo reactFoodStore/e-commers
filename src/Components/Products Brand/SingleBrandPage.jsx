@@ -1,13 +1,12 @@
 import React from 'react';
 import { useParams } from "react-router-dom"
-import { useContext } from "react";
-import DataContext from '@/context/DataContext';
+import products from "@/Products/product";
 import ProductsBrand from '../Home Components/productsBrand';
 import { Link } from "react-router-dom";
 import '@/Styles/singleBrandPage.css'
 
 const SingleBrandPage = () => {
-    const { products } = useContext(DataContext);
+  
     const { brand } = useParams();
     const productBrand = products.find(product => product.name == brand)
     const models = productBrand.types
