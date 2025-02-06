@@ -2,9 +2,7 @@ import { useState, useEffect, useContext } from "react";
 import DataContext from "@/context/DataContext";
 import { Link } from "react-router-dom";
 import { BsCart } from "react-icons/bs";
-//<BsCart />
 import { BsCartCheck } from "react-icons/bs";
-//<BsCartCheck />
 import "@/Styles/nav.css";
 
 const Navbar = () => {
@@ -44,7 +42,7 @@ const Navbar = () => {
           <li><Link to='/about' onClick={closeMenu}>About</Link></li>
           <li><Link to='/contact' onClick={closeMenu}>Contact</Link></li>
           <li><Link to='/' onClick={closeMenu}>Something else</Link></li>
-          <li> <input type="search" placeholder="Search" /></li>
+          <li> <input type="search" placeholder="Search" className="search-bar" /></li>
         </ul>
 
         <div className="cart-info">

@@ -29,10 +29,16 @@ th {
 
 .react-tabs__tab--selected {
     font-family: Arial, Helvetica, sans-serif !important;
+    background-color: rgb(248, 248, 248) !important;
+}
+
+.react-tabs__tab--selected::after {
+    display: none;
 }
 
 .react-tabs__tab,
-h3 {
+h3,
+h4 {
     letter-spacing: 1px;
     text-align: center;
 }
@@ -50,12 +56,13 @@ h3 {
 
 .react-tabs__tab-panel p {
     margin-left: 1em;
-    margin-bottom: 0.3em;
+    margin-bottom: 0.4em;
     white-space: pre-line;
-    font-family: 'Times New Roman', Times, serif;
-    letter-spacing: 1px;
+    font-family: "Roboto", sans-serif;
+    font-size: 0.8em;
+    position: relative;
+    color: rgb(46, 46, 46);
 }
-
 
 .react-tabs__tab-panel h4 {
     margin: 1em 0 0.5em 0;
@@ -83,4 +90,9 @@ h3 {
         width: 100%;
         text-align: center;
     }
+
+    .react-tabs__tab-panel p {
+        font-size: 1em;
+    }
+
 }
