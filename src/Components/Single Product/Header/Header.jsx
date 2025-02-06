@@ -1,6 +1,7 @@
 import React from 'react';
 import { useState, useEffect } from "react";
 import './header.css'
+import "react-image-gallery/styles/css/image-gallery.css";
 import ImageGallery from "react-image-gallery";
 import { MdAddShoppingCart } from "react-icons/md";
 import SectionComponent from './SectionComponent';
@@ -14,9 +15,10 @@ const Header = ({ product }) => {
     const [quantity, setQuantity] = useState(1)
     const [totalPrice, setTotalPrice] = useState(quantity * choicePackage.price)
 
-    const images = product.pictures.map((img) => ({
+    const images = product.pictures.map((img,index) => ({
         original: img,
         thumbnail: img,
+       
     }));
 
     useEffect(() => {
@@ -27,6 +29,7 @@ const Header = ({ product }) => {
         }
     }, [choicePackage, quantity])
 
+   
     return (
         <header className='header'>
 
@@ -35,6 +38,7 @@ const Header = ({ product }) => {
                 slideInterval={4000}
                 items={images}
                 lazyLoad={true}
+               
             />
 
             <SectionComponent product={product} />

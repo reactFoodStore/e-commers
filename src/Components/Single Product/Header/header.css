@@ -38,7 +38,7 @@
 }
 
 .rating-info-section>div span {
-    color: rgb(177, 176, 176);
+    color: rgb(156, 156, 156);
     margin-left: 0.2em;
 }
 
@@ -99,10 +99,10 @@
     flex-direction: column;
 }
 
-.total-price-div{
+.total-price-div {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5em;
+    gap: 2.5em;
 }
 
 .quantity-buttons {
@@ -244,6 +244,11 @@
         padding-left: 1em;
         padding-right: 1em;
     }
+
+    .total-price-div {
+        flex-direction: column;
+        gap: 0.5em;
+    }
 }
 
 @media(max-width: 450px) {
@@ -266,5 +271,4 @@
     .quantity-buttons b {
         font-size: 1.2em;
     }
-
 }

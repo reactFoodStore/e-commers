@@ -12,6 +12,14 @@
     max-width: 66ch;
 }
 
+                                           /*     MAIN      */
+
+
+
+
+
+
+
 
 
 @media(max-width: 925px) {
@@ -19,13 +27,4 @@
         row-gap: 2em;
         align-items: center;
     }
-}
-
-
-
-
-                       /*     MAIN      */
-
-
-
-                       
+}                    
