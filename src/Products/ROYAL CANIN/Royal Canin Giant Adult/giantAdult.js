@@ -60,9 +60,9 @@ export const giantAdult = {
                         wheat gluten, minerals, soya oil, yeast products, fish oil, algal oil Schizochytrium sp.,
                         glucosamine from fermentation, marigold meal, hydrolysed cartilage [source of chondroitin].`,
 
-            additives: `Nutritional additives:<br/>
+            additives: `Nutritional additives:
                         Vitamin A (15,700 IU), vitamin D3 (1000 IU), iron (31mg), iodine (3.1mg), copper (10mg), manganese (40mg), zinc (131mg), selenium (0.05mg).
-                        Technological additives:<br/>
+                        Technological additives:
                         Clinoptilolite of sedimentary origin (10g), preservatives, antioxidants.`
         },
 

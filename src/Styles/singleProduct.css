@@ -8,23 +8,11 @@
     gap: 5em;
 }
 
-.single-product-content p {
-    max-width: 66ch;
-}
-
-                                           /*     MAIN      */
-
-
-
-
-
-
-
-
 
 @media(max-width: 925px) {
     .single-product-content {
         row-gap: 2em;
         align-items: center;
     }
-}                    
+}
+

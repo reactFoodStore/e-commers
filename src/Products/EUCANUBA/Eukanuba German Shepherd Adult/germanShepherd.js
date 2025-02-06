@@ -64,7 +64,7 @@ export const germanShepherd = {
                 fructooligosaccharides (0.52%, a natural prebiotic), fish oil (a natural source of omega-3 fatty acids), 
                 flaxseed, glucosamine (from animal tissue) (450mg/kg), chondroitin sulfate (45 mg/kg).  `,
 
-            additives: `Nutritional physiological additives:<br/>
+            additives: `Nutritional physiological additives:
                 Vitamin A (44,858 IU), vitamin C (56mg), vitamin D3 (1488 IU), vitamin E (249mg), beta carotene (5mg), 
                 L-carnitine ( 50mg), copper sulfate pentahydrate (14mg), potassium iodide (2.7mg), 
                 iron sulfate monohydrate (72mg), manganese sulfate monohydrate (41mg), zinc oxide ( 120mg), sodium selenite (0.11mg).`

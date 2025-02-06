@@ -83,7 +83,7 @@ export const adultRuby = {
             These figures have been calculated according to the latest scientific findings, 
             but it is essential to adapt them to your dog's individual needs. It is impossible for a single figure to take 
             into account all individual differences and conditions such as breed, age and size of the dog, exercise performance, 
-            environmental influences (weather, summer, winter) etc.<br/>
+            environmental influences (weather, summer, winter) etc.
             Wolf of Wilderness is generally fed dry. Make sure that your dog has fresh water available at all times. If possible, divide the daily amount into 2 meals (morning and evening).`,
 
     feeding: [

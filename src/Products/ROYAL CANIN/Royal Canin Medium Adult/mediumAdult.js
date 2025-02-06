@@ -65,9 +65,9 @@ export const mediumAdult = {
                     animal fat, dried beef- & pork proteins, barley, maize gluten, beet pulp, minerals, soya oil, 
                     yeast products, fish oil, yeasts [source of mannan-oligosaccharides], algae oil Schizochytum sp. `,
 
-            additives: `Nutritional additives:<br>
+            additives: `Nutritional additives:
                     Vitamin A (16,000 IU), vitamin D3 (1000 IU), vitamin C (120mg), vitamin E (500mg), iron (35mg), iodine (3.5mg), copper (11mg), manganese (46mg), zinc (129mg), selenium (0.09mg).
-                    Technological additives:<br/>
+                    Technological additives:
                     Preservatives, antioxidants.`
         },
 

@@ -76,8 +76,8 @@ export const softHighValley = {
         ['moisture', '18.0 %']
     ],
 
-    feedingTitle: `Wolf of Wilderness dry food is a complete food for adult dogs.<br/>
-            It is generally fed as dry food. Fresh water should be provided at all times.<br/>
+    feedingTitle: `Wolf of Wilderness dry food is a complete food for adult dogs.
+            It is generally fed as dry food. Fresh water should be provided at all times.
             Please note that the recommended food amounts are guidelines per day. 
             The actual feeding amounts will depend on your pet's age, breed, activity levels and other circumstances.
             Monitor your pet's weight and adjust feeding amounts as required. Divide the recommended daily amount into two meals if possible (mornings and evenings).`,

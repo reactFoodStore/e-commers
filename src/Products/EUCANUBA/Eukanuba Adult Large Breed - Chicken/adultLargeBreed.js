@@ -80,7 +80,7 @@ export const adultLargeBreed = {
         ['omega-6 fats', '2.9 %']
     ],
 
-    feedingTitle: `The recommended feeding amounts are merely guidelines and should be adapted depending on your dog's individual needs in order to maintain an ideal bodyweight.<br/>
+    feedingTitle: `The recommended feeding amounts are merely guidelines and should be adapted depending on your dog's individual needs in order to maintain an ideal bodyweight.
                     In order to make the switch to Eukanuba Large Breed easier for your dog, best would be to make the transition gradually, in 4 days. We recommend feeding your dog 2 times a day. 
                     You should divide the total recommended feeding amount by the number of times you feed your pet per day, depending on your dog's age, activity and temperament these amount can vary. Please make sure to always provide plenty of fresh water for your dog.`,
 

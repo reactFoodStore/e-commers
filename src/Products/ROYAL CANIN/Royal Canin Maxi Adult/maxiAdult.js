@@ -69,9 +69,9 @@ export const maxiAdult = {
                         yeast products, fish oil, Schizochytrium sp. algae oil, 
                         glucosamine from fermentation, hydrolysed cartilage [source of chondroitin].`,
 
-            additives: `Nutritional additives:<br/<
+            additives: `Nutritional additives:
                         Vitamin A (15,800 IU), vitamin D3 (1000 IU), iron (32mg), iodine (3.2mg), copper (10mg), manganese (42mg), zinc (129mg), selenium (0.05mg).
-                        Technological additives:<br/>
+                        Technological additives:
                         Clinoptilolite of sedimentary origin (10g), preservatives, antioxidants.`
         },
 

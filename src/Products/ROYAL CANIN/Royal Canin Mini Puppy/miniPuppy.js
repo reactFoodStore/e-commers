@@ -67,9 +67,9 @@ export const miniPuppy = {
                 [source of DHA], juice from Yucca schidigera, marigold meal.
                 *L.I.P.: selected protein of high digestibility.`,
 
-            additives: `Nutritional additives:<br/>
+            additives: `Nutritional additives:
                 Vitamin A (21,500 IU), vitamin D3 (1000 IU), vitamin E (500mg), vitamin C (400mg), iron (38mg), iodine (3.8mg), copper (12mg), manganese (50mg), zinc (128mg), selenium (0.06mg).
-                Technological additives:<br/>
+                Technological additives:
                 Clinoptilolite from sedimentary sources (10g), preservatives, antioxidants.`
         },
 

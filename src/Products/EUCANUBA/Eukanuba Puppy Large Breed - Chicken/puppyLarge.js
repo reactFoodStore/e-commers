@@ -65,13 +65,13 @@ export const puppyLarge = {
                 poultry fat, chicken sauce, dried whole egg, dried sugar beet pulp (2.3%), minerals, fish oil, fish digest, brewer's yeast, 
                 fructooligosaccharide (0.24%), mannanoligosaccharide.`,
 
-            additives: `Vitamins:<br/>
+            additives: `Vitamins:
                 Vitamin A (46,758 IU), vitamin C (58mg), vitamin D3 (1552 IU), vitamin E (259mg), beta-carotene (5.1mg).
-                Trace elements:<br/>
+                Trace elements:
                 Cuprous sulphate pentahydrate (13mg), potassium iodide (2.6mg), ferrous sulphate monohydrate (68mg), manganous sulphate monohydrate (39mg), zinc oxide (114mg).
-                Antioxidants:<br/>
+                Antioxidants:
                 Natural tocopherol extracts from plant oil (106mg).
-                Flavourings:<br/>
+                Flavourings:
                 Organic rosemary extract (51mg), tea extract (26mg), Yucca extract (250mg).`
         },
 

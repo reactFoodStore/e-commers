@@ -67,9 +67,9 @@ export const miniAdult = {
                 hydrolysed animal protein, dried bovine- and porcine proteins, barley, maize, 
                 maize gluten, wheat, minerals, beet pulp, soya oil, yeast products, fructo-oligosaccharides, fish oil, Schizochytrium sp. algae oil.`,
 
-            additives: `Nutritional additives:<br/>
+            additives: `Nutritional additives:
                 Vitamin A (15,800 IU), vitamin D3 (1000 IU), iron (36mg), iodine (3.6mg), copper (11mg), manganese (47mg), zinc (131mg), selenium (0.09mg).
-                Technological additives:<br/>
+                Technological additives:
                 Preservatives, antioxidants.`
         },
 

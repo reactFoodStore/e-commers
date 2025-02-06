@@ -67,11 +67,11 @@ export const thrivingMature = {
                         chicken gravy, minerals (incl. 0.33% sodium hexametaphosphate), dried whole egg, 
                         fructo-oligosacchardies (0.24%, a natural prebiotic), glucosamine (0.04%, from animal tissue).`,
 
-            additives: `Nutritional additives:<br/>
+            additives: `Nutritional additives:
                         Vitamin A (47,877 IU), vitamin C (60mg), vitamin D3 (1589 IU), vitamin E (266mg), beta-carotene (5.2mg), L-carnitine (50mg), cupric sulphate pentahydrate (8mg), potassium iodide (1.1mg), manganous sulphate monohydrate (3.7mg), zinc oxide (93mg), sodium selenite (0.03mg).
-                        Natural antioxidants:<br/>
+                        Natural antioxidants:
                         Tocopherol extracts from vegetable oil (65mg).
-                        Flavourings:<br/>
+                        Flavourings:
                         Organic rosemary extract (37mg), tea extract (18mg).`
         },
 
@@ -89,8 +89,8 @@ export const thrivingMature = {
     ],
 
     feedingTitle: `Please note: <br/> depending on age, temperament, and activity,
-                    your pet may need more or less food. Please make sure that fresh drinking water is always available for your pet.<br/>
-                    For dogs weighing above 25kg, we recommend Eukanuba Thriving Mature Large Breed Chicken<br/>
+                    your pet may need more or less food. Please make sure that fresh drinking water is always available for your pet.
+                    For dogs weighing above 25kg, we recommend Eukanuba Thriving Mature Large Breed Chicken.
                     In order to make the switch to Eukanuba easier for your dog, best would be to make the transition gradually, 
                     in 4 days. We recommend feeding your dog twice a day. 
                     You should divide the total recommended feeding amount by the number of times you feed your pet per day, 

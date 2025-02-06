@@ -37,7 +37,7 @@ ul .active2::after {
 
 .after-div-brand {
     color: rgb(92, 99, 105);
-    background-color: rgba(239, 240, 241, 0.897);
+    background-color: rgb(239, 240, 241);
     width: 100%;
     text-align: center;
     position: fixed;
@@ -100,6 +100,7 @@ ul .active2::after {
 
     .after-div-brand {
         display: block;
+        z-index: 5;
     }
 
 }

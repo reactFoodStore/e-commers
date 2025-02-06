@@ -95,7 +95,7 @@ export const caringSenior = {
         ['omega-6 fats', '2.4 %']
     ],
 
-    feedingTitle: `Introduce EUKANUBA into your dog's diet at the first feeding gradually over 4 day period.<br/>
+    feedingTitle: `Introduce EUKANUBA into your dog's diet at the first feeding gradually over 4 day period.
                     Fresh, clean drinking water should always be made available.
                     Introduce EUKANUBA into your dog's diet at the first feeding gradually over 4 day period. Clean, 
                     fresh drinking water should be available at all times`,

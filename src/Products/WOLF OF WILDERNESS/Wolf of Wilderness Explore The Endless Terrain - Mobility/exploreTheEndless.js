@@ -88,7 +88,7 @@ export const exploreTheEndless = {
         ['omega-6 fats', '3.2 %'],
     ],
 
-    feedingTitle: `Wolf of Wilderness dry food is a complete food for adult dogs.<br/>
+    feedingTitle: `Wolf of Wilderness dry food is a complete food for adult dogs.
             This feeding recommendation is intended only as a guideline for a balanced, species-appropriate diet for your dog.
             It has been calculated based on the latest scientific knowledge. 
             The actual feeding amounts will depend on your pet's individual needs, age, 

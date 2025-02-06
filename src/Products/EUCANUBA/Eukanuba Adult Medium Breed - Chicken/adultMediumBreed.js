@@ -64,11 +64,11 @@ export const adultMediumBreed = {
             fish meal (a natural source of omega-3 fatty acids), minerals (including 0.34% sodium hexametaphosphate), dried whole egg, 
             fructo-oligosaccharides (0.25%, a natural prebiotic).`,
 
-            additives: `Nutritional additives:<br/>
+            additives: `Nutritional additives:
             Vitamin A (47,749 IU), vitamin C (60mg), vitamin D3 (1584 IU), vitamin E (265mg), beta-carotene (5.2mg), L-carnitine (50mg), copper (9mg), iodine (1.1mg), manganese (4mg), zinc (100mg), selenium (0.01mg).
-            Antioxidants:<br/>
+            Antioxidants:
             Tocopherol extracts from plant oil (86mg).
-            Flavourings:<br/>
+            Flavourings:
             Organic rosemary extract (46mg), tea extract (23mg).`
         },
 
