@@ -1,14 +1,13 @@
 import { useState, useEffect, useContext } from "react";
 import DataContext from "@/context/DataContext";
 import { Link } from "react-router-dom";
-import { BsCart } from "react-icons/bs";
-import { BsCartCheck } from "react-icons/bs";
 import "@/Styles/nav.css";
+import CartButton from "./CartButton";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { cart } = useContext(DataContext)
+  
 
   useEffect(() => {
     const handleScroll = () => {
@@ -45,10 +44,7 @@ const Navbar = () => {
           <li> <input type="search" placeholder="Search" className="search-bar" /></li>
         </ul>
 
-        <div className="cart-info">
-          {cart.length ? <BsCartCheck className="nav-cart-icon" /> : <BsCart className="nav-cart-icon" />}
-          {cart.length > 0 && <p>{cart.length}</p>}
-        </div>
+        <CartButton />
       </div>
     </nav>
   );

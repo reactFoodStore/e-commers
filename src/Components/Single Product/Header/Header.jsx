@@ -3,10 +3,10 @@ import { useState, useEffect } from "react";
 import './header.css'
 import "react-image-gallery/styles/css/image-gallery.css";
 import ImageGallery from "react-image-gallery";
-import { MdAddShoppingCart } from "react-icons/md";
 import SectionComponent from './SectionComponent';
 import DivComponent from './DivComponent';
 import SecondSection from './SecondSection';
+import AddButton from './AddButton';
 
 
 const Header = ({ product }) => {
@@ -15,10 +15,10 @@ const Header = ({ product }) => {
     const [quantity, setQuantity] = useState(1)
     const [totalPrice, setTotalPrice] = useState(quantity * choicePackage.price)
 
-    const images = product.pictures.map((img,index) => ({
+    const images = product.pictures.map((img, index) => ({
         original: img,
         thumbnail: img,
-       
+
     }));
 
     useEffect(() => {
@@ -29,37 +29,34 @@ const Header = ({ product }) => {
         }
     }, [choicePackage, quantity])
 
-   
+
+
     return (
         <header className='header'>
-
             <ImageGallery
                 showThumbnails={true}
                 slideInterval={4000}
                 items={images}
                 lazyLoad={true}
-               
             />
-
             <SectionComponent product={product} />
-
             <div className='product-price-section'>
-
                 <SecondSection
                     choicePackage={choicePackage}
                     setChoicePackage={setChoicePackage}
                     product={product}
                 />
-
                 <DivComponent
                     quantity={quantity}
                     setQuantity={setQuantity}
                     totalPrice={totalPrice}
                 />
-
-                <button className='add-button'>Add to basket<MdAddShoppingCart className='button-icon' /></button>
+                <AddButton
+                    product={product}
+                    choicePackage={choicePackage}
+                    quantity={quantity}
+                    totalPrice={totalPrice} />
             </div>
-
         </header>
     );
 }

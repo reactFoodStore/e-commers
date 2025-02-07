@@ -36,24 +36,6 @@
     background: rgba(0, 0, 0, 0.9);
 }
 
-/*  cart info*/
-
-.cart-info {
-    display: flex;
-    align-items: center;
-    width: 2.5em;
-    cursor: pointer;
-
-    p {
-        background-color: #f9ffdf;
-        width: 1em;
-        border-radius: 50%;
-        color: #ff0000;
-        font-family: fantasy;
-        text-align: center;
-    }
-}
-
 .cart-info:hover {
     .nav-cart-icon {
         scale: 1.2;
@@ -138,7 +120,7 @@
     position: relative;
 }
 
-.nav-links> li:last-child::after{
+.nav-links>li:last-child::after {
     position: absolute;
     content: '🍳';
     top: 50%;
@@ -195,6 +177,90 @@
 .menu-icon .bar.open:nth-child(3) {
     transform: translateY(-8px) rotate(-45deg);
 }
+
+
+                      /* Cart Button*/
+.cart-info {
+    display: flex;
+    align-items: center;
+    width: 2.5em;
+    cursor: pointer;
+
+    p {
+        background-color: #f9ffdf;
+        width: 1em;
+        font-size: 0.8em;
+        border-radius: 50%;
+        color: rgb(102, 2, 2);
+        font-family: 'Roboto';
+        text-align: center;
+        margin-left: 0.2em;
+    }
+}
+
+.drawer-cart-content {
+    display: flex;
+    flex-direction: column;
+    height: 90dvh;
+    max-height: 80vh;
+}
+/*section*/
+.drawer-cart-content>:first-child {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    margin-bottom: 1em;
+    gap: 0.6em;
+}
+
+.drawer-div-product{
+    display: flex;
+    align-items: center;
+}
+
+.drawer-div-product>:last-child{
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.delete-product-button{
+    position: absolute;
+    top: 2em;
+    left: 10em;
+    background-color: red;
+    color:white;
+    border: none;
+    padding: 0.1em;
+    border-radius: 0.2em;
+}
+
+.drawer-buttons-div {
+    display: flex;
+    justify-content: space-around;
+}
+
+.close-drawer-button {
+    width: 35%;
+    padding: 0.4em;
+    border-radius: o.3em;
+    background-color: #ffa0a0;
+    border: none;
+}
+
+.purchase-drawer-button {
+    width: 35%;
+    background-color: #b1ec6d;
+    border: none;
+}
+
+.drawer-totalPrice-info{
+    border-top: 1px solid black;
+    margin-top: 1em;
+    padding: 0.5em;
+}
+
 
 /*  Респонсив навигация */
 @media (max-width: 900px) {
