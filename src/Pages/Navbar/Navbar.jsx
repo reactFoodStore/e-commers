@@ -7,7 +7,7 @@ import CartButton from "./CartButton";
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  
+
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,6 +20,10 @@ const Navbar = () => {
 
   const closeMenu = () => {
     setMenuOpen(!menuOpen)
+  }
+
+  const handleCloseMenu = () => {
+    setMenuOpen(false)
   }
 
   return (
@@ -38,9 +42,9 @@ const Navbar = () => {
 
         {/* Навигационни линкове */}
         <ul className={`nav-links ${menuOpen ? "active" : ""}`}>
-          <li><Link to='/about' onClick={closeMenu}>About</Link></li>
-          <li><Link to='/contact' onClick={closeMenu}>Contact</Link></li>
-          <li><Link to='/' onClick={closeMenu}>Something else</Link></li>
+          <li><Link to='/about' onClick={handleCloseMenu} >About</Link></li>
+          <li><Link to='/contact' onClick={handleCloseMenu} >Contact</Link></li>
+          <li><Link to='/' onClick={handleCloseMenu} >Something else</Link></li>
           <li> <input type="search" placeholder="Search" className="search-bar" /></li>
         </ul>
 
