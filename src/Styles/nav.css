@@ -201,7 +201,7 @@
 .drawer-cart-content {
     display: flex;
     flex-direction: column;
-    height: 90dvh;
+    height: 80vh;
     max-height: 80vh;
 }
 /*section*/
@@ -212,11 +212,17 @@
     overflow: auto;
     margin-bottom: 1em;
     gap: 0.6em;
+    
 }
 
 .drawer-div-product{
     display: flex;
     align-items: center;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.drawer-div-product>:last-child hr {
+   margin-top: 1em;
 }
 
 .drawer-div-product>:last-child{
@@ -226,14 +232,13 @@
 }
 
 .delete-product-button{
-    position: absolute;
-    top: 2em;
-    left: 10em;
+   width: 5em;
     background-color: red;
     color:white;
     border: none;
     padding: 0.1em;
     border-radius: 0.2em;
+    margin-top: 0.2em;
 }
 
 .drawer-buttons-div {
@@ -256,8 +261,7 @@
 }
 
 .drawer-totalPrice-info{
-    border-top: 1px solid black;
-    margin-top: 1em;
+   text-align: center;
     padding: 0.5em;
 }
 

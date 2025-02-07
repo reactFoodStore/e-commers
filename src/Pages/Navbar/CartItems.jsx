@@ -1,7 +1,7 @@
 const CartItems = ({ cart, setCart, totalPrice }) => {
 
-    const handleDelete = (name) => {
-        const updatedCart = cart.filter(product => product.currentProduct !== name)
+    const handleDelete = (productIndex) => {
+        const updatedCart = cart.filter((_, i) => i !== productIndex)
         setCart(updatedCart)
     }
 
@@ -15,14 +15,14 @@ const CartItems = ({ cart, setCart, totalPrice }) => {
                         </div>
                         <div>
                             <p>{product.currentProduct}</p>
-                            <span>quantity: {product.quantity}</span>
+                            <span>quantity: {product.quantity}/ x {product.package.package} </span>
                             <span>&pound;{product.totalPrice}</span>
                             <button
                                 className="delete-product-button"
-                                onClick={() => handleDelete(product.currentProduct)}
+                                onClick={() => handleDelete(i)}
                             >
                                 Delete
-                            </button>
+                            </button><hr />
                         </div>
                     </div>
                 )
@@ -31,8 +31,7 @@ const CartItems = ({ cart, setCart, totalPrice }) => {
             }
             {cart.length > 0 &&
                 <p className="drawer-totalPrice-info">
-                    Total price : &pound;
-                    <b>{totalPrice}</b>
+                    Total price : &pound; <b>{totalPrice}</b>
                 </p>
             }
         </section>

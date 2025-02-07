@@ -9,7 +9,7 @@ const SingleProduct = () => {
     const { id, brand } = useParams();
     const productBrand = products.find((product) => product.name === brand);
     const product = productBrand.types.find((t) => t.id == id);
-    console.log(product);
+    
 
     return (
         <main className="single-product-content">

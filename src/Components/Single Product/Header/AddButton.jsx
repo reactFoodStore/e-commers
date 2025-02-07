@@ -5,31 +5,50 @@ import { notification } from 'antd';
 
 const AddButton = ({ product, choicePackage, quantity, totalPrice }) => {
     const [api, contextHolder] = notification.useNotification();
-    const { setCart } = useContext(DataContext)
+    const { cart, setCart } = useContext(DataContext)
 
     const openNotificationWithIcon = (type) => {
         api[type]({
             message: 'Cart',
             description: 'Product added.',
-            duration:1.2
+            duration: 1.2
         });
     };
 
     const addToCart = () => {
         const newItem = {
+            id: product.id,
             img: product.img,
             currentProduct: product.name,
             package: choicePackage,
             quantity: quantity,
             totalPrice: totalPrice
+        };
+
+        let found = false;
+
+        const updatedCart = cart.map((item) => {
+            if (item.currentProduct === newItem.currentProduct) {
+                if (item.package.package === newItem.package.package) {
+                    found = true;
+                    return {
+                        ...item,
+                        quantity: item.quantity + newItem.quantity,
+                        totalPrice: (
+                            (Math.round(parseFloat(item.totalPrice) * 100) +
+                                Math.round(parseFloat(newItem.totalPrice) * 100)) / 100
+                        ).toFixed(2)
+                    };
+                }
+            }
+            return item;
+        });
+        if (!found) {
+            updatedCart.push(newItem);
         }
-        
-        //проверка дали вече има такъв продукт в картата
-
-        setCart(t => [...t, newItem])
-        openNotificationWithIcon('success')
-    }
-
+        setCart(updatedCart);
+        openNotificationWithIcon('success');
+    };
 
     return (
         <>
@@ -43,8 +62,6 @@ const AddButton = ({ product, choicePackage, quantity, totalPrice }) => {
                 {product.inStock ? 'Add to Cart' : 'Out ot stock'}
                 <MdAddShoppingCart className='button-icon' />
             </button>
-
-
         </>
     );
 }
