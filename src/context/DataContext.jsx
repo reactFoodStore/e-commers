@@ -48,4 +48,10 @@ export default DataContext
                Sitemap: https://e-commerse-store.netlify.app/sitemap.xml
                във файла robots.txt /  public folder
    
+
+                                        stripe
+                                reactFood.store@gmail.com
+                                pass: react_Food.store25
+                                Food food store Store
+
 */
