@@ -223,7 +223,8 @@
 }
 
 .drawer-div-product>:last-child hr {
-    margin-top: 1em;
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
 }
 
 .drawer-div-product>:last-child {
@@ -259,10 +260,8 @@
     border: none;
     font-size: 1.7em;
     background-color: transparent;
-    
+    padding-top: 0.2em;
 }
-
-
 
 .drawer-buttons-div {
     display: flex;

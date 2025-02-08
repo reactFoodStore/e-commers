@@ -17,7 +17,7 @@ const CartItems = ({ cart, setCart, totalPrice }) => {
                             <span>&pound;{product.totalPrice}</span>
                             <ProductButtons
                                 product={product}
-                                i={i}
+                                currIndex={i}
                                 cart={cart}
                                 setCart={setCart}
                             />
