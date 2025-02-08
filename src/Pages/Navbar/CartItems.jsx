@@ -1,9 +1,7 @@
+import ProductButtons from "./ProductButtons"
+
 const CartItems = ({ cart, setCart, totalPrice }) => {
 
-    const handleDelete = (productIndex) => {
-        const updatedCart = cart.filter((_, i) => i !== productIndex)
-        setCart(updatedCart)
-    }
 
     return (
         <section>
@@ -15,14 +13,15 @@ const CartItems = ({ cart, setCart, totalPrice }) => {
                         </div>
                         <div>
                             <p>{product.currentProduct}</p>
-                            <span>quantity: {product.quantity}/ x {product.package.package} </span>
+                            <span>package: {product.package.package} </span>
                             <span>&pound;{product.totalPrice}</span>
-                            <button
-                                className="delete-product-button"
-                                onClick={() => handleDelete(i)}
-                            >
-                                Delete
-                            </button><hr />
+                            <ProductButtons
+                                product={product}
+                                i={i}
+                                cart={cart}
+                                setCart={setCart}
+                            />
+                            <hr />
                         </div>
                     </div>
                 )
