@@ -4,12 +4,17 @@ import { BsCart } from "react-icons/bs";
 import DataContext from "@/context/DataContext";
 import { Drawer } from 'antd';
 import CartItems from "./CartItems";
+import { loadStripe } from '@stripe/stripe-js';
+
 
 const CartButton = () => {
+
+    const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
+
+
     const [totalPrice, setTotalPrice] = useState('')
     const { cart, setCart } = useContext(DataContext)
     const [open, setOpen] = useState(false);
-    const [placement, setPlacement] = useState('left');
 
     useEffect(() => {
         const price = cart.reduce((total, item) => {
@@ -27,11 +32,37 @@ const CartButton = () => {
         setOpen(false);
     };
 
-    const handlePurchase = () => {
-        setOpen(false);
+    const handlePurchase = async () => {
+        const stripe = await stripePromise;
 
-        //логика за навигация към страница за покупка
-    }
+        // Изчисляване на общата цена за количката
+        const totalAmount = Math.round(parseFloat(totalPrice) * 100); // конвертиране в центове
+
+        // Изпрати данни към сървъра
+        const response = await fetch('/.netlify/functions/create-checkout-session', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                items: cart,
+                totalAmount,
+            }),
+        });
+
+        const session = await response.json();
+
+        console.log("Session from server:", session);  // Логваме отговора от сървъра
+
+        // Уверяваме се, че получаваме session.id
+        if (session.id) {
+            const { error } = await stripe.redirectToCheckout({ sessionId: session.id });
+            if (error) {
+                console.error('Stripe Checkout Error:', error);
+            }
+        } else {
+            console.error("No session ID returned:", session);
+        }
+    };
+
 
 
     return (
@@ -46,7 +77,6 @@ const CartButton = () => {
                 closable={false}
                 onClose={onClose}
                 open={open}
-                key={placement}
             >
                 <div className="drawer-cart-content">
                     <CartItems
