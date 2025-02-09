@@ -21,7 +21,7 @@ exports.handler = async (event, context) => {
                         name: item.currentProduct,
                         description: item.package.package,
                     },
-                    unit_amount: Math.round(parseFloat(item.totalPrice) * 100),
+                    unit_amount: Math.round(parseFloat(item.package.price) * 100),
                 },
                 quantity: item.quantity,
             })),
