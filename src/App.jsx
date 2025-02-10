@@ -9,7 +9,7 @@ import ProductsBrand from './Components/Home Components/productsBrand';
 import About from './Pages/About';
 import Contact from './Pages/Contact/Contact'
 import SuccessPage from './Pages/SuccessPage';
-import CancelPage from './Pages/CancelPage';
+
 
 
 function App() {
@@ -29,7 +29,7 @@ function App() {
         <Route path='/about' element={<About />} />
         <Route path='/contact' element={<Contact />} />
         <Route path='/success' element={<SuccessPage />} />
-        <Route path='/cancel' element={<CancelPage />} />
+        
 
       </Routes>
 

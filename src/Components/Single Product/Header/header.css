@@ -271,4 +271,8 @@
     .quantity-buttons b {
         font-size: 1.2em;
     }
+
+    .add-button {
+        padding: 1em;
+    }
 }

@@ -26,9 +26,13 @@ exports.handler = async (event, context) => {
                 quantity: item.quantity,
             })),
             mode: 'payment',
-            success_url: `${process.env.BASE_URL}/success`,
-            cancel_url: `${process.env.BASE_URL}/cancel`,
-            billing_address_collection: 'required', // Изисква адрес
+            success_url: `${process.env.BASE_URL}/success?session_id={CHECKOUT_SESSION_ID}`,
+
+           
+            shipping_address_collection: {
+                allowed_countries: ['GB'], // Ограничаване на страните за доставка
+            },
+            // billing_address_collection: 'required', // Изисква адрес
             phone_number_collection: {
                 enabled: true, // Изисква телефонен номер
             },
@@ -39,6 +43,11 @@ exports.handler = async (event, context) => {
 
         return {
             statusCode: 200,
+            headers: {
+                "Set-Cookie": "secure; HttpOnly; SameSite=None",
+                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Credentials": "true"
+            },
             body: JSON.stringify({ id: session.id }),
         };
     } catch (error) {

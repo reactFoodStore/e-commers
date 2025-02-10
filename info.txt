@@ -68,3 +68,12 @@ CVC: 123
                                 test lightHouse with Chrome
                                       npm run build
                                       npx serve -s build
+
+
+address for testing pay
+Име: John Doe
+Адрес: 221B Baker Street
+Град: London
+Пощенски код: NW1 6XE
+Страна: United Kingdom
+Телефон: +44 20 7946 0958

@@ -1,0 +1,62 @@
+.success-page-content {
+    font-family: 'Roboto', sans-serif;
+    height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.header-success-page {
+    margin-bottom: 2em;
+}
+
+hr {
+    width: 80%;
+    margin: auto;
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+}
+
+.session-info {
+    background-color: rgb(247, 242, 242);
+    width: 20em;
+    max-width: 100%;
+    margin: auto;
+    height: 10em;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 1em;
+    padding: 0.3em;
+    box-shadow: 1px 1px 10px 1px rgb(216, 216, 216);
+}
+
+.session-info>:first-child {
+    color: green;
+    margin-bottom: 0.5em;
+}
+
+.session-info span {
+    margin-top: 0.4em;
+    color: red;
+    font-size: 0.8em;
+}
+
+strong {
+    color: black;
+    margin-right: 0.3em;
+}
+
+.payment-id {
+    margin-top: 0.5em;
+    position: relative;
+}
+
+footer{
+    margin-top: 0.8em;
+}
+footer p{
+    margin-top: 1em;
+    text-align: center;
+}

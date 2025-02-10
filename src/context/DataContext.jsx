@@ -6,6 +6,7 @@ const DataContext = createContext({})
 export const DataProvider = ({ children }) => {
  
     const [cart, setCart] = useState([])
+    const [successData, setSuccessData] = useState('')
 
 
 
@@ -13,7 +14,7 @@ export const DataProvider = ({ children }) => {
     return (
         <DataContext.Provider value={{
         
-            cart, setCart, 
+            cart, setCart, successData, setSuccessData
         }}>
             {children}
         </DataContext.Provider>
