@@ -3,7 +3,7 @@
 
 
      
-                                  работен имейл
+                                  работен имейл както и за google
                         email :  reactFood.store@gmail.com
                         pass: reactFood.store25
 
@@ -17,12 +17,20 @@
         !!! Tрябва да се промени с реалния url  когато се пусне сайта !!!
                Sitemap: https://e-commerse-store.netlify.app/sitemap.xml
                във файла robots.txt /  public folder
-   
+
+               както и API KEY от страйп когато се активира реален акаунд
+                      те са във файла env. и във платформата на netlify
 
                                         stripe
                                 reactFood.store@gmail.com
                                 pass: react_Food.store25
                                 Food food store Store
+
+
+                                      Firebase
+                   данните за логин са през gmail или през Google
+                               project : Dog Food Store
+
 
 
 
@@ -32,10 +40,14 @@
                       и ще го стартира на   http://localhost:8888/
 
 
-                      stripe login
+                      stripe login - ако не генерира webhook signing secret
+                      генерира линк на който да се позволи свързване с проекта и тогава следващите стъпи
+                   
+                      
 
 stripe listen --forward-to http://localhost:8888/.netlify/functions/webhook
 > Ready! You are using Stripe API Version [2025-01-27.acacia]. Your webhook signing secret is !!!! whsec_22f8616a9cd54a61fe10572392c6190ab2303f657a25f326884d2554926e7374 (^C to quit)
+   webhook signing secret - има срок на годност 30 или 90 дни и се заменя във файла env както и в netlify Environment variables
 
 
 
