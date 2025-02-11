@@ -5,7 +5,7 @@ import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import Description from "./Description";
 import Ingredients from "./Ingredients";
 import Feeding from "./Feeding";
-import Reviews from "./Reviews";
+import Reviews from "../Review/Reviews";
 
 const Main = ({ product }) => {
     const [selectedTab, setSelectedTab] = useState(0);

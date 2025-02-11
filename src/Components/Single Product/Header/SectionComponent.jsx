@@ -2,6 +2,7 @@ import React from 'react';
 import StarRatings from 'react-star-ratings';
 
 const SectionComponent = ({product}) => {
+    
     return (
         <section className='rating-info-section'>
             <h2>{product.name}</h2>
