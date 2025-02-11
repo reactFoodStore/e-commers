@@ -5,17 +5,19 @@ import { useState } from 'react';
 import { Link } from "react-router-dom";
 
 const Reviews = ({ product, panelRefs }) => {
+  let flag = false
   const [currentRating, setCurrentRating] = useState(3)//да се промени когато се вземат данните от firebase
   const [userName, setUserName] = useState('')
   const [comment, setComment] = useState('')
 
   const addNewRating = (newRating) => {
+    flag = true
     setCurrentRating(newRating)
   }
 
   const addReview = (e) => {
     e.preventDefault()
-    if (currentRating) {
+    if (flag) {
       console.log(currentRating);
 
       //логика за запазване на рейтинг
