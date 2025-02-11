@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import DataContext from '@/context/DataContext';
-
+import frontPic from '@/assets/front.webp'
 import '@/Styles/homePage.css'
 
 const HomePage = () => {
@@ -10,10 +10,12 @@ const HomePage = () => {
 
     return (
         <main className="home-page-container">
+            <div className="pic-content">
+                <img src={frontPic} alt="front-pic" className="front-pic" />
+                <p>Free delivery</p>
+            </div>
 
-          
 
-            <h2>Home Page</h2>
 
 
 

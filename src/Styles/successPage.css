@@ -53,10 +53,13 @@ strong {
     position: relative;
 }
 
-footer{
+footer {
     margin-top: 0.8em;
+    margin-bottom: 3em;
 }
-footer p{
+
+footer p {
     margin-top: 1em;
     text-align: center;
 }
+

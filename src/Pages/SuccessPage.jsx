@@ -48,7 +48,7 @@ const SuccessPage = () => {
             <span>Please save this number if you have any questions about your order</span>
           </div>
         ) : (
-          <p>Loading order details...</p>
+          null
         )}
       </main>
 
@@ -61,7 +61,7 @@ const SuccessPage = () => {
               For any questions related to your order, you can contact us in the  <Link to='/contact'>contact session...</Link>
             </p>
           </div>
-        ) : null
+        ) : <p>Loading order details...</p>
         }
       </footer>
       <Link to='/'>Back to Home Page...</Link>
