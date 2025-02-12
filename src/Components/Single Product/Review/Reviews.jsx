@@ -1,72 +1,93 @@
 import React from 'react';
 import '@/Styles/singleProduct.css'
 import StarRatings from 'react-star-ratings';
-import { useState } from 'react';
-import { Link } from "react-router-dom";
+import { useEffect, useState } from 'react';
+import { notification } from 'antd';
+import { saveProduct } from '@/Hooks/firebase';
+import Form from './Form';
 
-const Reviews = ({ product, panelRefs }) => {
-  let flag = false
-  const [currentRating, setCurrentRating] = useState(3)//да се промени когато се вземат данните от firebase
+const Reviews = ({ product, panelRefs, currentRating, allRatings, reviews, loadRating }) => {
+  const [api, contextHolder] = notification.useNotification();
+  const [flag, setFlag] = useState(false)
   const [userName, setUserName] = useState('')
   const [comment, setComment] = useState('')
+  const [userRating, setUserRating] = useState(currentRating)
 
   const addNewRating = (newRating) => {
-    flag = true
-    setCurrentRating(newRating)
+    setUserRating(newRating)
   }
 
-  const addReview = (e) => {
-    e.preventDefault()
-    if (flag) {
-      console.log(currentRating);
+  const openNotificationWithIcon = (type, message, duration) => {
+    api[type]({
+      message: 'ZOO STORE',
+      description: message,
+      duration: duration
+    });
+  };
 
-      //логика за запазване на рейтинг
-      setComment('')
-      setUserName('')
-    } else {
-      alert("not choice rating")
+  const ratingChanged = async (e) => {
+    e.preventDefault();
+    const currentDate = new Date();
+    const formattedDate = currentDate.toLocaleDateString('en-GB');
+
+    if (userRating === 0) {
+      openNotificationWithIcon('warning', 'Please choose a rating', 2);
       return;
     }
-  }
 
+    if (flag) {
+      openNotificationWithIcon('error', 'You have already left a review for this product', 2, 5);
+      setComment('');
+      setUserName('');
+      setUserRating(currentRating);
+      return;
+    }
+
+    const updatedRating = [...allRatings, userRating];
+    const averralRating = parseFloat(((updatedRating.reduce(
+      (total, current) => total + current, 0
+    )) / updatedRating.length).toFixed(1));
+
+    const userReview = {
+      'name': userName,
+      'comment': comment,
+      'date': formattedDate,
+      'rating': userRating
+    };
+    const updatedReviews = [...reviews, userReview];
+    await saveProduct(product.name, updatedRating, updatedReviews, averralRating);
+    setComment('');
+    setUserName('');
+    setUserRating(averralRating);
+    await loadRating(product.name);
+    setFlag(true);
+    openNotificationWithIcon('success', 'Review added successfully', 1.5);
+  };
 
 
   return (
     <div ref={(el) => (panelRefs.current[3] = el)} className='container-review'>
-      <h4>Choose your star rating and leave your username and comment.</h4>
+      {contextHolder}
+      <h3>Rate and review this product.</h3>
       <StarRatings
         changeRating={addNewRating}
-        rating={currentRating}
+        rating={userRating}
         starRatedColor="darkorange"
         numberOfStars={5}
         name='rating'
         starDimension="1.5em"
         starSpacing="2px"
-
       />
-      <form action="#" onSubmit={addReview} className='review-form'>
-        <label htmlFor="name">Username:</label>
-        <input
-          type="text"
-          placeholder='username'
-          value={userName}
-          onChange={(e) => setUserName(e.target.value)}
-          required />
 
-        <br /><label htmlFor="comment">Comment:</label>
-        <textarea
-          name="comment" id="#"
-          rows={3} placeholder='Enter comment for this product'
-          value={comment}
-          onChange={(e) => setComment(e.target.value)}
-          required></textarea>
+      <Form
+        userName={userName}
+        setUserName={setUserName}
+        comment={comment}
+        setComment={setComment}
+        ratingChanged={ratingChanged}
+      />
 
-        <div>
-          <button>Add Review</button>
-          <Link>View all review for this product...</Link>
-        </div>
-
-      </form>
+      <div className=''></div>
 
     </div>
   );

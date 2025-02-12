@@ -1,22 +1,21 @@
 import React from 'react';
 import StarRatings from 'react-star-ratings';
 
-const SectionComponent = ({product}) => {
-    
+const SectionComponent = ({ product, currentRating, allRatings }) => {
+
     return (
         <section className='rating-info-section'>
             <h2>{product.name}</h2>
             <div>
                 <StarRatings
-                    rating={4.2}
+                    rating={currentRating}
                     starRatedColor="darkorange"
                     numberOfStars={5}
                     name='rating'
                     starDimension="1.1em"
                     starSpacing="1px"
-                //changeRating
                 />
-                <span>(2)</span>
+                <span>({allRatings.length ? allRatings.length : "be the first to rate this product."})</span>
             </div>
             <p className='product-title'>{product.title}.</p>
         </section>

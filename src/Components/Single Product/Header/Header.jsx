@@ -9,7 +9,7 @@ import SecondSection from './SecondSection';
 import AddButton from './AddButton';
 
 
-const Header = ({ product }) => {
+const Header = ({ product, currentRating, allRatings }) => {
 
     const [choicePackage, setChoicePackage] = useState(product.choiceItem[0])
     const [quantity, setQuantity] = useState(1)
@@ -18,7 +18,6 @@ const Header = ({ product }) => {
     const images = product.pictures.map((img, index) => ({
         original: img,
         thumbnail: img,
-
     }));
 
     useEffect(() => {
@@ -39,7 +38,12 @@ const Header = ({ product }) => {
                 items={images}
                 lazyLoad={true}
             />
-            <SectionComponent product={product} />
+            <SectionComponent
+                product={product}
+                currentRating={currentRating}
+                allRatings={allRatings}
+            />
+
             <div className='product-price-section'>
                 <SecondSection
                     choicePackage={choicePackage}

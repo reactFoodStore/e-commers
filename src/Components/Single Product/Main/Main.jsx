@@ -7,7 +7,7 @@ import Ingredients from "./Ingredients";
 import Feeding from "./Feeding";
 import Reviews from "../Review/Reviews";
 
-const Main = ({ product }) => {
+const Main = ({ product, currentRating, allRatings, reviews, loadRating }) => {
     const [selectedTab, setSelectedTab] = useState(0);
     const panelRefs = useRef([]);
     const hasInteracted = useRef(false);
@@ -56,7 +56,14 @@ const Main = ({ product }) => {
                 </TabPanel>
 
                 <TabPanel>
-                    <Reviews product={product} panelRefs={panelRefs} />
+                    <Reviews
+                        product={product}
+                        panelRefs={panelRefs}
+                        currentRating={currentRating}
+                        allRatings={allRatings}
+                        reviews={reviews}
+                        loadRating={loadRating}
+                    />
                 </TabPanel>
             </Tabs>
         </main>
