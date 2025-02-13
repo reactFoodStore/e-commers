@@ -31,7 +31,7 @@ const Reviews = ({ product, panelRefs, currentRating, allRatings, reviews, loadR
     const formattedDate = currentDate.toLocaleDateString('en-GB');
 
     if (userRating === 0) {
-      openNotificationWithIcon('warning', 'Please choose a rating', 2);
+      openNotificationWithIcon('warning', 'Please choose a star rating', 2);
       return;
     }
 

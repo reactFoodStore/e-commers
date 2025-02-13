@@ -16,22 +16,28 @@
     gap: 1.4em;
     margin: auto;
     overflow: hidden;
-    width: 20em;
-    height: 8em;
+    width: 99%;
+    max-width: 23em;
+    height: auto;
     transition: 0.3s;
     padding-right: 0.5em;
     text-decoration: none;
     color: black;
 }
 
+.product-short-description> img{
+    width: 8em;
+    height: auto;
+    object-fit: cover;
+}
 
 .product-short-description:hover {
     box-shadow: 1px 2px 0.5em 1px rgb(204, 204, 204);
     scale: 1.021;
 }
 
-.product-short-description section {
-    height: 100%;
+.product-short-description >section {
+    height: auto;
     padding: 0.3em;
     display: flex;
     flex-direction: column;
@@ -40,8 +46,12 @@
 }
 
 .product-short-description section p {
-   border-bottom: 1px solid rgb(223, 221, 221);
-   padding-bottom: 0.5em;
+   font-size: 0.9em;
+}
+
+.product-short-description>section kbd{
+    border-top: 1px solid rgb(206, 206, 206);
+    padding-top: 0.5em;
 }
 
 .in-stock {

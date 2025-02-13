@@ -5,6 +5,7 @@ const useLoadData = () => {
     const [currentRating, setCurrentRating] = useState(0)
     const [allRatings, setAllRatings] = useState([])
     const [reviews, setReviews] = useState([])
+    const [allProductRating, setAllProductsRating] = useState([]) 
 
 
     const loadRating = async (name) => {
@@ -14,6 +15,7 @@ const useLoadData = () => {
             if (!product) return;
 
             const rating = Object.entries(product)
+            setAllProductsRating(rating);
             //console.log(rating);  //всички продукти с рейтинги  
 
             const curProduct = rating.filter((item) => item[0] === name)
@@ -47,6 +49,7 @@ const useLoadData = () => {
         allRatings,
         loadRating,
         reviews,
+        allProductRating
     }
 }
 
