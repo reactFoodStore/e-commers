@@ -3,18 +3,9 @@
     height: 100vh;
 }
 
-.pic-content {
-    position: relative;
-}
-
-.pic-content p{
-    position: absolute;
-    top:24%;
-    left: 48%;
-    transform: translate(-50% ,-50%);
-    color: rgb(255, 255, 255);
-    font-family:'DynaPuff',sans-serif;
-    font-size: 1.2em;
+.home-page-container h2{
+    text-align: center;
+    margin-top: 2em;
 }
 
 .front-pic {
@@ -22,6 +13,27 @@
     max-height: 30em;
 }
 
+.pic-content{
+    margin-bottom: -0.5em;
+}
+
+
+.delivery-info{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    background-color: rgb(243, 242, 240);
+    padding: 1em;
+    font-size: 0.8em;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    margin-bottom: 2em;
+    letter-spacing: 1px;
+}
+
+.delivery-info svg{
+    font-size: 2em;
+    color: rgb(0, 105, 32);
+}
 
 
 

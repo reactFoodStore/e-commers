@@ -48,7 +48,10 @@ const Navbar = () => {
           <li> <input type="search" placeholder="Search" className="search-bar" /></li>
         </ul>
 
-        <CartButton />
+        <div className="cart-icon-container">
+          <CartButton />
+        </div>
+       
       </div>
     </nav>
   );

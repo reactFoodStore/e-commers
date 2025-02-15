@@ -1,7 +1,7 @@
 import React from 'react';
 import '@/Styles/singleProduct.css'
 import StarRatings from 'react-star-ratings';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { notification } from 'antd';
 import { saveProduct } from '@/Hooks/firebase';
 import Form from './Form';
@@ -36,7 +36,7 @@ const Reviews = ({ product, panelRefs, currentRating, allRatings, reviews, loadR
     }
 
     if (flag) {
-      openNotificationWithIcon('error', 'You have already left a review for this product', 2, 5);
+      openNotificationWithIcon('error', 'You have already left a review for this product', 2.5);
       setComment('');
       setUserName('');
       setUserRating(currentRating);
@@ -55,11 +55,12 @@ const Reviews = ({ product, panelRefs, currentRating, allRatings, reviews, loadR
       'rating': userRating
     };
     const updatedReviews = [...reviews, userReview];
+
     await saveProduct(product.name, updatedRating, updatedReviews, averralRating);
+    await loadRating(product.name);
     setComment('');
     setUserName('');
     setUserRating(averralRating);
-    await loadRating(product.name);
     setFlag(true);
     openNotificationWithIcon('success', 'Review added successfully', 1.5);
   };
@@ -86,9 +87,6 @@ const Reviews = ({ product, panelRefs, currentRating, allRatings, reviews, loadR
         setComment={setComment}
         ratingChanged={ratingChanged}
       />
-
-      <div className=''></div>
-
     </div>
   );
 }

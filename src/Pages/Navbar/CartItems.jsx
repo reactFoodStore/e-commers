@@ -26,7 +26,7 @@ const CartItems = ({ cart, setCart, totalPrice }) => {
                     </div>
                 )
                 :
-                <p>No item on Cart</p>
+                <p>The cart is empty !</p>
             }
             {cart.length > 0 &&
                 <p className="drawer-totalPrice-info">
