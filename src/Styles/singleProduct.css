@@ -8,7 +8,9 @@
     gap: 5em;
 }
 
-
+.container-review{
+   
+}
 
 .container-review h3 {
     margin-bottom: 1.5em;
@@ -44,8 +46,8 @@
 .review-form {
     display: flex;
     flex-direction: column;
-    width: 100%;
-    max-width: 30em;
+    width: 20em;
+    max-width: 100%;
     margin-top: 1em;
 }
 
@@ -71,7 +73,13 @@
     justify-content: space-between;
     margin-top: 1em;
     flex-wrap: wrap;
-    row-gap: 1em;
+    gap: 1em;
+}
+
+.navigation-review{
+    text-decoration: underline;
+    cursor: pointer;
+    color: blue;
 }
 
 

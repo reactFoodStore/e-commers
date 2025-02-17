@@ -1,6 +1,24 @@
-import { Link } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import products from "@/Products/product";
+import { useNavigate } from "react-router-dom";
 
-const Form = ({ setUserName, comment, setComment, ratingChanged, userName }) => {
+const Form = ({ setUserName, comment,
+    setComment, ratingChanged,
+    userName, reviews }) => {
+
+    const { id, brand } = useParams();
+    const productBrand = products.find((product) => product.name === brand);
+    const product = productBrand.types.find((t) => t.id == id);
+    const navigate = useNavigate();
+
+    const handleNavigate = () => {
+        navigate(`/${productBrand.name}/${product.id}/reviews`, {
+            state: { productData: reviews }
+        }
+        )
+    }
+
+
     return (
         <form action="#" onSubmit={ratingChanged} className='review-form'>
             <label htmlFor="name">Username:</label>
@@ -23,7 +41,11 @@ const Form = ({ setUserName, comment, setComment, ratingChanged, userName }) => 
 
             <div>
                 <button>Add Review</button>
-                <Link>View all review for this product...</Link>
+                <span
+                    onClick={handleNavigate}
+                    className="navigation-review"
+                >View all reviews for this product...
+                </span>
             </div>
 
         </form>

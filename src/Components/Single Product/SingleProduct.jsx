@@ -13,7 +13,7 @@ const SingleProduct = () => {
         loadRating,
         reviews
     } = useLoadData()
-    
+
     const { id, brand } = useParams();
     const productBrand = products.find((product) => product.name === brand);
     const product = productBrand.types.find((t) => t.id == id);

@@ -9,6 +9,7 @@ import ProductsBrand from './Components/Home Components/productsBrand';
 import About from './Pages/About';
 import Contact from './Pages/Contact/Contact'
 import SuccessPage from './Pages/SuccessPage';
+import ProductReviews from './Components/Single Product/Review/ProductReviews';
 
 
 
@@ -29,6 +30,7 @@ function App() {
         <Route path='/about' element={<About />} />
         <Route path='/contact' element={<Contact />} />
         <Route path='/success' element={<SuccessPage />} />
+        <Route path='/:brand/:id/reviews' element={<ProductReviews />} />
         
 
       </Routes>

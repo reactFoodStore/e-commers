@@ -86,6 +86,7 @@ const Reviews = ({ product, panelRefs, currentRating, allRatings, reviews, loadR
         comment={comment}
         setComment={setComment}
         ratingChanged={ratingChanged}
+        reviews={reviews}
       />
     </div>
   );
