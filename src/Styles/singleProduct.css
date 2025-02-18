@@ -8,47 +8,49 @@
     gap: 5em;
 }
 
-.container-review{
-   
+.container-review {
+    display: flex;
+    gap: 1em;
+    margin-top: 3em;
+    height: auto;
 }
 
-.container-review h3 {
-    margin-bottom: 1.5em;
+.container-review section {
+    flex: 1;
+    width: 100%;
+    max-width: 30em;
+    height: auto;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
-.container-review>.star-ratings {
+
+.container-review>section .star-ratings {
     position: relative;
-    margin-bottom: 1em;
+    padding-top: 1em;
 }
 
-.container-review>.star-ratings::before {
+.container-review>section .star-ratings::before {
     position: absolute;
-    content: 'poor';
-    top: 90%;
-    left: 0.9em;
-    color: rgb(133, 133, 133);
-    font-size: 0.7em;
-}
-
-.container-review>.star-ratings::after {
-    position: absolute;
-    content: 'very good';
-    top: 90%;
-    right: 0.5em;
-    color: rgb(133, 133, 133);
-    font-size: 0.7em;
+    content: 'choice a star rating';
+    top: 1em;
+    left: 20%;
+    transform: translate(-50%, -50%);
+    color: rgb(148, 148, 148);
+    font-size: 0.6em;
 }
 
 .star-container {
-    margin-left: 0.5em;
+    margin-left: 0.3em;
 }
 
 .review-form {
     display: flex;
     flex-direction: column;
-    width: 20em;
-    max-width: 100%;
-    margin-top: 1em;
+    margin-top: 0.5em;
+    height: auto;
 }
 
 .review-form>input[type="text"] {
@@ -65,21 +67,29 @@
     background-color: rgb(252, 164, 0);
     border: none;
     color: azure;
-
 }
 
-.review-form div {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 1em;
-    flex-wrap: wrap;
-    gap: 1em;
+.review-form div{
+   display: flex;
+   justify-content: space-between;
+   row-gap: 1.5em;
+   flex-wrap: wrap;
+   margin-top: 2em;
 }
 
-.navigation-review{
+
+.navigation-review {
     text-decoration: underline;
     cursor: pointer;
     color: blue;
+}
+
+.small-review {
+    border: 0.1px solid rgba(197, 197, 197, 0.733);
+    flex: 1 1;
+    overflow: auto;
+    max-height: 35vh;
+    border-radius: 0.4em;
 }
 
 
@@ -87,5 +97,9 @@
     .single-product-content {
         row-gap: 2em;
         align-items: center;
+    }
+
+    .small-review {
+        display: none;
     }
 }

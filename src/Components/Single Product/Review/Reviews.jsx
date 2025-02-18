@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { notification } from 'antd';
 import { saveProduct } from '@/Hooks/firebase';
 import Form from './Form';
+import ProductReviews from './ProductReviews';
 
 const Reviews = ({ product, panelRefs, currentRating, allRatings, reviews, loadRating }) => {
   const [api, contextHolder] = notification.useNotification();
@@ -67,28 +68,40 @@ const Reviews = ({ product, panelRefs, currentRating, allRatings, reviews, loadR
 
 
   return (
-    <div ref={(el) => (panelRefs.current[3] = el)} className='container-review'>
+    <>
       {contextHolder}
       <h3>Rate and review this product.</h3>
-      <StarRatings
-        changeRating={addNewRating}
-        rating={userRating}
-        starRatedColor="darkorange"
-        numberOfStars={5}
-        name='rating'
-        starDimension="1.5em"
-        starSpacing="2px"
-      />
+      <div ref={(el) => (panelRefs.current[3] = el)} className='container-review'>
 
-      <Form
-        userName={userName}
-        setUserName={setUserName}
-        comment={comment}
-        setComment={setComment}
-        ratingChanged={ratingChanged}
-        reviews={reviews}
-      />
-    </div>
+        <section>
+          <StarRatings
+            changeRating={addNewRating}
+            rating={userRating}
+            starRatedColor="darkorange"
+            numberOfStars={5}
+            name='rating'
+            starDimension="1.5em"
+            starSpacing="2px"
+          />
+
+          <Form
+            userName={userName}
+            setUserName={setUserName}
+            comment={comment}
+            setComment={setComment}
+            ratingChanged={ratingChanged}
+            reviews={reviews}
+          />
+        </section>
+
+        {reviews.length ?
+          (<div className='small-review'>
+            <ProductReviews dataInfo={reviews} />
+          </div>) : null}
+
+      </div>
+    </>
+
   );
 }
 

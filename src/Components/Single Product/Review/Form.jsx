@@ -21,6 +21,8 @@ const Form = ({ setUserName, comment,
 
     return (
         <form action="#" onSubmit={ratingChanged} className='review-form'>
+
+
             <label htmlFor="name">Username:</label>
             <input
                 type="text"
@@ -29,8 +31,8 @@ const Form = ({ setUserName, comment,
                 onChange={(e) => setUserName(e.target.value)}
                 required />
 
-            <br /><label htmlFor="comment">Comment:</label>
-
+            <br />
+            <label htmlFor="comment">Comment:</label>
             <textarea
                 name="comment" id="#"
                 rows={3} placeholder='Enter comment for this product'
@@ -38,6 +40,7 @@ const Form = ({ setUserName, comment,
                 onChange={(e) => setComment(e.target.value)}
                 required
             ></textarea>
+
 
             <div>
                 <button>Add Review</button>

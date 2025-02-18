@@ -1,0 +1,48 @@
+.review-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    h3 {
+        margin-bottom: 1em;
+    }
+}
+
+.vertical-line {
+    width: 0.1px;
+    height: 0.6em;
+    display: inline-block;
+    margin: 0 10px;
+}
+
+.section-single-review span {
+    font-size: 0.7em;
+}
+
+
+
+.section-single-review {
+    margin-top: 1em;
+    border-bottom: 0.51px solid rgb(226, 226, 226);
+    padding-bottom: 0.3em;
+
+    p {
+        width: 45ch;
+        margin-left: 0;
+    }
+
+    span {
+        font-size: 0.7em;
+    }
+}
+
+.return-button {
+    padding: 0.5em;
+    margin-top: 1em;
+    background-color: rgb(153, 100, 1);
+    color: aliceblue;
+    border: none;
+    border-radius: 0.3em;
+    font-family: 'Courier New', Courier, monospace;
+}
