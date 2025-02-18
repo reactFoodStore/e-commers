@@ -7,11 +7,13 @@ const Description = ({ product, panelRefs }) => {
                 <p key={i} className="product-description">{item}</p>
             ))}
             <h4>{product.name}</h4>
-            <ul className="product-description-list">
-                {product.descriptionList.map((item, i) => (
-                    <li key={i}>{item}</li>
-                ))}
-            </ul>
+            {product.descriptionList &&
+                <ul className="product-description-list">
+                    {product.descriptionList.map((item, i) => (
+                        <li key={i}>{item}</li>
+                    ))}
+                </ul>
+            }
         </div>
 
     );

@@ -18,6 +18,7 @@ const ProductReviews = ({ dataInfo }) => {
     return (
         <div className='review-container'>
             <h3>Reviews</h3>
+            <button onClick={() => navigate(-1)} className='return-button'>Return to product page</button>
             {review.length ?
                 (
                     review.map((item, i) =>
@@ -41,7 +42,6 @@ const ProductReviews = ({ dataInfo }) => {
                 (
                     <>
                         <p>No reviews for this product</p>
-                        <button onClick={()=>navigate(-1)} className='return-button'>Return to product page</button>
                     </>
                 )
             }

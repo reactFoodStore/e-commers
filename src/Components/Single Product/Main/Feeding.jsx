@@ -3,7 +3,7 @@ const Feeding = ({ product, panelRefs }) => {
         <div ref={(el) => (panelRefs.current[2] = el)}>
             <h3>Feeding recommendation:</h3><hr className="hr" />
             <p>{product.feedingTitle}</p>
-            {product.feeding ? (
+            {product.feeding &&
                 <table>
                     <thead>
                         <tr>
@@ -20,9 +20,6 @@ const Feeding = ({ product, panelRefs }) => {
                         ))}
                     </tbody>
                 </table>
-            )
-                :
-                null
             }
         </div>
     );
