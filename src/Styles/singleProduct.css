@@ -70,28 +70,45 @@
 }
 
 .review-form div{
-   display: flex;
-   justify-content: space-between;
-   row-gap: 1.5em;
-   flex-wrap: wrap;
-   margin-top: 2em;
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 2em;
+    gap: 1em;
+    align-items: center;
+    span{
+        font-size: 1rem;
+        margin: 0;
+    }
 }
-
 
 .navigation-review {
     text-decoration: underline;
     cursor: pointer;
     color: blue;
+    font-size: 0.8em;
+    margin-left: 2em;
 }
 
 .small-review {
     border: 0.1px solid rgba(197, 197, 197, 0.733);
     flex: 1 1;
     overflow: auto;
-    max-height: 35vh;
+    height: 45vh;
     border-radius: 0.4em;
 }
 
+.small-review h3 {
+    text-align: center;
+}
+
+.section-single-review {
+    padding-left: 2em;
+    overflow-x: hidden;
+}
+
+.hidden-review {
+    display: none;
+}
 
 @media(max-width: 925px) {
     .single-product-content {
@@ -101,5 +118,9 @@
 
     .small-review {
         display: none;
+    }
+
+    .hidden-review {
+        display: block;
     }
 }

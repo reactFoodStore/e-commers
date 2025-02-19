@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { notification } from 'antd';
 import { saveProduct } from '@/Hooks/firebase';
 import Form from './Form';
-import ProductReviews from './ProductReviews';
+import SmallReviews from './SmallReviews';
 
 const Reviews = ({ product, panelRefs, currentRating, allRatings, reviews, loadRating }) => {
   const [api, contextHolder] = notification.useNotification();
@@ -94,10 +94,7 @@ const Reviews = ({ product, panelRefs, currentRating, allRatings, reviews, loadR
           />
         </section>
 
-        {reviews.length ?
-          (<div className='small-review'>
-            <ProductReviews dataInfo={reviews} />
-          </div>) : null}
+        {reviews.length ? <SmallReviews reviews={reviews} product={product} /> : null}
 
       </div>
     </>

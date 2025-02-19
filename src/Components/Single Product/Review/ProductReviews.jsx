@@ -13,7 +13,7 @@ const ProductReviews = ({ dataInfo }) => {
         setReview([...current].reverse())
     }, [])
 
-    console.log(review);
+    //console.log(review);
 
     return (
         <div className='review-container'>
@@ -39,11 +39,7 @@ const ProductReviews = ({ dataInfo }) => {
                     )
                 )
                 :
-                (
-                    <>
-                        <p>No reviews for this product</p>
-                    </>
-                )
+                (<p>No reviews for this product</p>)
             }
         </div>
     );

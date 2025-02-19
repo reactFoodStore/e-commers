@@ -88,6 +88,6 @@ body {
 
 @keyframes slide {
     from {
-        transform: translateX(-30em);
+        transform: translateX(-20em);
     }
 }

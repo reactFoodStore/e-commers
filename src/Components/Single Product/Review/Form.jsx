@@ -46,7 +46,7 @@ const Form = ({ setUserName, comment,
                 <button>Add Review</button>
                 <span
                     onClick={handleNavigate}
-                    className="navigation-review"
+                    className="navigation-review hidden-review"
                 >View all reviews for this product...
                 </span>
             </div>
