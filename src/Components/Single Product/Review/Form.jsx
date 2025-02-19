@@ -1,5 +1,5 @@
 import { useParams } from "react-router-dom";
-import products from "@/Products/product";
+import DogProducts from "@/Products/DogProduct";
 import { useNavigate } from "react-router-dom";
 
 const Form = ({ setUserName, comment,
@@ -7,7 +7,7 @@ const Form = ({ setUserName, comment,
     userName, reviews }) => {
 
     const { id, brand } = useParams();
-    const productBrand = products.find((product) => product.name === brand);
+    const productBrand = DogProducts.find((product) => product.name === brand);
     const product = productBrand.types.find((t) => t.id == id);
     const navigate = useNavigate();
 
@@ -21,7 +21,6 @@ const Form = ({ setUserName, comment,
 
     return (
         <form action="#" onSubmit={ratingChanged} className='review-form'>
-
 
             <label htmlFor="name">Username:</label>
             <input
@@ -40,7 +39,6 @@ const Form = ({ setUserName, comment,
                 onChange={(e) => setComment(e.target.value)}
                 required
             ></textarea>
-
 
             <div>
                 <button>Add Review</button>

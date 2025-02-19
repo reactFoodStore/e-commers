@@ -1,5 +1,4 @@
-import { useState, useEffect, useContext } from "react";
-import DataContext from "@/context/DataContext";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "@/Styles/nav.css";
 import CartButton from "./CartButton";
@@ -7,7 +6,6 @@ import CartButton from "./CartButton";
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-
 
   useEffect(() => {
     const handleScroll = () => {

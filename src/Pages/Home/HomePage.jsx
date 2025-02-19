@@ -1,11 +1,10 @@
-import { useContext } from "react";
-import DataContext from '@/context/DataContext';
+
 import frontPic from '@/assets/front.webp'
 import { TbTruckDelivery } from "react-icons/tb";
 import '@/Styles/homePage.css'
 
 const HomePage = () => {
-    const { products } = useContext(DataContext)
+   
     //console.log(products);
 
 

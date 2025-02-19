@@ -13,8 +13,6 @@ const ProductReviews = ({ dataInfo }) => {
         setReview([...current].reverse())
     }, [])
 
-    //console.log(review);
-
     return (
         <div className='review-container'>
             <h3>Reviews</h3>

@@ -2,7 +2,6 @@ import ProductButtons from "./ProductButtons"
 
 const CartItems = ({ cart, setCart, totalPrice }) => {
 
-
     return (
         <section>
             {cart.length ?

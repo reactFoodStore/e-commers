@@ -11,7 +11,6 @@ const CartButton = () => {
 
     const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
 
-
     const [totalPrice, setTotalPrice] = useState('')
     const { cart, setCart } = useContext(DataContext)
     const [open, setOpen] = useState(false);
@@ -34,10 +33,8 @@ const CartButton = () => {
 
     const handlePurchase = async () => {
         const stripe = await stripePromise;
-
         // Изчисляване на общата цена за количката
         const totalAmount = Math.round(parseFloat(totalPrice) * 100); // конвертиране в центове
-
         // Изпрати данни към сървъра
         const response = await fetch('/.netlify/functions/create-checkout-session', {
             method: 'POST',

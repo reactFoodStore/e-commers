@@ -1,5 +1,5 @@
 import React from 'react';
-import products from "@/Products/product";
+import DogProducts from "@/Products/DogProduct";
 import StarRatings from 'react-star-ratings';
 import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
@@ -7,7 +7,7 @@ import { useParams } from "react-router-dom";
 const SmallReviews = ({ reviews }) => {
     const navigate = useNavigate();
     const { id, brand } = useParams();
-    const productBrand = products.find((product) => product.name === brand);
+    const productBrand = DogProducts.find((product) => product.name === brand);
     const product = productBrand.types.find((t) => t.id == id);
 
     const handleNavigate = () => {

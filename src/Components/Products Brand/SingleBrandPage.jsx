@@ -1,7 +1,7 @@
 import React from 'react';
 import { useParams } from "react-router-dom"
 import { useEffect } from 'react';
-import products from "@/Products/product";
+import DogProducts from "@/Products/DogProduct";
 import { Link } from "react-router-dom";
 import '@/Styles/singleBrandPage.css'
 import StarRatings from 'react-star-ratings';
@@ -10,7 +10,7 @@ import useLoadData from '@/Hooks/LoadData';
 const SingleBrandPage = () => {
     const { allProductRating, loadRating } = useLoadData()
     const { brand } = useParams();
-    const productBrand = products.find(product => product.name == brand)
+    const productBrand = DogProducts.find(product => product.name == brand)
     const models = productBrand.types
     useEffect(() => {
         loadRating(productBrand.name);

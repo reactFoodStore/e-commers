@@ -5,7 +5,7 @@ const DataContext = createContext({})
 
 export const DataProvider = ({ children }) => {
  
-    const [cart, setCart] = useState([])
+    const [cart, setCart] = useState([]) //- количка
     const [successData, setSuccessData] = useState('')
 
 

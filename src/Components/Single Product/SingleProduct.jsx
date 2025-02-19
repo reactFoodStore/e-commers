@@ -1,5 +1,5 @@
 import { useParams } from "react-router-dom";
-import products from "@/Products/product";
+import DogProducts from "@/Products/DogProduct";
 import "@/Styles/singleProduct.css";
 import Header from "./Header/Header";
 import Main from "./Main/Main";
@@ -15,7 +15,7 @@ const SingleProduct = () => {
     } = useLoadData()
 
     const { id, brand } = useParams();
-    const productBrand = products.find((product) => product.name === brand);
+    const productBrand = DogProducts.find((product) => product.name === brand);
     const product = productBrand.types.find((t) => t.id == id);
 
     useEffect(() => {

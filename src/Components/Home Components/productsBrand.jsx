@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import products from "@/Products/product";
+import DogProducts from '@/Products/DogProduct'
 import '@/Styles/productsBrand.css';
 import { useLocation } from "react-router-dom";
 import HeadComponent from "./HeadComponent";
@@ -20,7 +20,7 @@ const ProductsBrand = () => {
 
     useEffect(() => {
         const decodedPath = decodeURIComponent(location.pathname); // Декодираме URL-а
-        const activeProduct = products.find(product => `/${product.name}` === decodedPath);
+        const activeProduct = DogProducts.find(product => `/${product.name}` === decodedPath);
         if (activeProduct) {
             setActiveLink(activeProduct.name);
         } else {
@@ -31,14 +31,14 @@ const ProductsBrand = () => {
     return (
         <>
             <HeadComponent
-                products={products}
+                DogProducts={DogProducts}
                 handleClassChange={handleClassChange}
                 handleLinkClick={handleLinkClick}
                 activeLink={activeLink}
             />
 
             <ResponseButtons
-                products={products}
+                DogProducts={DogProducts}
                 handleClassChange={handleClassChange}
                 className={className}
             />

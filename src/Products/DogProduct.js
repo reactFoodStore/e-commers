@@ -8,7 +8,7 @@ import logoRoyal from "../assets/Logo's/royalCanin.webp";
 import logoWolf from "../assets/Logo's/wolf.webp"
 
 
-const products = [
+const DogProducts = [
     {
         name: "BOSCH",
         types: bosch,
@@ -33,4 +33,4 @@ const products = [
     }
 ]
 
-export default products
+export default DogProducts

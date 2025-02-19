@@ -3,9 +3,7 @@ import { FiPlusCircle } from "react-icons/fi";
 import { FiMinusCircle } from "react-icons/fi";
 
 const ProductButtons = ({ product, currIndex, cart, setCart }) => {
-    console.log(cart);
-
-
+ 
     const handleDelete = (productIndex) => {
         const updatedCart = cart.filter((_, index) => index !== productIndex)
         setCart(updatedCart)

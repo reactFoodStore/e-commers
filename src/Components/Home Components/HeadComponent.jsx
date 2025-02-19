@@ -1,12 +1,12 @@
 import React from 'react';
 import { Link } from "react-router-dom";
 
-const HeadComponent = ({products, handleClassChange,
+const HeadComponent = ({DogProducts, handleClassChange,
      handleLinkClick, activeLink}) => {
 
     return (
         <ul className="ul-name-of-product">
-            {products.map((item, i) => (
+            {DogProducts.map((item, i) => (
                 <li key={i}>
                     <Link
                         to={`/${item.name}`}
