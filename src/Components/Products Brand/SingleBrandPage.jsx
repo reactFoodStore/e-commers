@@ -1,31 +1,43 @@
-import React from 'react';
-import { useParams } from "react-router-dom"
-import { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useParams } from "react-router-dom";
 import DogProducts from "@/Products/DogProduct";
 import { Link } from "react-router-dom";
-import '@/Styles/singleBrandPage.css'
+import '@/Styles/singleBrandPage.css';
 import StarRatings from 'react-star-ratings';
 import useLoadData from '@/Hooks/LoadData';
 
 const SingleBrandPage = () => {
-    const { allProductRating, loadRating } = useLoadData()
+    const { allProductRating, loadRating } = useLoadData();
     const { brand } = useParams();
-    const productBrand = DogProducts.find(product => product.name == brand)
-    const models = productBrand.types
+    const productBrand = DogProducts.find(product => product.name == brand);
+    const models = productBrand.types;
+
+    const [isLoading, setIsLoading] = useState(true);
+
     useEffect(() => {
+        setIsLoading(true); // Задава Loading при всяка промяна на `brand`
+
         loadRating(productBrand.name);
-    }, [])
+
+        const timer = setTimeout(() => setIsLoading(false), 400);
+
+        return () => clearTimeout(timer); // Чисти таймера при повторно зареждане
+    }, [brand]); // Вече следи за `brand`
+
+    if (isLoading) {
+        return <div className="loading-container">
+            <p>Loading products...</p>
+            <div className="spinner"></div>
+        </div>;
+    }
 
     return (
-
         <main className='brand-page-container'>
-
             {models.map((product, i) => {
-
                 let currentRating = 0;
-                const currentName = allProductRating.filter((item) => item[0] === product.name)
-                if(currentName.length){currentRating = currentName[0][1].Averral}
-        
+                const currentName = allProductRating.filter((item) => item[0] === product.name);
+                if (currentName.length) { currentRating = currentName[0][1].Averral; }
+
                 return (
                     <Link to={`/${productBrand.name}/${product.id}`} key={i} className='product-short-description'>
                         <img src={product.img} alt="product-img" loading="lazy" />
@@ -40,18 +52,16 @@ const SingleBrandPage = () => {
                                 starSpacing="0.01px"
                             />
                             <kbd>Price: &pound;<b>{product.choiceItem[0].price}</b> </kbd>
-
                             {product.inStock ?
-                                <span className='in-stock'>In Stock ✔</span>
-                                :
-                                <span className='oth-of-order'>Out of stock ✖</span>
-                            }
+                                <span className='in-stock'>In Stock ✔</span> :
+                                <span className='oth-of-order'>Out of stock ✖</span>}
                         </section>
                     </Link>
-                )
+                );
             })}
         </main>
     );
 }
 
 export default SingleBrandPage;
+
