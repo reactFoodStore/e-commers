@@ -9,20 +9,25 @@ import useLoadData from '@/Hooks/LoadData';
 const SingleBrandPage = () => {
     const { allProductRating, loadRating } = useLoadData();
     const { brand } = useParams();
-    const productBrand = DogProducts.find(product => product.name == brand);
-    const models = productBrand.types;
-
+    const dogProductBrand = DogProducts.find(product => product.name == brand);
+    const dogModels = dogProductBrand.types;
     const [isLoading, setIsLoading] = useState(true);
 
+    //console.log(allProductRating);
+    console.log(dogProductBrand);
+    
+
+
+
     useEffect(() => {
-        setIsLoading(true); // Задава Loading при всяка промяна на `brand`
+        setIsLoading(true); 
 
-        loadRating(productBrand.name);
+        loadRating(dogProductBrand.name);
 
-        const timer = setTimeout(() => setIsLoading(false), 400);
+        const timer = setTimeout(() => setIsLoading(false), 500);
 
-        return () => clearTimeout(timer); // Чисти таймера при повторно зареждане
-    }, [brand]); // Вече следи за `brand`
+        return () => clearTimeout(timer); 
+    }, [brand]); 
 
     if (isLoading) {
         return <div className="loading-container">
@@ -33,14 +38,14 @@ const SingleBrandPage = () => {
 
     return (
         <main className='brand-page-container'>
-            {models.map((product, i) => {
+            {dogModels.map((product, i) => {
                 let currentRating = 0;
                 const currentName = allProductRating.filter((item) => item[0] === product.name);
                 if (currentName.length) { currentRating = currentName[0][1].Averral; }
 
                 return (
-                    <Link to={`/${productBrand.name}/${product.id}`} key={i} className='product-short-description'>
-                        <img src={product.img} alt="product-img" loading="lazy" />
+                    <Link to={`/${dogProductBrand.name}/${product.id}`} key={i} className='product-short-description'>
+                        <img src={product.img} alt="product-img"  loading="lazy" />
                         <section>
                             <p>{product.name}</p>
                             <StarRatings
