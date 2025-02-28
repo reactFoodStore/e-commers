@@ -74,10 +74,10 @@ export const mediumAdult = {
     ],
 
     constituents: [
-        ['protein', '20.0 %'],
-        ['fat', '14.0 %'],
-        ['fibre', '1.4 %'],
-        ['ash', '6.3 %'],
+        { name: 'protein', value: '20.0 %' },
+        { name: 'fat', value: '14.0 %' },
+        { name: 'fibre', value: '1.4 %' },
+        { name: 'ash', value: '6.3 %' },
     ],
 
     feedingTitle: `Royal Canin Medium Adult is a complete food for dogs.`,

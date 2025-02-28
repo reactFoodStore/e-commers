@@ -73,14 +73,14 @@ export const germanShepherd = {
     ],
 
     constituents: [
-        ['protein', '23.0 %'],
-        ['fat', '13.0 %'],
-        ['fibre', '1.7 %'],
-        ['ash', '6.4 %'],
-        ['calcium', '1.1 %'],
-        ['phosphorus', '0.85 %'],
-        ['omega-3 fats', '0.34 %'],
-        ['omega-6 fats', '2.19 %']
+        { name: 'protein', value: '23.0 %' },
+        { name: 'fat', value: '13.0 %' },
+        { name: 'fibre', value: '1.7 %' },
+        { name: 'ash', value: '6.4 %' },
+        { name: 'calcium', value: '1.1 %' },
+        { name: 'phosphorus', value: '0.85 %' },
+        { name: 'omega-3 fats', value: '0.34 %' },
+        { name: 'omega-6 fats', value: '2.19 %' }
     ],
 
     feedingTitle: `The given amounts are merely guidelines and can be adjusted accordingly to help your dog maintain an ideal bodyweight.
@@ -89,10 +89,10 @@ export const germanShepherd = {
                 Ensure fresh drinking water is always available.`,
 
     feeding: [
-        ['20kg', '210 - 230g'],
-        ['25kg', '240 - 270g'],
-        ['30kg', '270 - 300g'],
-        ['40kg', '330 - 365g'],
-        ['50kg', '410 - 455g'],
+        { kilo: '20kg', grams: '210 - 230g' },
+        { kilo: '25kg', grams: '240 - 270g' },
+        { kilo: '30kg', grams: '270 - 300g' },
+        { kilo: '40kg', grams: '330 - 365g' },
+        { kilo: '50kg', grams: '410 - 455g' },
     ]
 }

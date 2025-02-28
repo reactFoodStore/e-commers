@@ -78,17 +78,18 @@ export const thrivingMature = {
     ],
 
     constituents: [
-        ['protein', '26.0 %'],
-        ['fat', '12.0 %'],
-        ['fibre', '2.1 %'],
-        ['ash', '6.1 %'],
-        ['calcium', '1.3 %'],
-        ['phosphorus', '1.1 %'],
-        ['omega-3 fats', '0.36 %'],
-        ['omega-6 fats', '2.7 %']
+        { name: 'protein', value: '26.0 %' },
+        { name: 'fat', value: '12.0 %' },
+        { name: 'fibre', value: '2.1 %' },
+        { name: 'ash', value: '6.1 %' },
+        { name: 'calcium', value: '1.3 %' },
+        { name: 'phosphorus', value: '1.1 %' },
+        { name: 'omega-3 fats', value: '0.36 %' },
+        { name: 'omega-6 fats', value: '2.7 %' }
     ],
 
-    feedingTitle: `Please note: <br/> depending on age, temperament, and activity,
+    feedingTitle: `Please note:
+                    depending on age, temperament, and activity,
                     your pet may need more or less food. Please make sure that fresh drinking water is always available for your pet.
                     For dogs weighing above 25kg, we recommend Eukanuba Thriving Mature Large Breed Chicken.
                     In order to make the switch to Eukanuba easier for your dog, best would be to make the transition gradually, 
@@ -97,9 +98,9 @@ export const thrivingMature = {
                     depending on your dog's age, activity and temperament these amount can vary. Please make sure to always provide plenty of fresh water for your dog.`,
 
     feeding: [
-        ['8kg', '115 - 125g'],
-        ['10kg', '130 - 145g'],
-        ['20kg', '210 - 230g'],
-        ['30kg', '275 - 305g'],
+        { kilo: '8kg', grams: '115 - 125g' },
+        { kilo: '10kg', grams: '130 - 145g' },
+        { kilo: '20kg', grams: '210 - 230g' },
+        { kilo: '30kg', grams: '275 - 305g' },
     ]
 }

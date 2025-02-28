@@ -76,14 +76,14 @@ export const juniorWildHills = {
     ],
 
     constituents: [
-        ['protein', '30.0 %'],
-        ['fat', '15.0 %'],
-        ['fibre', '2.5 %'],
-        ['ash', '7.5 %'],
-        ['calcium', '1.2 %'],
-        ['phosphorus', '0.95 %'],
-        ['omega-3 fats', '0.72 %'],
-        ['omega-6 fats', '2.97 %'],
+        { name: 'protein', value: '30.0 %' },
+        { name: 'fat', value: '15.0 %' },
+        { name: 'fibre', value: '2.5 %' },
+        { name: 'ash', value: '7.5 %' },
+        { name: 'calcium', value: '1.2 %' },
+        { name: 'phosphorus', value: '0.95 %' },
+        { name: 'omega-3 fats', value: '0.72 %' },
+        { name: 'omega-6 fats', value: '2.97 %' },
     ],
 
     feedingTitle: `Wolf of Wilderness “Wild Hills” - Junior is a complete dry food for young dogs. 
@@ -91,7 +91,7 @@ export const juniorWildHills = {
             The actual feeding amount has been calculated according to the latest scientific findings, 
             will depend on your pet’s age, breed, activity levels, size and environmental factors (e.g. climate, season etc.). 
             Please adapt them to your dog's individual needs.
-            <br/><br/> Wolf of Wilderness “Wild Hills” - Junior is generally fed as a dry food. 
+             Wolf of Wilderness “Wild Hills” - Junior is generally fed as a dry food. 
             It can also be moistened when you begin to wean your puppy. Fresh water should be provided at all times. 
             Divide the recommended daily amount into 3 meals per day until the 6th month, and into 2 meals per day thereafter.`,
 

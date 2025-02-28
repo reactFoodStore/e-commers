@@ -71,12 +71,12 @@ export const adultRuby = {
     ],
 
     constituents: [
-        ['protein', '26.0 %'],
-        ['fat', '16.5 %'],
-        ['fibre', '3.0 %'],
-        ['ash', '8.2 %'],
-        ['calcium', '1.35 %'],
-        ['phosphorus', '0.9 %']
+        { name: 'protein', value: '26.0 %' },
+        { name: 'fat', value: '16.5 %' },
+        { name: 'fibre', value: '3.0 %' },
+        { name: 'ash', value: '8.2 %' },
+        { name: 'calcium', value: '1.35 %' },
+        { name: 'phosphorus', value: '0.9 %' }
     ],
 
     feedingTitle: `The feeding recommendation only serves as a guideline for a balanced, needs-based diet for your dog. 
@@ -87,11 +87,11 @@ export const adultRuby = {
             Wolf of Wilderness is generally fed dry. Make sure that your dog has fresh water available at all times. If possible, divide the daily amount into 2 meals (morning and evening).`,
 
     feeding: [
-        ['3kg', '55 - 80g'],
-        ['10kg', '140 - 190g'],
-        ['20kg', '235 - 320g'],
-        ['30kg', '320 - 435g'],
-        ['50kg', '470 - 640g'],
-        ['80kg', '665 - 910g'],
+        { kilo: '3kg', grams: '55 - 80g' },
+        { kilo: '10kg', grams: '140 - 190g' },
+        { kilo: '20kg', grams: '235 - 320g' },
+        { kilo: '30kg', grams: '320 - 435g' },
+        { kilo: '50kg', grams: '470 - 640g' },
+        { kilo: '80kg', grams: '665 - 910g' },
     ]
 }

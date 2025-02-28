@@ -19,8 +19,8 @@ const Ingredients = ({ product, panelRefs }) => {
                     <tbody>
                         {product.constituents.map((item, i) => (
                             <tr key={i}>
-                                <td>{item[0]}</td>
-                                <td>{item[1]}</td>
+                                <td>{item.name}</td>
+                                <td>{item.value}</td>
                             </tr>
                         ))}
                     </tbody>

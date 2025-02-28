@@ -29,15 +29,15 @@ export const lightDry = {
     ],
 
     description: [
-            `bosch Light Dry Dog Food is the perfect wheat-free diet for adult dogs with a tendency to be overweight. 
+        `bosch Light Dry Dog Food is the perfect wheat-free diet for adult dogs with a tendency to be overweight. 
             It has a reduced energy content (only 6% fat), combined with an high level of dietary fibre (7% raw fibre). 
             The special immune complex contains mannans and beta glucans to help stabilise your dog's gut flora and strengthen their immune system.`,
-            `Adult dogs that struggle to maintain a healthy weight require a specialist diet with a reduced energy content, 
+        `Adult dogs that struggle to maintain a healthy weight require a specialist diet with a reduced energy content, 
             but that nevertheless boasts optimal levels of vitamins, minerals and 
             trace elements to ensure their nutritional needs are met. bosch Light complete dog food is made from specially selected ingredients,
             which are carefully processed to preserve their delicious taste. For extra peace of mind, 
             the products of animal origin are sourced exclusively from animals fit for human consumption.`,
-            `A mixture of naturally-occurring tocopherols have been added to bosch dog food to help conserve the delicate yet essential vitamins and fatty acids. 
+        `A mixture of naturally-occurring tocopherols have been added to bosch dog food to help conserve the delicate yet essential vitamins and fatty acids. 
             You can rest assured that with bosch quality dog foods, you will always be able to find the right nutrition for your dog’s needs.`
     ],
 
@@ -73,16 +73,16 @@ export const lightDry = {
     ],
 
     constituents: [
-        ['protein', '20 %'],
-        ['fat', '6.0 %'],
-        ['fibre', '7.0 %'],
-        ['ash', '5.5 %'],
-        ['calcium', '0.9 %'],
-        ['phosphorus', '0.75 %'],
-        ['magnesium', '0.1 %'],
-        ['potassium', '0.6 %'],
-        ['sodium', '0.2 %'],
-       
+        { name: 'fat', value: '6.0 %' },
+        { name: 'fibre', value: '7.0 %' },
+        { name: 'protein', value: '20 %' },
+        { name: 'ash', value: '5.5 %' },
+        { name: 'calcium', value: '0.9 %' },
+        { name: 'phosphorus', value: '0.75 %' },
+        { name: 'magnesium', value: '0.1 %' },
+        { name: 'potassium', value: '0.6 %' },
+        { name: 'sodium', value: '0.2 %' },
+
     ],
 
     feedingTitle: `Please note that these are guidelines only. Actual feeding amounts depend on your pet's age, breed, activity levels and other circumstances. 
@@ -90,15 +90,15 @@ export const lightDry = {
     Fresh water should be provided at all times.`,
 
     feeding: [
-        ['10kg', '150g'],
-        ['15kg', '200g'],
-        ['20kg', '250g'],
-        ['25kg', '295g'],
-        ['30kg', '340g'],
-        ['35kg', '380g'],
-        ['40kg', '420g'],
-        ['50kg', '500g'],
-        ['60kg', '570g'],
-        ['70kg', '640g'],
+        { kilo: '10kg', grams: '150g' },
+        { kilo: '15kg', grams: '200g' },
+        { kilo: '20kg', grams: '250g' },
+        { kilo: '25kg', grams: '295g' },
+        { kilo: '30kg', grams: '340g' },
+        { kilo: '35kg', grams: '380g' },
+        { kilo: '40kg', grams: '420g' },
+        { kilo: '50kg', grams: '500g' },
+        { kilo: '60kg', grams: '570g' },
+        { kilo: '70kg', grams: '640g' },
     ]
 }

@@ -78,10 +78,10 @@ export const maxiAdult = {
     ],
 
     constituents: [
-        ['protein', '26.0 %'],
-        ['fat', '17.0 %'],
-        ['fibre', '1.6 %'],
-        ['ash', '7.6 %'],
+        { name: 'protein', value: '26.0 %' },
+        { name: 'fat', value: '17.0 %' },
+        { name: 'fibre', value: '1.6 %' },
+        { name: 'ash', value: '7.6 %' },
     ],
 
     feedingTitle: `Clean and fresh drinking water should always be available.`,

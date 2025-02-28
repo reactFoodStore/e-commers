@@ -75,14 +75,14 @@ export const adultMediumBreed = {
     ],
 
     constituents: [
-        ['protein', '27.0 %'],
-        ['fat', '15.0 %'],
-        ['fibre', '2.1 %'],
-        ['ash', '6.2 %'],
-        ['calcium', '1.3 %'],
-        ['phosphorus', '1.09 %'],
-        ['omega-3 fats', '0.39 %'],
-        ['omega-6 fats', '3.25 %']
+        { name: 'protein', value: '27.0 %' },
+        { name: 'fat', value: '15.0 %' },
+        { name: 'fibre', value: '2.1 %' },
+        { name: 'ash', value: '6.2 %' },
+        { name: 'calcium', value: '1.3 %' },
+        { name: 'phosphorus', value: '1.09 %' },
+        { name: 'omega-3 fats', value: '0.39 %' },
+        { name: 'omega-6 fats', value: '3.25 %' }
     ],
 
     feedingTitle: `These feeding recommendations are merely guidelines and may need to be altered to help your dog maintain an ideal bodyweight.
@@ -90,9 +90,9 @@ export const adultMediumBreed = {
      You may need to adapt these amounts depending on your dog's age, temperament and activity levels.`,
 
     feeding: [
-        ['8kg', '110 - 120g'],
-        ['15kg', '165 - 185g'],
-        ['25kg', '230 - 260g'],
-        ['30kg', '260 - 290g']
+        { kilo: '8kg', grams: '110 - 120g' },
+        { kilo: '15kg', grams: '165 - 185g' },
+        { kilo: '25kg', grams: '230 - 260g' },
+        { kilo: '30kg', grams: '260 - 290g' }
     ]
 }

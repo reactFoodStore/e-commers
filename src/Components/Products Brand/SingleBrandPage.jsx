@@ -14,10 +14,8 @@ const SingleBrandPage = () => {
     const [isLoading, setIsLoading] = useState(true);
 
     //console.log(allProductRating);
-    console.log(dogProductBrand);
+   // console.log(dogProductBrand);
     
-
-
 
     useEffect(() => {
         setIsLoading(true); 

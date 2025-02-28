@@ -76,10 +76,10 @@ export const miniAdult = {
     ],
 
     constituents: [
-        ['protein', '27.0 %'],
-        ['fat', '16.0 %'],
-        ['fibre', '1.4 %'],
-        ['ash', '6.8 %']
+        { name: 'protein', value: '27.0 %' },
+        { name: 'fat', value: '16.0 %' },
+        { name: 'fibre', value: '1.4 %' },
+        { name: 'ash', value: '6.8 %' }
     ],
 
     feedingTitle: `Royal Canin Mini Adult is a complete food for dogs. Clean and fresh drinking water should always be available.`,

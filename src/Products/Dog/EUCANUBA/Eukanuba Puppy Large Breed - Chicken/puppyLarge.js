@@ -78,14 +78,14 @@ export const puppyLarge = {
     ],
 
     constituents: [
-        ['protein', '26.5 %'],
-        ['fat', '14.5 %'],
-        ['fibre', '1.6 %'],
-        ['ash', '5.1 %'],
-        ['calcium', '0.85 %'],
-        ['phosphorus', '0.7 %'],
-        ['omega-3 fats', '0.71 %'],
-        ['omega-6 fats', '2.9 %']
+        { name: 'protein', value: '26.5 %' },
+        { name: 'fat', value: '14.5 %' },
+        { name: 'fibre', value: '1.6 %' },
+        { name: 'ash', value: '5.1 %' },
+        { name: 'calcium', value: '0.85 %' },
+        { name: 'phosphorus', value: '0.7 %' },
+        { name: 'omega-3 fats', value: '0.71 %' },
+        { name: 'omega-6 fats', value: '2.9 %' }
     ],
 
     feedingTitle: `In order to make the switch to Eukanuba Puppy Large Breed Chicken easier for your dog, 

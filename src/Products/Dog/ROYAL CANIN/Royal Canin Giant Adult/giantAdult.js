@@ -69,21 +69,21 @@ export const giantAdult = {
     ],
 
     constituents: [
-        ['protein', '28.0 %'],
-        ['fat', '20.0 %'],
-        ['fibre', '3.2 %'],
-        ['ash', '6.1 %'],
+        { name: 'protein', value: '28.0 %' },
+        { name: 'fat', value: '20.0 %' },
+        { name: 'fibre', value: '3.2 %' },
+        { name: 'ash', value: '6.1 %' },
     ],
 
     feedingTitle: `The amounts stated here are guidelines only and should be adapted to meet your dog's specific dietary needs.<br/>
                   Ensure fresh drinking water is always available.`,
 
     feeding: [
-        ['45kg', '477g'],
-        ['55kg', '554g'],
-        ['60kg', '592g'],
-        ['75kg', '699g'],
-        ['85kg', '768g'],
-        ['100kg', '868g'],
+        { kilo: '45kg', grams: '477g' },
+        { kilo: '55kg', grams: '554g' },
+        { kilo: '60kg', grams: '592g' },
+        { kilo: '75kg', grams: '699g' },
+        { kilo: '85kg', grams: '768g' },
+        { kilo: '100kg', grams: '868g' }
     ]
 }

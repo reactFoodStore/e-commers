@@ -85,14 +85,14 @@ export const caringSenior = {
     ],
 
     constituents: [
-        ['protein', '23.5 %'],
-        ['fat', '10.5 %'],
-        ['fibre', '1.8 %'],
-        ['ash', '6.0 %'],
-        ['calcium', '1.2 %'],
-        ['phosphorus', '0.99 %'],
-        ['omega-3 fats', '0.33 %'],
-        ['omega-6 fats', '2.4 %']
+        { name: 'protein', value: '23.5 %' },
+        { name: 'fat', value: '10.5 %' },
+        { name: 'fibre', value: '1.8 %' },
+        { name: 'ash', value: '6.0 %' },
+        { name: 'calcium', value: '1.2 %' },
+        { name: 'phosphorus', value: '0.99 %' },
+        { name: 'omega-3 fats', value: '0.33 %' },
+        { name: 'omega-6 fats', value: '2.4 %' }
     ],
 
     feedingTitle: `Introduce EUKANUBA into your dog's diet at the first feeding gradually over 4 day period.
@@ -101,10 +101,10 @@ export const caringSenior = {
                     fresh drinking water should be available at all times`,
 
     feeding: [
-        ['20kg', '205 - 230g'],
-        ['30kg', '270 - 300g'],
-        ['40kg', '325 - 360g'],
-        ['50kg', '380 - 420g'],
-        ['70kg', '475 - 530g'],
+        { kilo: '20kg', grams: '205 - 230g' },
+        { kilo: '30kg', grams: '270 - 300g' },
+        { kilo: '40kg', grams: '325 - 360g' },
+        { kilo: '50kg', grams: '380 - 420g' },
+        { kilo: '70kg', grams: '475 - 530g' },
     ]
 }

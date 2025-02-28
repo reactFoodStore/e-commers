@@ -70,23 +70,23 @@ export const dailyCareAdult = {
     ],
 
     constituents: [
-        ['protein', '22.5 %'],
-        ['fat', '12.5 %'],
-        ['fibre', '1.6 %'],
-        ['ash', '7.6 %'],
-        ['calcium', '1.4 %'],
-        ['phosphorus', '1.1 %'],
-        ['omega-3 fats', '0.23 %'],
-        ['omega-6 fats', '2.2 %']
+        { name: 'protein', value: '22.5 %' },
+        { name: 'fat', value: '12.5 %' },
+        { name: 'fibre', value: '1.6 %' },
+        { name: 'ash', value: '7.6 %' },
+        { name: 'calcium', value: '1.4 %' },
+        { name: 'phosphorus', value: '1.1 %' },
+        { name: 'omega-3 fats', value: '0.23 %' },
+        { name: 'omega-6 fats', value: '2.2 %' }
     ],
 
     feedingTitle: `Ensure fresh drinking water is always available.`,
 
     feeding: [
-        ['5kg', '85 - 90g'],
-        ['10kg', '130 - 145g'],
-        ['20kg', '210 - 230g'],
-        ['30kg', '275 - 305g'],
-        ['40kg', '335 - 370g'],
+        { kilo: '5kg', grams: '85 - 90g' },
+        { kilo: '10kg', grams: '130 - 145g' },
+        { kilo: '20kg', grams: '210 - 230g' },
+        { kilo: '30kg', grams: '275 - 305g' },
+        { kilo: '40kg', grams: '335 - 370g' },
     ]
 }

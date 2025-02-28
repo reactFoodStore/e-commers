@@ -70,14 +70,14 @@ export const adultLargeBreed = {
     ],
 
     constituents: [
-        ['protein', '24.0 %'],
-        ['fat', '13.0 %'],
-        ['fibre', '2.1 %'],
-        ['ash', '6.3 %'],
-        ['calcium', '1.25 %'],
-        ['phosphorus', '1.04 %'],
-        ['omega-3 fats', '0.35 %'],
-        ['omega-6 fats', '2.9 %']
+        { name: 'protein', value: '24.0 %' },
+        { name: 'fat', value: '13.0 %' },
+        { name: 'fibre', value: '2.1 %' },
+        { name: 'ash', value: '6.3 %' },
+        { name: 'calcium', value: '1.25 %' },
+        { name: 'phosphorus', value: '1.04 %' },
+        { name: 'omega-3 fats', value: '0.35 %' },
+        { name: 'omega-6 fats', value: '2.9 %' }
     ],
 
     feedingTitle: `The recommended feeding amounts are merely guidelines and should be adapted depending on your dog's individual needs in order to maintain an ideal bodyweight.
@@ -85,10 +85,10 @@ export const adultLargeBreed = {
                     You should divide the total recommended feeding amount by the number of times you feed your pet per day, depending on your dog's age, activity and temperament these amount can vary. Please make sure to always provide plenty of fresh water for your dog.`,
 
     feeding: [
-        ['20kg', '205 - 230g'],
-        ['30kg', '270 - 300g'],
-        ['40kg', '330 - 365g'],
-        ['50kg', '380 - 425g'],
-        ['70kg', '475 - 530g'],
+        { kilo: '20kg', grams: '205 - 230g' },
+        { kilo: '30kg', grams: '270 - 300g' },
+        { kilo: '40kg', grams: '330 - 365g' },
+        { kilo: '50kg', grams: '380 - 425g' },
+        { kilo: '70kg', grams: '475 - 530g' },
     ]
 }

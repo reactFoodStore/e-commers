@@ -67,13 +67,13 @@ export const softHighValley = {
     ],
 
     constituents: [
-        ['protein', '27.0 %'],
-        ['fat', '13.0 %'],
-        ['fibre', '2.0 %'],
-        ['ash', '7.2 %'],
-        ['calcium', '1.25 %'],
-        ['phosphorus', '0.7 %'],
-        ['moisture', '18.0 %']
+        { name: 'protein', value: '27.0 %' },
+        { name: 'fat', value: '13.0 %' },
+        { name: 'fibre', value: '2.0 %' },
+        { name: 'ash', value: '7.2 %' },
+        { name: 'calcium', value: '1.25 %' },
+        { name: 'phosphorus', value: '0.7 %' },
+        { name: 'moisture', value: '18.0 %' }
     ],
 
     feedingTitle: `Wolf of Wilderness dry food is a complete food for adult dogs.
@@ -83,11 +83,11 @@ export const softHighValley = {
             Monitor your pet's weight and adjust feeding amounts as required. Divide the recommended daily amount into two meals if possible (mornings and evenings).`,
 
     feeding: [
-        ['3kg', '65 - 85g'],
-        ['10kg', '155 - 215g'],
-        ['20kg', '265 - 360g'],
-        ['30kg', '355 - 485g'],
-        ['50kg', '520 - 715g'],
-        ['80kg', '745 - 1015g'],
+        { kilo: '3kg', grams: '65 - 85g' },
+        { kilo: '10kg', grams: '155 - 215g' },
+        { kilo: '20kg', grams: '265 - 360g' },
+        { kilo: '30kg', grams: '355 - 485g' },
+        { kilo: '50kg', grams: '520 - 715g' },
+        { kilo: '80kg', grams: '745 - 1015g' },
     ]
 }

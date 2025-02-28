@@ -14,8 +14,8 @@ const Feeding = ({ product, panelRefs }) => {
                     <tbody>
                         {product.feeding.map((item, i) => (
                             <tr key={i}>
-                                <td>{item[0]}</td>
-                                <td>{item[1]}</td>
+                                <td>{item.kilo}</td>
+                                <td>{item.grams}</td>
                             </tr>
                         ))}
                     </tbody>

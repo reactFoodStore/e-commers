@@ -76,11 +76,11 @@ export const miniPuppy = {
     ],
 
     constituents: [
-        ['protein', '31.0 %'],
-        ['fat', '20.0 %'],
-        ['fibre', '1.4 %'],
-        ['ash', '8.0 %'],
-        ['omega-3 fats', '0,17 %']
+        { name: 'protein', value: '31.0 %' },
+        { name: 'fat', value: '20.0 %' },
+        { name: 'fibre', value: '1.4 %' },
+        { name: 'ash', value: '8.0 %' },
+        { name: 'omega-3 fats', value: '0,17 %' }
     ],
 
     feedingTitle: `Royal Canin Mini Puppy is a complete food for growing dogs. Mixed feeding with wet food pouches: `,
