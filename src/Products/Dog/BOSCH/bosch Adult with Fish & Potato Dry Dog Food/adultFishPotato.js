@@ -4,6 +4,7 @@ import frontPic from './frontPic.webp';
 import pic2 from './pic2.webp'
 
 
+
 export const adultFishPotato = {
     id: generatorID(),
 
@@ -101,3 +102,5 @@ export const adultFishPotato = {
         { kilo: '60kg', grams: '585g' },
     ]
 }
+
+

@@ -1,5 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { getDatabase, ref, set, get, child } from "firebase/database";
+import { getFirestore } from 'firebase/firestore'
 
 // Firebase конфигурация
 const firebaseConfig = {
@@ -15,6 +16,8 @@ const firebaseConfig = {
 // Инициализиране на Firebase
 const app = initializeApp(firebaseConfig);
 const database = getDatabase(app);
+export const db = getFirestore(app) //за данни
+
 
 // Асинхронна функция за запис на продукт
 export const saveProduct = async (productName, newRating,  newReview, averralRating) => {

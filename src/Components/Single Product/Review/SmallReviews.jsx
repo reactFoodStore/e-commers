@@ -1,13 +1,14 @@
-import React from 'react';
-import DogProducts from "@/Products/DogProduct";
+//import DogProducts from "@/Products/DogProduct";
 import StarRatings from 'react-star-ratings';
-import { useNavigate } from "react-router-dom";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import { useContext } from 'react';
+import DataContext from '@/context/DataContext';
 
 const SmallReviews = ({ reviews }) => {
+    const {allDogProducts} = useContext(DataContext)
     const navigate = useNavigate();
     const { id, brand } = useParams();
-    const productBrand = DogProducts.find((product) => product.name === brand);
+    const productBrand = allDogProducts.find((product) => product.name === brand);
     const product = productBrand.types.find((t) => t.id == id);
 
     const handleNavigate = () => {

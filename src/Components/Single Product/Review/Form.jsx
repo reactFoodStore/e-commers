@@ -1,13 +1,15 @@
 import { useParams } from "react-router-dom";
-import DogProducts from "@/Products/DogProduct";
+//import DogProducts from "@/Products/DogProduct";
 import { useNavigate } from "react-router-dom";
+import { useContext } from 'react';
+import DataContext from '@/context/DataContext';
 
 const Form = ({ setUserName, comment,
     setComment, ratingChanged,
     userName, reviews }) => {
-
+    const { allDogProducts } = useContext(DataContext)
     const { id, brand } = useParams();
-    const productBrand = DogProducts.find((product) => product.name === brand);
+    const productBrand = allDogProducts.find((product) => product.name === brand);
     const product = productBrand.types.find((t) => t.id == id);
     const navigate = useNavigate();
 

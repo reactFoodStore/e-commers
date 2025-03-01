@@ -1,14 +1,16 @@
-import { useState, useEffect } from "react";
-import DogProducts from '@/Products/DogProduct'
+import { useState, useEffect, useContext } from "react";
+//import DogProducts from '@/Products/DogProduct'
 import '@/Styles/productsBrand.css';
 import { useLocation } from "react-router-dom";
 import HeadComponent from "./HeadComponent";
 import ResponseButtons from "./ResponseButtons";
+import DataContext from "@/context/DataContext";
 
 const ProductsBrand = () => {
     const location = useLocation();
     const [activeLink, setActiveLink] = useState(null);
     const [className, setClassName] = useState('hidden-brand');
+    const {allDogProducts} = useContext(DataContext)
 
     const handleLinkClick = (itemName) => {
         setActiveLink(itemName);
@@ -20,7 +22,7 @@ const ProductsBrand = () => {
 
     useEffect(() => {
         const decodedPath = decodeURIComponent(location.pathname); // Декодираме URL-а
-        const activeProduct = DogProducts.find(product => `/${product.name}` === decodedPath);
+        const activeProduct = allDogProducts.find(product => `/${product.name}` === decodedPath);
         if (activeProduct) {
             setActiveLink(activeProduct.name);
         } else {
@@ -31,14 +33,14 @@ const ProductsBrand = () => {
     return (
         <>
             <HeadComponent
-                DogProducts={DogProducts}
+                DogProducts={allDogProducts}
                 handleClassChange={handleClassChange}
                 handleLinkClick={handleLinkClick}
                 activeLink={activeLink}
             />
 
             <ResponseButtons
-                DogProducts={DogProducts}
+                DogProducts={allDogProducts}
                 handleClassChange={handleClassChange}
                 className={className}
             />

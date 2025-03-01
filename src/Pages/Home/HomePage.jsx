@@ -1,12 +1,13 @@
-
 import frontPic from '@/assets/front.webp'
 import { TbTruckDelivery } from "react-icons/tb";
 import '@/Styles/homePage.css'
 
+
+
 const HomePage = () => {
    
-    //console.log(products);
-
+  
+  
 
     return (
         <main className="home-page-container">

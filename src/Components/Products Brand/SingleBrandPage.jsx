@@ -1,21 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
+import DataContext from '../../context/DataContext';
 import { useParams } from "react-router-dom";
-import DogProducts from "@/Products/DogProduct";
+//import DogProducts from "@/Products/DogProduct";
 import { Link } from "react-router-dom";
 import '@/Styles/singleBrandPage.css';
 import StarRatings from 'react-star-ratings';
 import useLoadData from '@/Hooks/LoadData';
 
 const SingleBrandPage = () => {
+    const {allDogProducts} = useContext(DataContext)
     const { allProductRating, loadRating } = useLoadData();
     const { brand } = useParams();
-    const dogProductBrand = DogProducts.find(product => product.name == brand);
+    const dogProductBrand = allDogProducts.find(product => product.name == brand);
     const dogModels = dogProductBrand.types;
     const [isLoading, setIsLoading] = useState(true);
 
-    //console.log(allProductRating);
-   // console.log(dogProductBrand);
-    
 
     useEffect(() => {
         setIsLoading(true); 
