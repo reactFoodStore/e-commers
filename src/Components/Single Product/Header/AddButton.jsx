@@ -1,21 +1,22 @@
-import { useContext } from "react";
+import { useContext, useCallback } from "react";
 import { MdAddShoppingCart } from "react-icons/md";
 import DataContext from '@/context/DataContext';
 import { notification } from 'antd';
+import React from "react";
 
-const AddButton = ({ product, choicePackage, quantity, totalPrice }) => {
+const AddButton = React.memo(({ product, choicePackage, quantity, totalPrice }) => {
     const [api, contextHolder] = notification.useNotification();
-    const { cart, setCart } = useContext(DataContext)
+    const { cart, setCart } = useContext(DataContext);
 
-    const openNotificationWithIcon = (type) => {
+    const openNotificationWithIcon = useCallback((type) => {
         api[type]({
             message: 'Cart',
             description: 'Product added.',
             duration: 1.2
         });
-    };
+    }, [api]);
 
-    const addToCart = () => {
+    const addToCart = useCallback(() => {
         const newItem = {
             id: product.id,
             img: product.img,
@@ -43,12 +44,14 @@ const AddButton = ({ product, choicePackage, quantity, totalPrice }) => {
             }
             return item;
         });
+
         if (!found) {
             updatedCart.push(newItem);
         }
+
         setCart(updatedCart);
         openNotificationWithIcon('success');
-    };
+    }, [cart, setCart, product, choicePackage, quantity, totalPrice, openNotificationWithIcon]);
 
     return (
         <>
@@ -59,11 +62,12 @@ const AddButton = ({ product, choicePackage, quantity, totalPrice }) => {
                 disabled={!product.inStock}
                 style={{ backgroundColor: product.inStock ? "" : 'red' }}
             >
-                {product.inStock ? 'Add to Cart' : 'Out ot stock'}
+                {product.inStock ? 'Add to Cart' : 'Out of stock'}
                 <MdAddShoppingCart className='button-icon' />
             </button>
         </>
     );
-}
+});
 
 export default AddButton;
+

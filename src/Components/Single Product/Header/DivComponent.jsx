@@ -1,19 +1,16 @@
-import React from 'react';
+import React, { memo, useCallback } from 'react';
 
-const DivComponent = ({quantity, setQuantity, totalPrice}) => {
+const DivComponent = ({ quantity, setQuantity, totalPrice }) => {
+    const decrement = useCallback(() => setQuantity(t => t - 1), [setQuantity]);
+    const increment = useCallback(() => setQuantity(t => t + 1), [setQuantity]);
 
     return (
         <div className='total-price-div'>
             <fieldset className='quantity-buttons'>
                 <legend>Quantity</legend>
-                <button
-                    disabled={quantity > 1 ? false : true}
-                    onClick={() => setQuantity(t => t - 1)}
-                >➖</button>
-
+                <button disabled={quantity <= 1} onClick={decrement}>➖</button>
                 <b>{quantity}</b>
-
-                <button onClick={() => setQuantity(t => t + 1)}>➕</button>
+                <button onClick={increment}>➕</button>
             </fieldset>
 
             <p className='total-price-message'>Total price: &pound; <b>{totalPrice}</b></p>
@@ -21,4 +18,5 @@ const DivComponent = ({quantity, setQuantity, totalPrice}) => {
     );
 }
 
-export default DivComponent;
+export default memo(DivComponent);
+

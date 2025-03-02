@@ -1,20 +1,26 @@
-import React from 'react';
+import React, { memo, useCallback } from 'react';
 
-const SecondSection = ({choicePackage, setChoicePackage, product}) => {
+const SecondSection = ({ choicePackage, setChoicePackage, product }) => {
+    const handleChoiceClick = useCallback(
+        (choice) => () => setChoicePackage(choice),
+        [setChoicePackage]
+    );
 
     return (
         <section>
             <p><b>{choicePackage.package}</b> / Price: <b>&pound;{choicePackage.price}</b></p>
             <div className='package-choice-container'>
-                {product.choiceItem.map((choice, i) =>
-                    <div key={i} className='package-choice' onClick={() => setChoicePackage(choice)}>
+                {product.choiceItem.map((choice, i) => (
+                    <div key={i} className='package-choice' onClick={handleChoiceClick(choice)}>
                         <kbd>package: {choice.package}</kbd>
                         <span>price: &pound;{choice.price}</span>
                     </div>
-                )}
+                ))}
             </div>
         </section>
     );
 }
 
-export default SecondSection;
+export default memo(SecondSection);
+
+

@@ -7,10 +7,13 @@ import { db } from "@/Hooks/firebase";
 import { doc, getDocs, collection, setDoc } from 'firebase/firestore'
 
 
-//Качва всички продукти 
+
+/*
+import { doc, getDocs, collection, setDoc } from 'firebase/firestore'
+Качва всички продукти 
 const onsubmitMovie = async () => {
     try {
-        for (const product of DogProducts) {
+        for (const product of nameOfLists ) {
             for (const singleProduct of product.types) {
                 const productRef = doc(db, "DogProducts", product.name, "types", singleProduct.name);
 
@@ -23,9 +26,11 @@ const onsubmitMovie = async () => {
     }
 };
 //onsubmitMovie();
+*/
+
 
 //функция за извличане на 1 марка от продуктите
-const getMovieList = async (brand) => {
+const getDogProducts = async (brand) => {
 
     const movieCollectionRef = collection(db, 'DogProducts', brand, 'types')
 
@@ -54,10 +59,10 @@ const loadData = async () => {
     }
 
     // Извличаме данни за всяка марка
-    const bosch = await getMovieList('BOSCH');
-    const royalCanin = await getMovieList("ROYAL CANIN");
-    const wolfOfWilderness = await getMovieList('WOLF OF WILDERNESS');
-    const eucanubaTypes = await getMovieList('EUCANUBA');
+    const bosch = await getDogProducts('BOSCH');
+    const royalCanin = await getDogProducts("ROYAL CANIN");
+    const wolfOfWilderness = await getDogProducts('WOLF OF WILDERNESS');
+    const eucanubaTypes = await getDogProducts('EUCANUBA');
 
     const AllDogProducts = [
         {

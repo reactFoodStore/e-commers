@@ -9,6 +9,10 @@
 
 
 
+                              Снимките са в 
+                               https://food-store.imgbb.com/
+                               логва се през гугъл акаунда
+
                                       GitHub
                                     reactFoodStore
                                     pass: reactFood.store25

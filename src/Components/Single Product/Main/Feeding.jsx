@@ -7,7 +7,7 @@ const Feeding = ({ product, panelRefs }) => {
                 <table>
                     <thead>
                         <tr>
-                            <th>Dog's weight</th>
+                            <th>Pet weight</th>
                             <th>Serving in g/day</th>
                         </tr>
                     </thead>

@@ -2,33 +2,57 @@ import { createContext, useState, useEffect } from "react";
 import { DogProducts } from "../Products/DogProduct";
 import '@/Styles/singleBrandPage.css';
 
+import CatProducts from "../Products/CatProducts";
+
+
 const DataContext = createContext({});
 
 export const DataProvider = ({ children }) => {
     const [cart, setCart] = useState([]);
     const [allDogProducts, setAllDogProducts] = useState([]);
-    const [isLoading, setIsLoading] = useState(true); // Ново - следим дали зареждаме
+    const [isLoading, setIsLoading] = useState(true);
 
+    // 📌 Възстановяване на cart от sessionStorage при първоначално зареждане
+    useEffect(() => {
+        const storedCart = sessionStorage.getItem("cart");
+
+        if (storedCart) {
+            try {
+                setCart(JSON.parse(storedCart)); // Опитайте се да парснете данните
+            } catch (error) {
+                console.error("Error parsing cart from sessionStorage:", error);
+            }
+        }
+    }, []);
+
+    // 📌 Записване на cart в sessionStorage всеки път когато се променя
+    useEffect(() => {
+        if (cart.length > 0) {
+            try {
+                sessionStorage.setItem("cart", JSON.stringify(cart)); // Записване на cart в sessionStorage
+            } catch (error) {
+                console.error("Error saving cart to sessionStorage:", error);
+            }
+        } else {
+            sessionStorage.removeItem("cart"); // Ако кошницата е празна, премахваме записа от sessionStorage
+        }
+    }, [cart]); 
+
+    // Зареждаме продуктите
     useEffect(() => {
         const storedData = sessionStorage.getItem("allDogProducts");
 
         if (storedData) {
-            // Ако вече има данни в sessionStorage, ги използваме
             setAllDogProducts(JSON.parse(storedData));
             setIsLoading(false);
-
             console.log('Използваме данни от sessionStorage');
-
         } else {
-            // Ако няма данни - правим заявка към Firestore
             const fetchData = async () => {
                 const products = await DogProducts();
                 sessionStorage.setItem("allDogProducts", JSON.stringify(products));
                 setAllDogProducts(products);
                 setIsLoading(false);
-
                 console.log('Използваме данните от Firebase');
-
             };
             fetchData();
         }
@@ -36,20 +60,23 @@ export const DataProvider = ({ children }) => {
 
     if (isLoading) {
         return <div className="loading-container">
+            <h1>Zoo Store</h1>
+            <h3>We deliver the best food for your pet.</h3>
             <div className="spinner"></div>
-        </div>; // Показваме нещо, докато зареждаме
+        </div>;
     }
 
     return (
-        <DataContext.Provider value={{
-            cart, setCart, allDogProducts
-        }}>
+        <DataContext.Provider value={{ cart, setCart, allDogProducts, CatProducts }}>
             {children}
         </DataContext.Provider>
     );
 };
 
 export default DataContext;
+
+
+
 
 
 

@@ -1,2 +1,2 @@
-let idCounter = 0;
+let idCounter = 20;
 export const generatorID = () => ++idCounter;
