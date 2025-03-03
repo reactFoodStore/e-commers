@@ -1,71 +1,84 @@
 import { createContext, useState, useEffect } from "react";
 import { DogProducts } from "../Products/DogProduct";
+import { CatProducts } from "../Products/CatProducts";
 import '@/Styles/singleBrandPage.css';
-
-import CatProducts from "../Products/CatProducts";
 
 
 const DataContext = createContext({});
 
 export const DataProvider = ({ children }) => {
+
     const [cart, setCart] = useState([]);
     const [allDogProducts, setAllDogProducts] = useState([]);
+    const [allCatProducts, setAllCatProducts] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
-    const [choiceToView, setChoiceToView] = useState('') //какъв продукт визуализираме cat- dog
 
-    // 📌 Възстановяване на cart от sessionStorage при първоначално зареждане
+    const [choiceToView, setChoiceToView] = useState(() => {
+        return JSON.parse(sessionStorage.getItem("choiceToView")) || ''; // Ако няма записано, остава празно - избор на вид продукт за раглеждане
+    });
+
+    //  Възстановява cart от sessionStorage при първоначално зареждане
     useEffect(() => {
         const storedCart = sessionStorage.getItem("cart");
 
         if (storedCart) {
             try {
-                setCart(JSON.parse(storedCart)); // Опитайте се да парснете данните
+                setCart(JSON.parse(storedCart));
             } catch (error) {
                 console.error("Error parsing cart from sessionStorage:", error);
             }
         }
     }, []);
 
-    // 📌 Записване на cart в sessionStorage всеки път когато се променя
+
+    // Записва cart в sessionStorage всеки път когато се променя
     useEffect(() => {
         if (cart.length > 0) {
             try {
-                sessionStorage.setItem("cart", JSON.stringify(cart)); // Записване на cart в sessionStorage
+                sessionStorage.setItem("cart", JSON.stringify(cart));
             } catch (error) {
                 console.error("Error saving cart to sessionStorage:", error);
             }
         } else {
-            sessionStorage.removeItem("cart"); // Ако кошницата е празна, премахваме записа от sessionStorage
+            sessionStorage.removeItem("cart");
         }
     }, [cart]);
 
 
+    //Записва избора за cat или dog за да го вземе при рефреш
     useEffect(() => {
-        sessionStorage.setItem("choiceToView", JSON.stringify(choiceToView));
+        if (choiceToView !== '' && !sessionStorage.getItem("choiceToView")) {
+            sessionStorage.setItem("choiceToView", JSON.stringify(choiceToView));
+            console.log('choiceToView - е записано в session storage');
+        }
     }, [choiceToView]);
+
 
     // Зареждаме продуктите
     useEffect(() => {
-        const storedData = sessionStorage.getItem("allDogProducts");
-        const storedChoiceToView = sessionStorage.getItem("choiceToView")
-        
-        if (storedChoiceToView) { setChoiceToView(JSON.parse(storedChoiceToView))}
+        const storedDogData = sessionStorage.getItem("allDogProducts"); // взема dogProducts
+        const storedCatData = sessionStorage.getItem("allCatProducts"); // взема CatProducts
 
-        if (storedData) {
-            setAllDogProducts(JSON.parse(storedData));
+        if (storedDogData && storedCatData) {
+            setAllCatProducts(JSON.parse(storedCatData))
+            setAllDogProducts(JSON.parse(storedDogData));
             setIsLoading(false);
             console.log('Използваме данни от sessionStorage');
         } else {
             const fetchData = async () => {
-                const products = await DogProducts();
-                sessionStorage.setItem("allDogProducts", JSON.stringify(products));
-                setAllDogProducts(products);
+                const dogProducts = await DogProducts();
+                const catProducts = await CatProducts();
+                sessionStorage.setItem("allDogProducts", JSON.stringify(dogProducts));
+                sessionStorage.setItem("allCatProducts", JSON.stringify(catProducts));
+                setAllDogProducts(dogProducts);
+                setAllCatProducts(catProducts);
                 setIsLoading(false);
                 console.log('Използваме данните от Firebase');
             };
             fetchData();
         }
     }, []);
+
 
     if (isLoading) {
         return <div className="loading-container">
@@ -74,10 +87,11 @@ export const DataProvider = ({ children }) => {
             <div className="spinner"></div>
         </div>;
     }
+    
 
     return (
         <DataContext.Provider value={{
-            cart, setCart, allDogProducts, CatProducts,
+            cart, setCart, allDogProducts, allCatProducts,
             choiceToView, setChoiceToView
         }}>
             {children}

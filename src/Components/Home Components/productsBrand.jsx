@@ -10,7 +10,7 @@ const ProductsBrand = () => {
     const location = useLocation();
     const [activeLink, setActiveLink] = useState(null);
     const [className, setClassName] = useState('hidden-brand');
-    const {allDogProducts} = useContext(DataContext)
+    const { allDogProducts, CatProducts, choiceToView, setChoiceToView } = useContext(DataContext)
 
     const handleLinkClick = (itemName) => {
         setActiveLink(itemName);
@@ -40,7 +40,7 @@ const ProductsBrand = () => {
             />
 
             <ResponseButtons
-                DogProducts={allDogProducts}
+                products={allDogProducts}
                 handleClassChange={handleClassChange}
                 className={className}
             />
