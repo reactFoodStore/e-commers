@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useContext } from 'react';
+import DataContext from '../context/DataContext';
 import { useSearchParams } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import '@/Styles/successPage.css'
@@ -7,6 +8,7 @@ const SuccessPage = () => {
   const [searchParams] = useSearchParams();
   const sessionId = searchParams.get("session_id");
   const [sessionData, setSessionData] = useState(null);
+  const {setCart} = useContext(DataContext)
 
   useEffect(() => {
     const fetchSession = async () => {
@@ -16,6 +18,7 @@ const SuccessPage = () => {
         const response = await fetch(`/.netlify/functions/get-session?session_id=${sessionId}`);
         const data = await response.json();
         setSessionData(data);
+        setCart([])
       } catch (error) {
         console.error("Error fetching session data:", error);
       }
@@ -45,7 +48,7 @@ const SuccessPage = () => {
             <p><strong>Payment Status:</strong> {sessionData.payment_status}✔</p>
             <p><strong>Total Amount:</strong> £{(sessionData.amount_total / 100).toFixed(2)}</p>
             <p className='payment-id'><b>Payment:</b> {sessionData.payment_intent}</p>
-            <span>Please save this number if you have any questions about your order</span>
+            <span>Please save this number for any questions about your order</span>
           </div>
         ) : (
           null

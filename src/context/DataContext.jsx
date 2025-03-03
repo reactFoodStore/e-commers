@@ -11,6 +11,7 @@ export const DataProvider = ({ children }) => {
     const [cart, setCart] = useState([]);
     const [allDogProducts, setAllDogProducts] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [choiceToView, setChoiceToView] = useState('') //какъв продукт визуализираме cat- dog
 
     // 📌 Възстановяване на cart от sessionStorage при първоначално зареждане
     useEffect(() => {
@@ -36,11 +37,19 @@ export const DataProvider = ({ children }) => {
         } else {
             sessionStorage.removeItem("cart"); // Ако кошницата е празна, премахваме записа от sessionStorage
         }
-    }, [cart]); 
+    }, [cart]);
+
+
+    useEffect(() => {
+        sessionStorage.setItem("choiceToView", JSON.stringify(choiceToView));
+    }, [choiceToView]);
 
     // Зареждаме продуктите
     useEffect(() => {
         const storedData = sessionStorage.getItem("allDogProducts");
+        const storedChoiceToView = sessionStorage.getItem("choiceToView")
+        
+        if (storedChoiceToView) { setChoiceToView(JSON.parse(storedChoiceToView))}
 
         if (storedData) {
             setAllDogProducts(JSON.parse(storedData));
@@ -61,13 +70,16 @@ export const DataProvider = ({ children }) => {
     if (isLoading) {
         return <div className="loading-container">
             <h1>Zoo Store</h1>
-            <h3>We deliver the best food for your pet.</h3>
+            <h3> The best food for your pet.</h3>
             <div className="spinner"></div>
         </div>;
     }
 
     return (
-        <DataContext.Provider value={{ cart, setCart, allDogProducts, CatProducts }}>
+        <DataContext.Provider value={{
+            cart, setCart, allDogProducts, CatProducts,
+            choiceToView, setChoiceToView
+        }}>
             {children}
         </DataContext.Provider>
     );
