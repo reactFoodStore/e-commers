@@ -8,7 +8,7 @@ import StarRatings from 'react-star-ratings';
 import useLoadData from '@/Hooks/LoadData';
 
 const SingleBrandPage = () => {
-    const {allDogProducts} = useContext(DataContext)
+    const {allDogProducts, choiceToView} = useContext(DataContext)
     const { allProductRating, loadRating } = useLoadData();
     const { brand } = useParams();
     const dogProductBrand = allDogProducts.find(product => product.name == brand);

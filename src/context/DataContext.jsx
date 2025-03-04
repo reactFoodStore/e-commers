@@ -2,7 +2,7 @@ import { createContext, useState, useEffect } from "react";
 import { DogProducts } from "../Products/DogProduct";
 import { CatProducts } from "../Products/CatProducts";
 import '@/Styles/singleBrandPage.css';
-
+import frontPic from '@/assets/front.webp'
 
 const DataContext = createContext({});
 
@@ -14,7 +14,7 @@ export const DataProvider = ({ children }) => {
     const [isLoading, setIsLoading] = useState(true);
 
     const [choiceToView, setChoiceToView] = useState(() => {
-        return JSON.parse(sessionStorage.getItem("choiceToView")) || ''; // Ако няма записано, остава празно - избор на вид продукт за раглеждане
+        return JSON.parse(sessionStorage.getItem("choiceToView")) || [];  // Ако няма записано, остава празно - избор на вид продукт за раглеждане
     });
 
     //  Възстановява cart от sessionStorage при първоначално зареждане
@@ -47,10 +47,8 @@ export const DataProvider = ({ children }) => {
 
     //Записва избора за cat или dog за да го вземе при рефреш
     useEffect(() => {
-        if (choiceToView !== '' && !sessionStorage.getItem("choiceToView")) {
-            sessionStorage.setItem("choiceToView", JSON.stringify(choiceToView));
-            console.log('choiceToView - е записано в session storage');
-        }
+        sessionStorage.setItem("choiceToView", JSON.stringify(choiceToView));
+        console.log('choiceToView - записано в sessionStorage:', choiceToView);
     }, [choiceToView]);
 
 
@@ -82,12 +80,13 @@ export const DataProvider = ({ children }) => {
 
     if (isLoading) {
         return <div className="loading-container">
+            <img src={frontPic} alt="front-pic" className="front-pic" />
             <h1>Zoo Store</h1>
             <h3> The best food for your pet.</h3>
             <div className="spinner"></div>
         </div>;
     }
-    
+
 
     return (
         <DataContext.Provider value={{

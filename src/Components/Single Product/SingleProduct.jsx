@@ -15,7 +15,7 @@ const SingleProduct = () => {
         reviews
     } = useLoadData()
 
-    const { allDogProducts } = useContext(DataContext)
+    const { allDogProducts, allCatProducts, choiceToView } = useContext(DataContext)
     const { id, brand } = useParams();
     const productBrand = allDogProducts.find((product) => product.name === brand);
     const product = productBrand.types.find((t) => t.id == id);

@@ -17,7 +17,6 @@
 
 .container-review section {
     flex: 1;
-    width: 100%;
     max-width: 30em;
     height: auto;
     overflow: auto;
@@ -55,14 +54,14 @@
 
 .review-form>input[type="text"] {
     height: 2em;
-    width: 100%;
     max-width: 15em;
 }
 
 .review-form button {
-    width: 100%;
-    max-width: 10em;
+    max-width: 15em;
     padding: 0.4em;
+    padding-left: 1em;
+    padding-right: 1em;
     border-radius: 0.5em;
     background-color: rgb(252, 164, 0);
     border: none;
