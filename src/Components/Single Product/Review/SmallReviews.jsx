@@ -5,17 +5,36 @@ import { useContext } from 'react';
 import DataContext from '@/context/DataContext';
 
 const SmallReviews = ({ reviews }) => {
-    const {allDogProducts} = useContext(DataContext)
+    const { allDogProducts, allCatProducts, choiceToView } = useContext(DataContext);
     const navigate = useNavigate();
     const { id, brand } = useParams();
-    const productBrand = allDogProducts.find((product) => product.name === brand);
-    const product = productBrand.types.find((t) => t.id == id);
+
+    const findProductBrand = () => {
+        if (choiceToView === 'dog') {
+            return allDogProducts.find(product => product.name === brand);
+        } else {
+            return allCatProducts.find(product => product.name === brand);
+        }
+        return null;
+    };
+
+    const productBrand = findProductBrand();
+
+    if (!productBrand) {
+        return <p className="error-message">⚠ Brand not found!</p>;
+    }
+
+    const product = productBrand.types?.find((t) => t.id == id);
+
+    if (!product) {
+        return <p className="error-message">⚠ Product not found!</p>;
+    }
 
     const handleNavigate = () => {
         navigate(`/${productBrand.name}/${product.id}/reviews`, {
             state: { productData: reviews }
-        })
-    }
+        });
+    };
 
     return (
         <aside className='small-review'>
@@ -25,7 +44,8 @@ const SmallReviews = ({ reviews }) => {
                     <main key={i} className='section-single-review'>
                         <span>{item.date}</span><hr className='vertical-line' />
                         <span>{item.name}</span>
-                        <br /><StarRatings
+                        <br />
+                        <StarRatings
                             rating={item.rating}
                             starRatedColor="darkorange"
                             numberOfStars={5}
@@ -38,14 +58,11 @@ const SmallReviews = ({ reviews }) => {
                 )
             }
             {reviews.length > 4 &&
-                <span
-                    onClick={handleNavigate}
-                    className="navigation-review"
-                >
+                <span onClick={handleNavigate} className="navigation-review">
                     View all reviews for this product...
                 </span>}
         </aside>
     );
-}
+};
 
 export default SmallReviews;

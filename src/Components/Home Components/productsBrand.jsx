@@ -1,48 +1,44 @@
-import { useState, useEffect, useContext } from "react";
-//import DogProducts from '@/Products/DogProduct'
+import { useState, useContext } from "react";
 import '@/Styles/productsBrand.css';
-import { useLocation } from "react-router-dom";
 import HeadComponent from "./HeadComponent";
 import ResponseButtons from "./ResponseButtons";
 import DataContext from "@/context/DataContext";
 
 const ProductsBrand = () => {
-    const location = useLocation();
-    const [activeLink, setActiveLink] = useState(null);
-    const [className, setClassName] = useState('hidden-brand');
-    const { allDogProducts, CatProducts, choiceToView, setChoiceToView } = useContext(DataContext)
 
-    const handleLinkClick = (itemName) => {
-        setActiveLink(itemName);
-    };
+    const [classNameDog, setClassNameDog] = useState('hidden-brand-dog');
+    const [classNameCat, setClassNameCat] = useState('hidden-brand-cat');
+    const { allDogProducts, allCatProducts, setChoiceToView } = useContext(DataContext)
 
-    const handleClassChange = () => {
-        setClassName(prevClass => prevClass === 'hidden-brand' ? 'hidden-brand active' : 'hidden-brand');
-    };
+    const handleClassChange = (pet) => {
 
-    useEffect(() => {
-        const decodedPath = decodeURIComponent(location.pathname); // Декодираме URL-а
-        const activeProduct = allDogProducts.find(product => `/${product.name}` === decodedPath);
-        if (activeProduct) {
-            setActiveLink(activeProduct.name);
-        } else {
-            setActiveLink(null);
+        if (pet === "dog" || pet === 'cat') {
+            setChoiceToView(pet);
+            setClassNameCat("hidden-brand-cat");
+            setClassNameDog("hidden-brand-dog");
+        } else if (pet === 'class dog') {
+            setClassNameCat("hidden-brand-cat");
+            setClassNameDog(prevClass => prevClass.includes("active") ? "hidden-brand-dog" : "hidden-brand-dog active");
+        } else if (pet === 'class cat') {
+            setClassNameDog("hidden-brand-dog");
+            setClassNameCat(prevClass => prevClass.includes("active") ? "hidden-brand-cat" : "hidden-brand-cat active");
         }
-    }, [location]);
+    };
 
     return (
         <>
             <HeadComponent
-                DogProducts={allDogProducts}
+                allCatProducts={allCatProducts}
+                allDogProducts={allDogProducts}
                 handleClassChange={handleClassChange}
-                handleLinkClick={handleLinkClick}
-                activeLink={activeLink}
             />
 
             <ResponseButtons
-                products={allDogProducts}
+                allCatProducts={allCatProducts}
+                allDogProducts={allDogProducts}
                 handleClassChange={handleClassChange}
-                className={className}
+                classNameDog={classNameDog}
+                classNameCat={classNameCat}
             />
         </>
     );

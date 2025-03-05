@@ -1,6 +1,5 @@
-import React from 'react';
-import { useState, useEffect } from "react";
-import './header.css'
+import React, { useState, useEffect } from "react";
+import './header.css';
 import "react-image-gallery/styles/css/image-gallery.css";
 import ImageGallery from "react-image-gallery";
 import SectionComponent from './SectionComponent';
@@ -8,27 +7,29 @@ import DivComponent from './DivComponent';
 import SecondSection from './SecondSection';
 import AddButton from './AddButton';
 
-
 const Header = ({ product, currentRating, allRatings }) => {
+    if (!product || !product.choiceItem) {
+        return <p className="error-message">⚠ Грешка: Продуктът не е намерен!</p>;
+    }
 
-    const [choicePackage, setChoicePackage] = useState(product.choiceItem[0])
-    const [quantity, setQuantity] = useState(1)
-    const [totalPrice, setTotalPrice] = useState(quantity * choicePackage.price)
+    const [choicePackage, setChoicePackage] = useState(product.choiceItem[0]);
+    const [quantity, setQuantity] = useState(1);
+    const [totalPrice, setTotalPrice] = useState(quantity * choicePackage.price);
 
-    const images = product.pictures.map((img, index) => ({
+    const images = product.pictures?.map((img) => ({
         original: img,
         thumbnail: img,
-    }));
+    })) || [];
 
     useEffect(() => {
-        const currPrice = choicePackage.price * 100
-        const result = ((quantity * currPrice) / 100).toFixed(2)
+        if (!choicePackage || !choicePackage.price) return;
+
+        const currPrice = choicePackage.price * 100;
+        const result = ((quantity * currPrice) / 100).toFixed(2);
         if (result !== totalPrice) {
             setTotalPrice(result);
         }
-    }, [choicePackage, quantity])
-
-
+    }, [choicePackage, quantity]);
 
     return (
         <header className='header'>
@@ -59,10 +60,12 @@ const Header = ({ product, currentRating, allRatings }) => {
                     product={product}
                     choicePackage={choicePackage}
                     quantity={quantity}
-                    totalPrice={totalPrice} />
+                    totalPrice={totalPrice}
+                />
             </div>
         </header>
     );
-}
+};
 
 export default Header;
+

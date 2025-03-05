@@ -2,7 +2,7 @@
     width: 90%;
     margin: 3em auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
     gap: 1em;
     max-width: 1900px;
     justify-items: center;
@@ -16,7 +16,7 @@
     border-radius: 0.5em;
     cursor: pointer;
     gap: 0.4em;
-    max-width: 20em;
+    width: 20em;
     height: 10em;
     transition: 0.3s;
     text-decoration: none;
@@ -96,7 +96,7 @@
 
     .product-short-description {
         gap: 0.2em;
-        max-width: 19em;
+        width: 19em;
     }
 
     .brand-page-container {

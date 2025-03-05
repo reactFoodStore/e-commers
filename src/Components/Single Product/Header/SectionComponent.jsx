@@ -15,7 +15,7 @@ const SectionComponent = ({ product, currentRating, allRatings }) => {
                     starDimension="1.1em"
                     starSpacing="1px"
                 />
-                <span>({allRatings.length ? allRatings.length : "be the first to rate this product."})</span>
+                <span>({allRatings.length ? allRatings.length : "no ratings yet"})</span>
             </div>
             <p className='product-title'>{product.title}.</p>
         </section>

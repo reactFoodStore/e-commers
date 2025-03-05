@@ -3,6 +3,7 @@ import { MdAddShoppingCart } from "react-icons/md";
 import DataContext from '@/context/DataContext';
 import { notification } from 'antd';
 import React from "react";
+import { CiDeliveryTruck } from "react-icons/ci";
 
 const AddButton = React.memo(({ product, choicePackage, quantity, totalPrice }) => {
     const [api, contextHolder] = notification.useNotification();
@@ -65,6 +66,11 @@ const AddButton = React.memo(({ product, choicePackage, quantity, totalPrice }) 
                 {product.inStock ? 'Add to Cart' : 'Out of stock'}
                 <MdAddShoppingCart className='button-icon' />
             </button>
+            <div className="delivery-info-text">
+                <span><CiDeliveryTruck /></span>
+                <p >  free delivery: 3-5 working days</p>
+            </div>
+         
         </>
     );
 });

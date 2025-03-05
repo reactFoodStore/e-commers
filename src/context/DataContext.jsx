@@ -14,7 +14,8 @@ export const DataProvider = ({ children }) => {
     const [isLoading, setIsLoading] = useState(true);
 
     const [choiceToView, setChoiceToView] = useState(() => {
-        return JSON.parse(sessionStorage.getItem("choiceToView")) || [];  // Ако няма записано, остава празно - избор на вид продукт за раглеждане
+        return JSON.parse(sessionStorage.getItem("choiceToView")) || '';
+        // Ако няма записано, остава празно - избор на вид продукт за раглеждане
     });
 
     //  Възстановява cart от sessionStorage при първоначално зареждане
@@ -48,7 +49,6 @@ export const DataProvider = ({ children }) => {
     //Записва избора за cat или dog за да го вземе при рефреш
     useEffect(() => {
         sessionStorage.setItem("choiceToView", JSON.stringify(choiceToView));
-        console.log('choiceToView - записано в sessionStorage:', choiceToView);
     }, [choiceToView]);
 
 

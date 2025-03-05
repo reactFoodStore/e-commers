@@ -34,15 +34,3 @@
     font-size: 2em;
     color: rgb(0, 105, 32);
 }
-
-
-
-
-
-
-@media (max-width:496px) {
-
-    .home-page-container {
-        margin-top: 0; 
-    }
-}

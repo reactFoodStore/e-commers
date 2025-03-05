@@ -1,48 +1,62 @@
 import React, { useState, useEffect, useContext } from 'react';
 import DataContext from '../../context/DataContext';
-import { useParams } from "react-router-dom";
-//import DogProducts from "@/Products/DogProduct";
-import { Link } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import '@/Styles/singleBrandPage.css';
 import StarRatings from 'react-star-ratings';
 import useLoadData from '@/Hooks/LoadData';
 
 const SingleBrandPage = () => {
-    const {allDogProducts, choiceToView} = useContext(DataContext)
+    const { allDogProducts, choiceToView, allCatProducts } = useContext(DataContext);
     const { allProductRating, loadRating } = useLoadData();
     const { brand } = useParams();
-    const dogProductBrand = allDogProducts.find(product => product.name == brand);
-    const dogModels = dogProductBrand.types;
+    const [productBrand, setProductBrand] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
 
-
     useEffect(() => {
-        setIsLoading(true); 
+        if (!brand || !choiceToView) return;
 
-        loadRating(dogProductBrand.name);
+        setIsLoading(true);
+        setProductBrand(null); 
+
+        const foundBrand = choiceToView === 'dog'
+            ? allDogProducts.find(product => product.name === brand)
+            : allCatProducts.find(product => product.name === brand);
+
+        setProductBrand(foundBrand);
+
+        if (foundBrand) {
+            loadRating(foundBrand.name);
+        }
 
         const timer = setTimeout(() => setIsLoading(false), 500);
+        return () => clearTimeout(timer);
+    }, [choiceToView, brand]); 
 
-        return () => clearTimeout(timer); 
-    }, [brand]); 
+    if (!productBrand) {
+        return (
+            <div className="loading-container">
+                <p>⚠ Product not found!</p>
+            </div>
+        );
+    }
 
     if (isLoading) {
-        return <div className="loading-container">
-            <p>Loading products...</p>
-            <div className="spinner"></div>
-        </div>;
+        return (
+            <div className="loading-container">
+                <p>Loading products...</p>
+                <div className="spinner"></div>
+            </div>
+        );
     }
 
     return (
         <main className='brand-page-container'>
-            {dogModels.map((product, i) => {
-                let currentRating = 0;
-                const currentName = allProductRating.filter((item) => item[0] === product.name);
-                if (currentName.length) { currentRating = currentName[0][1].Averral; }
+            {productBrand.types.map((product) => {
+                const currentRating = allProductRating.find((item) => item[0] === product.name)?.[1]?.Averral || 0;
 
                 return (
-                    <Link to={`/${dogProductBrand.name}/${product.id}`} key={i} className='product-short-description'>
-                        <img src={product.img} alt="product-img"  loading="lazy" />
+                    <Link to={`/${productBrand.name}/${product.id}`} key={product.id} className='product-short-description'>
+                        <img src={product.img} alt="product-img" loading="lazy" />
                         <section>
                             <p>{product.name}</p>
                             <StarRatings
@@ -54,16 +68,17 @@ const SingleBrandPage = () => {
                                 starSpacing="0.01px"
                             />
                             <kbd>Price: &pound;<b>{product.choiceItem[0].price}</b> </kbd>
-                            {product.inStock ?
-                                <span className='in-stock'>In Stock ✔</span> :
-                                <span className='oth-of-order'>Out of stock ✖</span>}
+                            {product.inStock ? (
+                                <span className='in-stock'>In Stock ✔</span>
+                            ) : (
+                                <span className='oth-of-order'>Out of stock ✖</span>
+                            )}
                         </section>
                     </Link>
                 );
             })}
         </main>
     );
-}
+};
 
 export default SingleBrandPage;
-

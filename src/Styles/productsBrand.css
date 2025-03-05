@@ -1,54 +1,30 @@
-.ul-name-of-product {
-    display: flex;
-    width: 100vw;
-    padding: 0.5em;
-    margin: 1em auto;
-    justify-content: space-around;
-    gap: 1em;
-    list-style: none;
-    flex-wrap: wrap;
+.product-navigation-tab {
+    width: 100%;
     background-color: rgb(233, 228, 228);
-    position: relative;
+    margin: 1em auto;
+    padding: 0.3em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6em;
 }
 
-.ul-name-of-product a {
-    text-decoration: none;
-    font-size: 0.65em;
-    font-style: italic;
-    font-family: Arial, Helvetica, sans-serif;
-    letter-spacing: 1px;
-    color: rgb(104, 104, 104);
+.popover{
+    cursor: pointer;
+    color: rgb(110, 110, 110);
 }
+
 
 ul .active2 {
     color: black;
-    position: relative;
 }
 
-ul .active2::after {
-    content: '';
-    position: absolute;
-    top: 115%;
-    left: -1px;
-    right: -1px;
-    background-color: rgb(133, 133, 133);
-    height: 0.2em;
-}
 
 .after-div-brand {
-    color: rgb(92, 99, 105);
-    background-color: rgb(239, 240, 241);
-    width: 100%;
-    text-align: center;
-    position: fixed;
-    font-size: 1.3em;
-    text-decoration: underline;
-    padding: 0.5em;
-    top: 3em;
     display: none;
 }
 
-.hidden-brand {
+.hidden-brand-dog {
     background-color: rgb(243, 243, 243);
     width: 100%;
     height: auto;
@@ -59,50 +35,67 @@ ul .active2::after {
     align-content: center;
     list-style: none;
     position: fixed;
-    top: 6.3em;
+    top: 6.6em;
     bottom: 0;
     z-index: 10;
     transition: 0.3s;
     margin-left: -100%;
-    overflow: auto;
+
+}
+
+.hidden-brand-cat {
+    background-color: rgb(243, 243, 243);
+    width: 100%;
+    height: auto;
+    display: flex;
+    gap: 1em;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    list-style: none;
+    position: fixed;
+    top: 6.6em;
+    bottom: 0;
+    z-index: 10;
+    transition: 0.3s;
+    margin-left: 100%;
 }
 
 .active {
     margin: 0;
 }
 
-.hidden-brand li a {
+.hidden-brand-dog li a,
+.hidden-brand-cat li a {
     overflow: hidden;
 }
 
-.hidden-brand li img {
+.hidden-brand-dog li img,
+.hidden-brand-cat li img {
     border: 3px solid rgb(209, 204, 204);
     border-radius: 50%;
 }
 
 
-@media (max-width:600px) {
-    .ul-name-of-product li {
-        font-size: 1.3em;
-    }
-}
 
 
 @media (max-width:496px) {
+
     .ul-name-of-product {
-        width: 100%;
-        margin-bottom: 2em;
-    }
-
-    .ul-name-of-product li {
         display: none;
-
     }
 
     .after-div-brand {
-        display: block;
-        z-index: 5;
+        display: flex;
+        justify-content: center;
+        gap: 5em;
+        padding: 0.3em;
+
     }
 
+    .after-div-brand p {
+        letter-spacing: 1px;
+        color: rgb(58, 57, 57);
+        font-family: 'Times New Roman', Times, serif;
+    }
 }
-
