@@ -1,14 +1,12 @@
-import { useState, useEffect, useContext } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "@/Styles/nav.css";
 import CartButton from "./CartButton";
-import DataContext from "@/context/DataContext";
+import SearchBar from "./SearchBar";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [searchResult, setSearchresult] = useState('')
-  const { alldogProducts, allCatProducts } = useContext(DataContext)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -27,11 +25,6 @@ const Navbar = () => {
     setMenuOpen(false)
   }
 
-  const handleSearch = (e) => {
-    setSearchresult(e.target.value)
-    console.log(e.target.value);
-
-  }
 
   return (
     <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
@@ -51,12 +44,8 @@ const Navbar = () => {
         <ul className={`nav-links ${menuOpen ? "active" : ""}`}>
           <li><Link to='/about' onClick={handleCloseMenu} >About</Link></li>
           <li><Link to='/contact' onClick={handleCloseMenu} >Contact</Link></li>
-          <li> <input type="search"
-            placeholder="Search"
-            className="search-bar"
-            value={searchResult}
-            onChange={(e) => handleSearch(e)}
-          />
+          <li >
+            <SearchBar closeMenu={closeMenu} />
           </li>
         </ul>
 

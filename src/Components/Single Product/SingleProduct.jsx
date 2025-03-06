@@ -36,7 +36,7 @@ const SingleProduct = () => {
                 loadRating(foundProduct.name);
             }
         }
-    }, [allDogProducts, allCatProducts, choiceToView, brand, id]);
+    }, [choiceToView, brand, id]);
 
     // Проверка за ненамерена марка
     if (!productBrand) {
