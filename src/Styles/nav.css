@@ -16,9 +16,9 @@
     z-index: 15;
 
     /* Фиксиран градиентен фон */
-    background: linear-gradient(45deg, #55a018, #33c55f, #518f97, #7f7fd5);
+    background: linear-gradient(45deg, #5c5a56, #807373, #6ca3aa, #8181e7);
     background-size: 400% 400%;
-    animation: gradientAnimation 6s infinite alternate;
+    animation: gradientAnimation 7s infinite alternate;
 
     /* Оптимизация на рендерирането */
     will-change: transform, opacity;
@@ -27,7 +27,7 @@
     background-attachment: fixed;
 
     /* Важно: Добавяме fallback фон, за да предотвратим белия ефект */
-    background-color: #52cc77;
+    background-color: #2f3130c2;
 }
 
 @keyframes gradientAnimation {
@@ -167,6 +167,10 @@
     transition: color 0.3s;
 }
 
+.nav-links>li a:hover {
+    color: #9da792;
+}
+
 .search-bar {
     width: 100%;
     padding: 0.6em;
@@ -181,21 +185,22 @@
     overflow: auto;
     padding: 1.3em;
     max-height: 50vh;
-   b{
-    color: #c53333;
-    border-bottom: 1px solid black;
-   }
 
-   a{
-    color: rgb(87, 87, 87);
-   }
+    b {
+        color: #c53333;
+        border-bottom: 1px solid black;
+    }
 
-   ul{
-    list-style: none;
-   }
+    a {
+        color: rgb(87, 87, 87);
+    }
+
+    ul {
+        list-style: none;
+    }
 }
 
-.custom-popover li:hover{
+.custom-popover li:hover {
     background-color: #eeecec;
     color: black;
 }
@@ -389,8 +394,9 @@
     .custom-popover {
         max-width: 20rem;
         height: 9em;
-        ul{
-            list-style:disc;
+
+        ul {
+            list-style: disc;
         }
     }
 }

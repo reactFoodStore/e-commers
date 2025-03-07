@@ -1,8 +1,9 @@
 import { createContext, useState, useEffect } from "react";
 import { DogProducts } from "../Products/DogProduct";
 import { CatProducts } from "../Products/CatProducts";
-import '@/Styles/singleBrandPage.css';
-import frontPic from '@/assets/front.webp'
+import Header from "../Pages/Home/Header";
+
+
 
 const DataContext = createContext({});
 
@@ -80,7 +81,7 @@ export const DataProvider = ({ children }) => {
 
     if (isLoading) {
         return <div className="loading-container">
-            <img src='https://i.ibb.co/5hX0M3wr/Dogs-Cats-Foods-Header-trim.webp' alt="front-pic" width='100%' />
+            <Header />
             <h1>Zoo Store</h1>
             <h3> The best food for your pet.</h3>
             <div className="spinner"></div>

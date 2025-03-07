@@ -1,0 +1,114 @@
+.home-page-footer {
+    margin-bottom: 0;
+    width: 100%;
+    height: auto;
+    padding: 20rem 2em;
+    padding-bottom: 5em;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 75%, #000000 100%), url("../assets/bg-masthead.png");
+    background-position: bottom;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: contain;
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.home-page-footer header {
+    background-color: aqua;
+}
+
+.payment-method {
+    color: rgb(255, 255, 255);
+
+
+    p {
+        font-size: 0.7em;
+    }
+
+}
+
+.payment-method div {
+    display: flex;
+    gap: 0.5em;
+}
+
+.payment-method div>img {
+    border-radius: 50%;
+    aspect-ratio: 1/1;
+}
+
+.footer-links {
+    display: flex;
+    gap: 1em;
+    align-items: center;
+}
+
+.footer-links a {
+    color: antiquewhite;
+    text-decoration: none;
+    font-size: 0.8em;
+}
+
+.copyright-conten {
+    width: 80%;
+    color: rgb(112, 112, 112);
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-top: 0.5px solid rgba(128, 128, 128, 0.404);
+    padding-top: 1em;
+
+    p {
+        font-size: 0.7em;
+        letter-spacing: 0.1em;
+    }
+}
+
+@media (max-width: 1470px) {
+    .home-page-footer {
+        padding: 16rem 2em;
+        background-position: center;
+    }
+}
+
+@media (max-width: 1170px) {
+    .home-page-footer {
+        padding: 10rem 2em;
+        padding-bottom: 5em;
+        background-position: bottom;
+        background-attachment: fixed;
+        background-size: auto;
+    }
+}
+
+@media (max-width: 868px) {
+    .home-page-footer {
+        padding: 18rem 2em;
+        padding-bottom: 5em;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-size: contain;
+    }
+
+    .payment-method div,
+    .footer-links {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 570px) {
+    .home-page-footer {
+        padding: 15rem 2em;
+        background-position: center;
+    }
+
+    .footer-links {
+        row-gap: 2em;
+    }
+}

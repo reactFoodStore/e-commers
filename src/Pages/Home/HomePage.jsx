@@ -1,26 +1,51 @@
-import frontPic from '@/assets/front.webp'
+import Footer from './Footer';
+import Header from './Header';
 import { TbTruckDelivery } from "react-icons/tb";
 import '@/Styles/homePage.css'
 
 
 
 const HomePage = () => {
-   
+
 
     return (
         <main className="home-page-container">
-            <div className="pic-content">
-                <img src={frontPic} alt="front-pic" className="front-pic" />
-            </div>
 
-            <div className="delivery-info">
-                <p>Enjoy FREE SHIPPING across the UK on all items!</p>
+          <Header />
+
+
+            <main className="delivery-info">
+                <p>FREE SHIPPING  3-5 working days!</p>
                 <TbTruckDelivery />
                 <p>Treat your furry friend without the extra cost!</p>
-            </div>
+            </main>
 
-            <h2>We deliver the best food for your pet.</h2>
-           
+            <section className='home-page-content'>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+            </section>
+
+            <Footer />
+
         </main>
     );
 }
