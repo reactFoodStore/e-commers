@@ -24,6 +24,24 @@ ul .active2 {
     display: none;
 }
 
+
+ .popover-content {
+    width: 15em;
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(243, 246, 248);
+    
+    a{
+        color: black;
+        transition: 0.3s;
+    }
+ }
+ .popover-content a:hover{
+    background-color: rgb(235, 235, 235);
+    border-radius: 0.3em;
+    padding-left: 1em;
+ }
+
 .hidden-brand-dog {
     background-color: rgb(243, 243, 243);
     width: 100%;

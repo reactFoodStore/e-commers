@@ -80,7 +80,7 @@ export const DataProvider = ({ children }) => {
 
     if (isLoading) {
         return <div className="loading-container">
-            <img src={frontPic} alt="front-pic" className="front-pic" />
+            <img src='https://i.ibb.co/5hX0M3wr/Dogs-Cats-Foods-Header-trim.webp' alt="front-pic" width='100%' />
             <h1>Zoo Store</h1>
             <h3> The best food for your pet.</h3>
             <div className="spinner"></div>

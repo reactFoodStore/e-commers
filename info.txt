@@ -86,7 +86,7 @@ STRIPE_SECRET_KEY=sk_test_51QqF2EFSJiaIA14gPqgxvIliywxlntx0uXRvEjlqW8B3Xefw4s37M
 
 STRIPE_WEBHOOK_SECRET= whsec_22f8616a9cd54a61fe10572392c6190ab2303f657a25f326884d2554926e7374
 
-BASE_URL=https://e-commerse-store.netlify.app
+BASE_URL=https://e-commerse-store.netlify.app    - !!!!  да се промени с реалния когато се пусне сайта  !!!! в нетлифай в enwiroment
 
 
 

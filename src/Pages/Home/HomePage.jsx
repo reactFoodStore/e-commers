@@ -6,9 +6,6 @@ import '@/Styles/homePage.css'
 
 const HomePage = () => {
    
-  
-  
-  
 
     return (
         <main className="home-page-container">
@@ -23,6 +20,7 @@ const HomePage = () => {
             </div>
 
             <h2>We deliver the best food for your pet.</h2>
+           
         </main>
     );
 }

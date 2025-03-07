@@ -18,19 +18,20 @@ const HeadComponent = ({ allDogProducts, allCatProducts, handleClassChange }) =>
     };
 
     const content = (products, type) => (
-        <div>
+        <div className='popover-content'>
             {products.map((item, i) => (
-                <p key={i}>
-                    <Link
-                        to={`/${item.name}`}
-                        onClick={() => {
-                            handleClassChange(type);
-                            handleLinkClick();
-                        }}
-                    >
-                        {item.name}
-                    </Link>
-                </p>
+
+                <Link
+                    key={i}
+                    to={`/${item.name}`}
+                    onClick={() => {
+                        handleClassChange(type);
+                        handleLinkClick();
+                    }}
+                >
+                    {item.name}
+                </Link>
+
             ))}
         </div>
     );
