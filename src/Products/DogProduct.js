@@ -64,6 +64,8 @@ const loadData = async () => {
     const wolfOfWilderness = await getDogProducts('WOLF OF WILDERNESS');
     const eucanubaTypes = await getDogProducts('EUCANUBA');
 
+    
+
     const AllDogProducts = [
         {
             name: "BOSCH",
@@ -86,6 +88,7 @@ const loadData = async () => {
             logo: logoWolf
         }
     ];
+    
     // Записваме данните в sessionStorage за бъдеща употреба
     sessionStorage.setItem('allDogProducts', JSON.stringify(AllDogProducts));
     return AllDogProducts;

@@ -10,6 +10,8 @@ import About from './Pages/About';
 import SuccessPage from './Pages/SuccessPage';
 import ProductReviews from './Components/Single Product/Review/ProductReviews';
 import Contact from './Pages/Contact';
+import ReturnPage from './Pages/ReturnPage';
+import PrivacyPolicy from './Pages/PrivacyPolicy'
 
 
 function App() {
@@ -30,6 +32,8 @@ function App() {
         <Route path='/contact' element={<Contact />} />
         <Route path='/success' element={<SuccessPage />} />
         <Route path='/:brand/:id/reviews' element={<ProductReviews />} />
+        <Route path='/privacy' element={<PrivacyPolicy />} />
+        <Route path='/return' element={<ReturnPage />} />
        
         
 

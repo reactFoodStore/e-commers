@@ -76,9 +76,10 @@ export const DataProvider = ({ children }) => {
             };
             fetchData();
         }
+       
     }, []);
 
-
+    
     if (isLoading) {
         return <div className="loading-container">
             <Header />

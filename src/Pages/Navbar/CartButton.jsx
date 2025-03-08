@@ -64,10 +64,17 @@ const CartButton = () => {
 
     return (
         <>
-            <div className="cart-info" onClick={showDrawer} >
-                {cart.length < 1 ? <BsCart className="nav-cart-icon" /> : <BsCartCheck className="nav-cart-icon" />}
-                {cart.length > 0 && <p>{cart.length}</p>}
+            <div className="cart-info" onClick={showDrawer}>
+                {cart.length === 0 ? (
+                    <BsCart className="nav-cart-icon" />
+                ) : (
+                    <>
+                        <BsCartCheck className="nav-cart-icon" />
+                        <p>{cart.length}</p>
+                    </>
+                )}
             </div>
+
             <Drawer
                 title="Cart"
                 placement={'right'}

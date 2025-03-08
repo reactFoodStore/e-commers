@@ -1,5 +1,6 @@
+//при линк трябва да се изпозлва choiceToView за да знае от къде да търси brand
+
 import { useParams } from "react-router-dom";
-//import DogProducts from "@/Products/DogProduct";
 import "@/Styles/singleProduct.css";
 import Header from "./Header/Header";
 import Main from "./Main/Main";
@@ -11,7 +12,7 @@ const SingleProduct = () => {
     const { allDogProducts, allCatProducts, choiceToView } = useContext(DataContext);
     const { id, brand } = useParams();
     const { currentRating, allRatings, loadRating, reviews } = useLoadData();
-
+    const [isLoading, setIsLoading] = useState(true);
     // Винаги дефинираме тези променливи, за да не нарушим реда на hooks
     const [productBrand, setProductBrand] = useState(null);
     const [product, setProduct] = useState(null);
@@ -27,6 +28,7 @@ const SingleProduct = () => {
         };
 
         const foundBrand = findProductBrand();
+
         setProductBrand(foundBrand);
 
         if (foundBrand) {
@@ -36,17 +38,26 @@ const SingleProduct = () => {
                 loadRating(foundProduct.name);
             }
         }
+
+        const timer = setTimeout(() => setIsLoading(false), 200);
+        return () => clearTimeout(timer);
     }, [choiceToView, brand, id]);
 
-    // Проверка за ненамерена марка
-    if (!productBrand) {
-        return <p className="error-message">⚠ Продуктовата марка не е намерена!</p>;
+
+    if (isLoading) {
+        return (
+            <div className="loading-container">
+                <p>Loading products...</p>
+                <div className="spinner"></div>
+            </div>
+        );
     }
 
-    // Проверка за ненамерен продукт
-    if (!product) {
-        return <p className="error-message">⚠ Продуктът не е намерен!</p>;
+    // Проверка за ненамерена марка
+    if (!productBrand || !product) {
+        return <p className="error-message">⚠ No product found!</p>;
     }
+
 
     return (
         <main className="single-product-content">

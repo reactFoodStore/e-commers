@@ -108,7 +108,6 @@ const SearchBar = ({ closeMenu }) => {
             trigger='click'
             placement="bottomLeft"
             open={open}
-        //onOpenChange={handleOpenChange}
         >
             <input
                 type="search"

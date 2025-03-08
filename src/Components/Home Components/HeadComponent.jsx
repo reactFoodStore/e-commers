@@ -38,18 +38,19 @@ const HeadComponent = ({ allDogProducts, allCatProducts, handleClassChange }) =>
 
     return (
         <section className='product-navigation-tab'>
-            <ComponentPopover
-                cont={content(allDogProducts, 'dog')}
-                oppen={visiblePopover === 'dog'}
-                onOpen={(isVisible) => handleVisibleChange('dog', isVisible)}
-                title={'Dog products'}
-            />
-
+           
             <ComponentPopover
                 cont={content(allCatProducts, 'cat')}
                 oppen={visiblePopover === 'cat'}
                 onOpen={(isVisible) => handleVisibleChange('cat', isVisible)}
                 title={'Cat products'}
+            />
+
+            <ComponentPopover
+                cont={content(allDogProducts, 'dog')}
+                oppen={visiblePopover === 'dog'}
+                onOpen={(isVisible) => handleVisibleChange('dog', isVisible)}
+                title={'Dog products'}
             />
 
             <div className="after-div-brand">
