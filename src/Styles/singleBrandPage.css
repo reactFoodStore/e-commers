@@ -1,5 +1,6 @@
 .brand-page-container {
     width: 90%;
+    height: calc(100vh - 13em);
     margin: 3em auto;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -83,6 +84,22 @@
     margin: 10px auto;
 }
 
+.cat-gif {
+    width: 4em;
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    border-radius: 50%;
+    aspect-ratio: 1/1;
+    transition: 0.5s;
+}
+
+.cat-gif:hover{
+    scale: 1.4;
+    bottom: 0.5em;
+    right: 1em;
+}
+
 @keyframes spin {
     100% {
         transform: rotate(360deg);
@@ -111,6 +128,10 @@
         max-width: 100%;
         margin: auto;
         overflow: auto;
+    }
+
+    .cat-gif {
+       display: none;
     }
 }
 

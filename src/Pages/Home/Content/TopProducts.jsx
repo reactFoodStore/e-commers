@@ -3,9 +3,9 @@ import Marquee from "react-fast-marquee";
 import StarRatings from 'react-star-ratings';
 
 const TopProducts = ({
-    title,product,direction, setChoiceToView, choice
+    title, product, direction, setChoiceToView, choice
 }) => {
-    
+
     return (
         <div className='dog_hot_products'>
             {product ? <h3>{title}</h3> : null}
@@ -37,7 +37,11 @@ const TopProducts = ({
                                         starDimension="1.1em"
                                         starSpacing="1px"
                                     />
-                                    <span>Price: &pound;{item.choiceItem[0].price}</span>
+                                    <small
+                                        style={{ color: item.inStock ? 'green' : 'red' }}
+                                    >{item.inStock ? 'In stock ✔' : 'Out of order ✖'}</small>
+                                    <small>free delivery</small>
+                                    <small>Price: &pound; <b>{item.choiceItem[0].price}</b></small>
 
                                 </Link>
                             )

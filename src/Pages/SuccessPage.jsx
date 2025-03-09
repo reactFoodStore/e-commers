@@ -45,7 +45,7 @@ const SuccessPage = () => {
       <main>
         {sessionData ? (
           <div className='session-info'>
-            <p><strong>Payment Status:</strong> {sessionData.payment_status}✔</p>
+            <p><strong>Payment Status:</strong> {sessionData.payment_status} ✔</p>
             <p><strong>Total Amount:</strong> £{(sessionData.amount_total / 100).toFixed(2)}</p>
             <p className='payment-id'><b>Payment:</b> {sessionData.payment_intent}</p>
             <span>Please save this number for any questions about your order</span>

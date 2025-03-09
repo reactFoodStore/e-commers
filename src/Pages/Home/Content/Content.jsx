@@ -2,6 +2,7 @@ import { useState, useEffect, useContext } from 'react';
 import useLoadData from '@/Hooks/LoadData';
 import DataContext from '@/context/DataContext'
 import TopProducts from './TopProducts';
+import ImageProducts from './ImageProducts';
 
 
 const Content = () => {
@@ -17,11 +18,11 @@ const Content = () => {
 
     useEffect(() => {
         const highRating = allProductRating.filter((current) => Number(current[1].Averral) > 4.7)
-    
+
         const curNames = highRating.map(t => (
             [t[0].concat(), t[1].Averral]
         ))
-    
+
         // връща филтрирани резултати. Проверява в продуктите дали някое от имената в curNames съвпада с имената на продуктите
         // ако съвпада го добавя в нов масив като добавям към обекта текущия му рейтинг
         const filteredResult = (product) => {
@@ -60,7 +61,18 @@ const Content = () => {
             <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
             <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
             <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+           
             <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+           
+          
+           <h2 className='brands-text'>BRANDS</h2>
+            <ImageProducts
+                allCatProducts={allCatProducts}
+                allDogProducts={allDogProducts}
+                setChoiceToView={setChoiceToView}
+           />
+          
+
             <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
             <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
             <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>

@@ -29,7 +29,7 @@ const Footer = () => {
                 <Link to="/about">About</Link>
                 <Link to="/contact">Contact</Link>
                 <Link to="/privacy">Privacy policy</Link>
-                <Link to="/return">Return</Link>
+                <Link to="/return">Return policy</Link>
             </main>
 
 

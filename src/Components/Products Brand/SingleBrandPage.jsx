@@ -16,7 +16,7 @@ const SingleBrandPage = () => {
         if (!brand || !choiceToView) return;
 
         setIsLoading(true);
-        setProductBrand(null); 
+        setProductBrand(null);
 
         const foundBrand = choiceToView === 'dog'
             ? allDogProducts.find(product => product.name === brand)
@@ -30,7 +30,7 @@ const SingleBrandPage = () => {
 
         const timer = setTimeout(() => setIsLoading(false), 500);
         return () => clearTimeout(timer);
-    }, [choiceToView, brand]); 
+    }, [choiceToView, brand]);
 
     if (!productBrand) {
         return (
@@ -51,9 +51,9 @@ const SingleBrandPage = () => {
 
     return (
         <main className='brand-page-container'>
+
             {productBrand.types.map((product) => {
                 const currentRating = allProductRating.find((item) => item[0] === product.name)?.[1]?.Averral || 0;
-
                 return (
                     <Link to={`/${productBrand.name}/${product.id}`} key={product.id} className='product-short-description'>
                         <img src={product.img} alt="product-img" loading="lazy" />
@@ -77,6 +77,10 @@ const SingleBrandPage = () => {
                     </Link>
                 );
             })}
+
+            {choiceToView === "cat" ?
+                <img src="https://i.ibb.co/hJCkqzQT/feed-me.gif" alt="hungry" className='cat-gif' loading='lazy' />
+                : null}
         </main>
     );
 };
