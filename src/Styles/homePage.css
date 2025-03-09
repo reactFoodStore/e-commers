@@ -3,10 +3,7 @@
     min-height: 100vh;
 }
 
-.home-page-container h2 {
-    text-align: center;
-    margin-top: 2em;
-}
+
 
 .front-pic {
     width: 100%;
@@ -87,8 +84,36 @@
     background-clip: text;
 }
 
+article {
+    width: 100%;
+    margin: auto;
+    display: flex;
+    justify-content:space-between;
+    gap: 1em;
+    b{
+        color: red;
+    }
+}
+
+article p {
+    max-width: 60ch;
+    text-align: center;
+    padding-left: 0.3em;
+}
+
+article hr{
+    width: 0.1em;
+    height: auto;
+}
 
 /*   CONTENT */
+
+h5{
+    margin-bottom: 2em;
+    color: #414141;
+    font-family:'Times New Roman', Times, serif;
+    text-align: center;
+}
 .home-page-content {
     width: 70%;
     margin: auto;
@@ -138,17 +163,33 @@
     height: auto;
 }
 
-.brands-text {
+.brand-text {
+    display: flex;
+    align-items: center;
+    gap: 2em;
+    width: 100%;
+    margin-top: 4em;
+}
+
+.brand-text hr {
+    flex-grow: 1;
+    border: none;
+    height: 2px;
+    background-color: rgb(231, 231, 231);
+    width: 100%;
+}
+
+.brand-text h2 {
     background: linear-gradient(rgba(164, 111, 185, 0.9), rgba(87, 91, 150, 0.897));
     -webkit-text-fill-color: transparent;
     -webkit-background-clip: text;
     background-clip: text;
-
+    font-size: 1.8rem;
 }
 
 .image-products {
     width: 100%;
-    margin: 5em auto;
+    margin: 2em auto;
     height: auto;
     min-height: 20em;
     display: flex;
@@ -188,12 +229,12 @@
 
 .cat-links-container {
     width: 100%;
-    height: 15em;
+    height: 18em;
     background: linear-gradient(to top, rgba(255, 255, 255, 0.623) 0%, rgb(255, 255, 255) 75%, #ffffff 100%), url("../assets/cat.webp");
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: scroll;
-    background-size: auto;
+    background-size:cover;
     position: relative;
 }
 
@@ -264,6 +305,16 @@
     .cat-links-container {
         background-size: contain;
     }
+
+    article {
+        flex-direction: column;
+    }
+
+    article hr{
+        width: 70%;
+        margin: auto;
+        height: 1px;
+    }
 }
 
 @media (max-width: 470px) {
@@ -296,4 +347,5 @@
     .cat-links {
         column-gap: 2em;
     }
+
 }

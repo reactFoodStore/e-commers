@@ -1,4 +1,5 @@
 import { useState, useEffect, useContext } from 'react';
+import { Link } from 'react-router-dom';
 import useLoadData from '@/Hooks/LoadData';
 import DataContext from '@/context/DataContext'
 import TopProducts from './TopProducts';
@@ -48,6 +49,17 @@ const Content = () => {
 
     return (
         <section className='home-page-content'>
+            <h5>Welcome to Zoo Store!</h5>
+
+            <article onClick={() => setChoiceToView('dog')}>
+                <p><b>Bosch</b> –  Premium German-made dog food crafted with high-quality, natural ingredients and free from artificial additives.
+                    <Link to='/BOSCH'> read more...</Link>
+                </p>
+                <hr />
+                <p><b>Eukanuba</b> –  High-protein dog food enriched with quality animal proteins to promote lean muscle development and an active lifestyle.
+                    <Link to='/EUCANUBA'> read more...</Link>
+                </p>
+            </article>
 
             <TopProducts
                 title={"Top Dog Products "}
@@ -57,37 +69,37 @@ const Content = () => {
                 choice={'dog'}
             />
 
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
-           
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
-           
-          
-           <h2 className='brands-text'>BRANDS</h2>
+            <article onClick={() => setChoiceToView('dog')}>
+                <p><b>Royal Canin</b> – Specialized dog food developed through scientific research to provide precisely balanced nutrition tailored to your dog's age, breed, and specific health needs .
+                    <Link to='/ROYAL CANIN'> read more...</Link>
+                </p>
+                <hr />
+                <p><b>Wolf of Wilderness</b> – Grain dog food inspired by the natural diet of wolves. With a high meat content and a blend of wild herbs.
+                    <Link to='/WOLF OF WILDERNESS'> read more...</Link>
+                </p>
+            </article>
+
+            <div className='brand-text'>
+                <hr />
+                <h2 >Brands</h2>
+                <hr />
+            </div>
+
             <ImageProducts
                 allCatProducts={allCatProducts}
                 allDogProducts={allDogProducts}
                 setChoiceToView={setChoiceToView}
-           />
-          
+            />
 
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
-
-            <hr />
+            <article onClick={() => setChoiceToView('cat')}>
+                <p><b>Royal Canin</b> – Scientifically formulated cat food designed to meet the specific nutritional needs of cats based on their breed.
+                    <Link to='/ROYAL CANIN'> read more...</Link>
+                </p>
+                <hr />
+                <p><b>IAMS</b> – Premium cat food enriched with essential nutrients and high-quality protein to promote healthy muscles, a strong heart, and a vibrant coat.
+                    <Link to='/WOLF OF WILDERNESS'> read more...</Link>
+                </p>
+            </article>
 
             <TopProducts
                 title={"Top Cat Products "}
@@ -97,11 +109,17 @@ const Content = () => {
                 choice={'cat'}
             />
 
-            <hr />
 
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam dolore exercitationem iste magni! Delectus harum, asperiores dignissimos et voluptatem commodi optio, nesciunt velit voluptate, quis blanditiis. Error non et corrupti.</p>
+
+            <article onClick={() => setChoiceToView('cat')}>
+                <p><b>Eukanuba</b> – Advanced nutrition for cats, crafted with high animal protein content and vital nutrients to support lean muscles.
+                    <Link to='/ROYAL CANIN'> read more...</Link>
+                </p>
+                <hr />
+                <p><b>Purina</b> – High-quality cat food developed with veterinarians and nutritionists to support a cat’s overall health.
+                    <Link to='/WOLF OF WILDERNESS'> read more...</Link>
+                </p>
+            </article>
         </section>
     );
 }
