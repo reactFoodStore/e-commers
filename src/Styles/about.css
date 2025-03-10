@@ -1,0 +1,95 @@
+
+
+.about {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.about h1 {
+    text-align: center;
+    font-size: 28px;
+    color: #0073e6;
+}
+
+.about h2 {
+    font-size: 22px;
+    color: #005bb5;
+    margin-top: 20px;
+    margin-left: 1em;
+}
+
+.about ul {
+    list-style: none;
+    padding: 0;
+}
+
+.about> ul li {
+    padding-left: 20px;
+    position: relative;
+}
+
+.about> ul li::before {
+    content: "✔";
+    color: #0073e6;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+.about a {
+    color: #0073e6;
+    text-decoration: none;
+}
+
+.about a:hover {
+    text-decoration: underline;
+}
+
+/* Subscription Form */
+#subscribe {
+    margin-top: 1em;
+    margin-bottom: 2em;
+    background: #f8f8f8;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.about form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.about input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.about button {
+    background: #0073e6;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.about button:hover {
+    background: #005bb5;
+}
+
+.final-text{
+    text-align: center;
+    margin-top: 1em;
+}

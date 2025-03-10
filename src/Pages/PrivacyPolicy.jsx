@@ -13,8 +13,11 @@ const PrivacyPolicy = () => {
         <p>Welcome to <strong>Zoo Store</strong>!<br />
           We value your privacy and are committed to protecting your personal data. This Privacy Policy explains what data we process, how and why we use it, and what rights you have.</p>
 
-        <h2> What Information Do We Collect?</h2>
+        <h2>What Information Do We Collect?</h2>
         <p>We <strong>do not collect</strong> any personal data from our users. Our website does not require registration or login, and we do not store any customer data on our servers.</p>
+        <p>However, if you choose to subscribe to our email updates for new products or promotions, we will store the email address you provide <strong>solely for the purpose of sending you these updates</strong>. We do not share, sell, or use your email for any other purpose.</p>
+        <p>You can unsubscribe at any time by simply replying to our email with the word "STOP". Once we receive your request, we will remove your email from our mailing list immediately.</p>
+
 
         <h2> Payments and Data Processing</h2>
         <p>We use <strong>Stripe</strong> – a secure and well-established payment platform – to process payments. When you make a payment, Stripe may collect and process certain data, including your payment card details and shipping address.</p>
