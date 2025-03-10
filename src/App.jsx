@@ -13,6 +13,9 @@ import ProductReviews from './Components/Single Product/Review/ProductReviews';
 import Contact from './Pages/Contact';
 import ReturnPage from './Pages/ReturnPage';
 import PrivacyPolicy from './Pages/PrivacyPolicy';
+import Cookie from './Cookie/Cookie';
+import GoogleAnalytics from './Cookie/GoogleAnalytics';
+import PageViewTracker from './Cookie/PageViewTracker';
 
 function App() {
   const location = useLocation(); // Използваме useLocation, за да следим промяната в URL-то
@@ -27,12 +30,17 @@ function App() {
     if (mainContent) {
       mainContent.focus();
     }
-  }, [location]); 
+  }, [location]);
 
   return (
     <DataProvider>
+      <Cookie />
+      <GoogleAnalytics />
+      <PageViewTracker />
+
       <Navbar />
       <ProductsBrand />
+
       <Routes>
         <Route path='/' element={<HomePage />} />
         <Route path='/:brand' element={<SingleBrandPage />} />
@@ -44,6 +52,7 @@ function App() {
         <Route path='/privacy' element={<PrivacyPolicy />} />
         <Route path='/return' element={<ReturnPage />} />
       </Routes>
+
     </DataProvider>
   );
 }
