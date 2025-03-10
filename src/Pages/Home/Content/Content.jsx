@@ -14,7 +14,7 @@ const Content = () => {
     const { allDogProducts, allCatProducts, setChoiceToView } = useContext(DataContext)
 
     useEffect(() => {
-        loadRating(); // Зареждаме данните
+        loadRating(); 
     }, []);
 
     useEffect(() => {
@@ -23,7 +23,6 @@ const Content = () => {
         const curNames = highRating.map(t => (
             [t[0].concat(), t[1].Averral]
         ))
-
         // връща филтрирани резултати. Проверява в продуктите дали някое от имената в curNames съвпада с имената на продуктите
         // ако съвпада го добавя в нов масив като добавям към обекта текущия му рейтинг
         const filteredResult = (product) => {
@@ -108,8 +107,6 @@ const Content = () => {
                 setChoiceToView={setChoiceToView}
                 choice={'cat'}
             />
-
-
 
             <article onClick={() => setChoiceToView('cat')}>
                 <p><b>Eukanuba</b> – Advanced nutrition for cats, crafted with high animal protein content and vital nutrients to support lean muscles.

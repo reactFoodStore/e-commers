@@ -74,8 +74,8 @@
     display: flex;
     align-self: center;
     justify-content: center;
-    background-color: #c7a200a1;
-    width: 4em;
+    background-color: #c7a200;
+    width: 6em;
     padding: 0.3em;
     padding-left: 1em;
     border-radius: 2em;
@@ -250,7 +250,6 @@
         width: 1em;
         font-size: 0.8em;
         border-radius: 50%;
-        color: rgb(102, 2, 2);
         font-family: 'Roboto';
         text-align: center;
         margin-left: 0.2em;
@@ -387,6 +386,11 @@
 
     .container :last-child {
         order: -1;
+    }
+
+    .cart-icon-container {
+        width: 4em;
+        justify-content:flex-start;
     }
 }
 

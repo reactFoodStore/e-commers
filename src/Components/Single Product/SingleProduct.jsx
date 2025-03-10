@@ -7,6 +7,7 @@ import Main from "./Main/Main";
 import useLoadData from '@/Hooks/LoadData';
 import { useEffect, useContext, useState } from "react";
 import DataContext from "@/context/DataContext";
+import Footer from '@/Pages/Home/Footer'
 
 const SingleProduct = () => {
     const { allDogProducts, allCatProducts, choiceToView } = useContext(DataContext);
@@ -60,19 +61,20 @@ const SingleProduct = () => {
 
 
     return (
-        <main className="single-product-content">
-            <Header product={product} currentRating={currentRating} allRatings={allRatings} />
-
-            <Main
-                product={product}
-                currentRating={currentRating}
-                allRatings={allRatings}
-                reviews={reviews}
-                loadRating={loadRating}
-            />
-
-            <footer className="footer"></footer>
-        </main>
+        <>
+            <main className="single-product-content">
+                <Header product={product} currentRating={currentRating} allRatings={allRatings} />
+                <Main
+                    product={product}
+                    currentRating={currentRating}
+                    allRatings={allRatings}
+                    reviews={reviews}
+                    loadRating={loadRating}
+                />
+            </main>
+            <Footer />
+        </>
+       
     );
 };
 

@@ -1,4 +1,5 @@
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
+import { useEffect } from 'react'; // За useEffect
 import { DataProvider } from '@/context/DataContext';
 import './App.css';
 import HomePage from '@/Pages/Home/HomePage';
@@ -11,20 +12,28 @@ import SuccessPage from './Pages/SuccessPage';
 import ProductReviews from './Components/Single Product/Review/ProductReviews';
 import Contact from './Pages/Contact';
 import ReturnPage from './Pages/ReturnPage';
-import PrivacyPolicy from './Pages/PrivacyPolicy'
-
+import PrivacyPolicy from './Pages/PrivacyPolicy';
 
 function App() {
+  const location = useLocation(); // Използваме useLocation, за да следим промяната в URL-то
+
+  // Следим промените в URL и при всяка промяна поставяме фокуса върху началото на страницата
+  useEffect(() => {
+    // Скролиране до началото на страницата
+    window.scrollTo(0, 0);
+
+    // Поставяме фокус върху началото на страницата (може да бъде 'main' или 'body')
+    const mainContent = document.querySelector('main') || document.querySelector('body');
+    if (mainContent) {
+      mainContent.focus();
+    }
+  }, [location]); 
+
   return (
-
     <DataProvider>
-
       <Navbar />
-
       <ProductsBrand />
-
       <Routes>
-
         <Route path='/' element={<HomePage />} />
         <Route path='/:brand' element={<SingleBrandPage />} />
         <Route path='/:brand/:id' element={<SingleProduct />} />
@@ -34,15 +43,11 @@ function App() {
         <Route path='/:brand/:id/reviews' element={<ProductReviews />} />
         <Route path='/privacy' element={<PrivacyPolicy />} />
         <Route path='/return' element={<ReturnPage />} />
-       
-        
-
       </Routes>
-
     </DataProvider>
-
   );
 }
 
 export default App;
+
 
