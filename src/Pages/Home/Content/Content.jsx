@@ -97,7 +97,7 @@ const Content = () => {
                 </p>
                 <hr />
                 <p><b>IAMS</b> – Premium cat food enriched with essential nutrients and high-quality protein to promote healthy muscles, a strong heart, and a vibrant coat.
-                    <Link to='/WOLF OF WILDERNESS'> read more...</Link>
+                    <Link to='/IAMS'> read more...</Link>
                 </p>
             </article>
 
@@ -113,11 +113,11 @@ const Content = () => {
 
             <article onClick={() => setChoiceToView('cat')}>
                 <p><b>Eukanuba</b> – Advanced nutrition for cats, crafted with high animal protein content and vital nutrients to support lean muscles.
-                    <Link to='/ROYAL CANIN'> read more...</Link>
+                    <Link to='/EUCANUBA'> read more...</Link>
                 </p>
                 <hr />
                 <p><b>Purina</b> – High-quality cat food developed with veterinarians and nutritionists to support a cat’s overall health.
-                    <Link to='/WOLF OF WILDERNESS'> read more...</Link>
+                    <Link to='/PURINA'> read more...</Link>
                 </p>
             </article>
         </section>
