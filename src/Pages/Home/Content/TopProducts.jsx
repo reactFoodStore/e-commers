@@ -1,54 +1,85 @@
 import { Link } from 'react-router-dom';
-import Marquee from "react-fast-marquee";
+import Slider from "react-slick";
 import StarRatings from 'react-star-ratings';
+import "slick-carousel/slick/slick.css";
+//import "slick-carousel/slick/slick-theme.css";
+import { useRef, useEffect } from 'react';
 
-const TopProducts = ({
-    title, product, direction, setChoiceToView, choice
-}) => {
+const TopProducts = ({ title, product, setChoiceToView, choice }) => {
+    const sliderRef = useRef(null);
+
+    const settings = {
+        infinite: true,
+        speed: 500,
+        slidesToShow: 4,
+        slidesToScroll: 1,
+        autoplay: true,
+        autoplaySpeed: 2500,
+        arrows: true,
+        responsive: [
+            {
+                breakpoint: 1024,
+                settings: {
+                    slidesToShow: 3,
+                    slidesToScroll: 1
+                }
+            },
+            {
+                breakpoint: 768,
+                settings: {
+                    slidesToShow: 2,
+                    slidesToScroll: 1
+                }
+            },
+            {
+                breakpoint: 480,
+                settings: {
+                    slidesToShow: 1,
+                    slidesToScroll: 1
+                }
+            }
+        ]
+    };
+
 
     return (
         <div className='dog_hot_products'>
             {product ? <h3>{title}</h3> : null}
+            <div className='carousel-container'>
 
-            <Marquee
-                speed={30}
-                pauseOnHover
-                autoFill
-                direction={direction}
-            >
-                {
-                    product?.slice(0, 4).map((product) => {
-                        const brand = product.name
-                        return product.types.map((item) => {
-                            return (
+                <Slider ref={sliderRef} {...settings}>
+                    {product?.slice(0, 6).map((product) => {
+                        const brand = product.name;
+                        return product.types.map((item) => (
+                            <div key={item.id} className='single-hot-product'>
+
                                 <Link
                                     to={`/${brand}/${item.id}`}
-                                    key={item.id}
-                                    className='single-hot-product'
                                     onClick={() => setChoiceToView(choice)}
                                 >
-                                    <p>{item.name}</p>
+                                    <p className='item-name'>{item.name}</p>
                                     <img src={item.img} alt="hot-product" loading='lazy' />
                                     <StarRatings
                                         rating={item.rating}
                                         starRatedColor="darkorange"
                                         numberOfStars={5}
                                         name='rating'
-                                        starDimension="1.1em"
+                                        starDimension="0.7em"
                                         starSpacing="1px"
                                     />
-                                    <small
-                                        style={{ color: item.inStock ? 'green' : 'red' }}
-                                    >{item.inStock ? 'In stock ✔' : 'Out of order ✖'}</small>
-                                    <small>free delivery</small>
+                                    <small style={{ color: item.inStock ? 'green' : 'red' }}>
+                                        {item.inStock ? 'In stock ✔' : 'Out of order ✖'}
+                                    </small>
+                                    <small>Free delivery</small>
                                     <small>Price: &pound; <b>{item.choiceItem[0].price}</b></small>
-
                                 </Link>
-                            )
-                        })
-                    })
-                }
-            </Marquee>
+
+                            </div>
+                        ));
+                    })}
+                </Slider>
+
+            </div>
         </div>
     );
 }

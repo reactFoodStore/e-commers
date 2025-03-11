@@ -1,7 +1,10 @@
-import  { useEffect } from 'react';
-import { getCookie, setCookie } from './cookieHelper';
+import { useEffect, useContext, useState } from 'react';
+import { getCookie } from './cookieHelper';
+import DataContext from '../context/DataContext'
 
 const GoogleAnalytics = () => {
+    const { cart } = useContext(DataContext)
+    const [currentCartState, setCurrentCartState] = useState(null)
 
     useEffect(() => {
         // Проверяваме дали потребителят е приел бисквитките
@@ -12,7 +15,7 @@ const GoogleAnalytics = () => {
 
             // Може да замени този идентификатор със своя собствен
             const gaScript = document.createElement('script');
-            gaScript.src = `https://www.googletagmanager.com/gtag/js?id=G-XEJS6ZX7MY`; 
+            gaScript.src = `https://www.googletagmanager.com/gtag/js?id=G-XEJS6ZX7MY`;
             gaScript.async = true;
             document.head.appendChild(gaScript);
 
@@ -23,12 +26,31 @@ const GoogleAnalytics = () => {
                     window.dataLayer.push(arguments);
                 }
                 gtag('js', new Date());
-                gtag('config', 'G-XEJS6ZX7MY'); 
+                gtag('config', 'G-XEJS6ZX7MY');
             };
         }
     }, []);
+
+    // Следим промени в количката
+    useEffect(() => {
+        // Ако има продукти в количката
+        if (cart.length > 0) {
+            // Изпращаме събитие за добавяне на продукт в количката
+            gtag('event', 'add_to_cart', {
+                'event_category': 'Ecommerce',
+                'event_label': 'Product Added to Cart',
+            });
+        }
+    }, [cart]);
 
     return null;
 };
 
 export default GoogleAnalytics;
+
+
+//премахва
+gtag('event', 'remove_from_cart', {
+    'event_category': 'Ecommerce',
+    'event_label': 'Product Removed from Cart',
+});

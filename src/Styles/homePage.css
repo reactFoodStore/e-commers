@@ -126,7 +126,6 @@ h5 {
 
 .dog_hot_products {
     margin: 5em auto;
-    border-radius: 0.3em;
     padding: 1em;
 
     h3 {
@@ -140,11 +139,42 @@ h5 {
     }
 }
 
-.single-hot-product {
+.carousel-container {
+    position: relative;
+}
+
+
+.slick-arrow {
+    position: absolute;
+    padding: 0.3em 0.5em;
+    background-color: rgb(89, 94, 79);
+    color: #ffffff;
+    border: none;
+    border-radius: 0.2em;
+}
+
+.slick-prev {
+    content: '>>>';
+    bottom: -1.5em;
+    left: 10%;
+    padding: 0.3em 0.8em;
+}
+
+.slick-next {
+    bottom: -1.5em;
+    right: 10%;
+    padding: 0.3em 2em;
+}
+
+.item-name{
+    font-size: 0.8em;
+    width: 90%;
+    max-width: 23ch;
+}
+
+.single-hot-product a {
     text-decoration: none;
     color: gray;
-    width: 250px;
-    min-width: 15em;
     min-height: 15em;
     padding: 0.5em;
     margin: 0.5em;
@@ -157,7 +187,7 @@ h5 {
     transition: 0.3s;
 }
 
-.single-hot-product:hover {
+.single-hot-product a:hover {
     box-shadow: 2px 0.2px 3px 0.2px rgb(173, 173, 173);
     border-radius: 0.5em;
     scale: 1.02;
@@ -291,7 +321,7 @@ h5 {
 }
 
 @media (max-width: 1200px) {
-    .single-hot-product {
+    .single-hot-product a {
         width: 200px;
         min-width: 12em;
         min-height: 13em;
@@ -303,8 +333,23 @@ h5 {
         width: 80%;
         margin: auto;
     }
+
+
 }
 
+@media (max-width: 900px) {
+
+    .single-hot-product a:hover {
+        box-shadow: none;
+        border-radius: none;
+        scale: 1;
+    }
+
+        .single-hot-product a {
+            border-left:none;
+        }
+
+}
 
 @media (max-width: 750px) {
     .cat-links-container {
@@ -320,9 +365,20 @@ h5 {
         margin: auto;
         height: 1px;
     }
+
+    .slick-prev {
+        bottom: -1.9em;
+        left: 20%;
+    }
+
+    .slick-next {
+        bottom: -1.9em;
+        right: 20%;
+        padding: 0.3em 2em;
+    }
 }
 
-@media (max-width: 470px) {
+@media (max-width: 490px) {
     .delivery-info svg {
         display: none;
     }
@@ -337,11 +393,17 @@ h5 {
         width: 95%;
     }
 
-    .single-hot-product {
-        width: 150px;
+    .slick-initialized .slick-slide {
+        display: flex !important;
+        justify-content: center;
+
+
+    }
+
+    .single-hot-product a {
+        width: 170px;
         min-width: 12em;
-        padding: 0.3em;
-        margin: 0.3em;
+        border-left: none;
     }
 
     .image-products img {
@@ -353,4 +415,20 @@ h5 {
         column-gap: 2em;
     }
 
+    .slick-slider button {
+        visibility: visible;
+    }
+
+    .slick-arrow {
+        padding: 0.2em 0.3em;
+    }
+
+    .slick-prev {
+        left: 10%;
+    }
+
+    .slick-next {
+        right: 10%;
+        padding: 0.2em 2em;
+    }
 }

@@ -22,8 +22,9 @@ const ResponseButtons = ({
 
     return (
         <>
-            {renderProducts(allDogProducts, classNameDog, 'dog')}
+           
             {renderProducts(allCatProducts, classNameCat, 'cat')}
+            {renderProducts(allDogProducts, classNameDog, 'dog')}
         </>
     );
 }
