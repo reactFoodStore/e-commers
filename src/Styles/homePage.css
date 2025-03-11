@@ -3,13 +3,10 @@
     min-height: 100vh;
 }
 
-
-
 .front-pic {
     width: 100%;
     max-height: 35em;
 }
-
 
 .delivery-info {
     display: flex;
@@ -39,7 +36,6 @@
     background-repeat: no-repeat;
     background-attachment: scroll;
     background-size: cover;
-
 }
 
 .masthead h1,
@@ -67,7 +63,6 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-
 }
 
 .d-flex .text-center {
@@ -77,7 +72,6 @@
 }
 
 .d-flex .text-center>h4 {
-
     background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(81, 153, 175, 0.644));
     -webkit-text-fill-color: transparent;
     -webkit-background-clip: text;
@@ -143,30 +137,39 @@ h5 {
     position: relative;
 }
 
-
 .slick-arrow {
     position: absolute;
-    padding: 0.3em 0.5em;
-    background-color: rgb(89, 94, 79);
-    color: #ffffff;
+    background-color: rgb(3, 126, 9);
+    color: transparent;
     border: none;
     border-radius: 0.2em;
 }
 
 .slick-prev {
-    content: '>>>';
     bottom: -1.5em;
-    left: 10%;
-    padding: 0.3em 0.8em;
+    left: 1em;
+    padding: 0.3em 0.5em;
+    text-transform: uppercase;
+}
+
+.slick-prev:before {
+    content: '<<<';
+    color: white;
 }
 
 .slick-next {
     bottom: -1.5em;
-    right: 10%;
-    padding: 0.3em 2em;
+    right: 1em;
+    padding: 0.3em 1em 0.3em 2.5em;
+    text-transform: uppercase;
 }
 
-.item-name{
+.slick-next::after {
+    content: ">>>";
+    color: white;
+}
+
+.item-name {
     font-size: 0.8em;
     width: 90%;
     max-width: 23ch;
@@ -231,7 +234,6 @@ h5 {
     justify-content: space-around;
     flex-wrap: wrap;
     gap: 2em;
-
 }
 
 .dog-links-container {
@@ -243,7 +245,6 @@ h5 {
     background-attachment: scroll;
     background-size: cover;
     position: relative;
-
 }
 
 .dog-links {
@@ -260,7 +261,6 @@ h5 {
 .image-products img {
     width: 5em;
 }
-
 
 .cat-links-container {
     width: 100%;
@@ -285,9 +285,6 @@ h5 {
     align-items: center;
 
 }
-
-
-
 
 
 
@@ -333,22 +330,28 @@ h5 {
         width: 80%;
         margin: auto;
     }
-
-
 }
+
 
 @media (max-width: 900px) {
 
     .single-hot-product a:hover {
         box-shadow: none;
         border-radius: none;
-        scale: 1;
+        scale: 1.03;
     }
 
-        .single-hot-product a {
-            border-left:none;
-        }
+    .single-hot-product a {
+        border-left: none;
+    }
 
+    .slick-prev {
+        visibility: hidden;
+    }
+
+    .slick-next {
+        visibility: hidden;
+    }
 }
 
 @media (max-width: 750px) {
@@ -364,17 +367,6 @@ h5 {
         width: 70%;
         margin: auto;
         height: 1px;
-    }
-
-    .slick-prev {
-        bottom: -1.9em;
-        left: 20%;
-    }
-
-    .slick-next {
-        bottom: -1.9em;
-        right: 20%;
-        padding: 0.3em 2em;
     }
 }
 
@@ -396,8 +388,6 @@ h5 {
     .slick-initialized .slick-slide {
         display: flex !important;
         justify-content: center;
-
-
     }
 
     .single-hot-product a {
@@ -413,22 +403,5 @@ h5 {
     .dog-links,
     .cat-links {
         column-gap: 2em;
-    }
-
-    .slick-slider button {
-        visibility: visible;
-    }
-
-    .slick-arrow {
-        padding: 0.2em 0.3em;
-    }
-
-    .slick-prev {
-        left: 10%;
-    }
-
-    .slick-next {
-        right: 10%;
-        padding: 0.2em 2em;
     }
 }

@@ -21,7 +21,7 @@ const TopProducts = ({ title, product, setChoiceToView, choice }) => {
                 breakpoint: 1024,
                 settings: {
                     slidesToShow: 3,
-                    slidesToScroll: 1
+                    slidesToScroll: 1,
                 }
             },
             {
@@ -48,7 +48,7 @@ const TopProducts = ({ title, product, setChoiceToView, choice }) => {
             <div className='carousel-container'>
 
                 <Slider ref={sliderRef} {...settings}>
-                    {product?.slice(0, 6).map((product) => {
+                    {product?.slice(0, 10).map((product) => {
                         const brand = product.name;
                         return product.types.map((item) => (
                             <div key={item.id} className='single-hot-product'>
