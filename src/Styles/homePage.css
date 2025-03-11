@@ -370,7 +370,7 @@ h5 {
     }
 }
 
-@media (max-width: 490px) {
+@media (max-width: 480px) {
     .delivery-info svg {
         display: none;
     }
@@ -391,9 +391,27 @@ h5 {
     }
 
     .single-hot-product a {
-        width: 170px;
-        min-width: 12em;
+        width: 190px;
+        min-width: 14em;
         border-left: none;
+        gap: 1em;
+
+        small {
+            font-size: 0.8em;
+            letter-spacing: 1px;
+        }
+    }
+
+    .item-name {
+        font-size: 1em;
+        max-width: 100%;
+    }
+
+
+
+    .single-hot-product img {
+        width: 6em;
+        height: auto;
     }
 
     .image-products img {

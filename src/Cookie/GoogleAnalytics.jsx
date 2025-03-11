@@ -3,17 +3,15 @@ import { getCookie } from './cookieHelper';
 import DataContext from '../context/DataContext'
 
 const GoogleAnalytics = () => {
-    const { cart } = useContext(DataContext)
-    const [currentCartState, setCurrentCartState] = useState(null)
+    const { cart, currentCartState, setCurrentCartState } = useContext(DataContext)
+
 
     useEffect(() => {
         // Проверяваме дали потребителят е приел бисквитките
         const userConsent = getCookie('user-consent');
 
         if (userConsent === 'accepted') {
-            // Ако е приел, зареждаме Google Analytics скрипта
 
-            // Може да замени този идентификатор със своя собствен
             const gaScript = document.createElement('script');
             gaScript.src = `https://www.googletagmanager.com/gtag/js?id=G-XEJS6ZX7MY`;
             gaScript.async = true;
@@ -33,15 +31,25 @@ const GoogleAnalytics = () => {
 
     // Следим промени в количката
     useEffect(() => {
-        // Ако има продукти в количката
-        if (cart.length > 0) {
-            // Изпращаме събитие за добавяне на продукт в количката
-            gtag('event', 'add_to_cart', {
-                'event_category': 'Ecommerce',
-                'event_label': 'Product Added to Cart',
-            });
+        const cartLength = cart.length;
+
+        if (cartLength !== currentCartState) {  
+            if (cartLength > currentCartState) {
+                gtag('event', 'add_to_cart', {
+                    'event_category': 'Ecommerce',
+                    'event_label': 'Product Added to Cart',
+                });
+            } else if (cartLength < currentCartState) {
+                gtag('event', 'remove_from_cart', {
+                    'event_category': 'Ecommerce',
+                    'event_label': 'Product Removed from Cart',
+                });
+            }
+
+            setCurrentCartState(cartLength);
         }
-    }, [cart]);
+    }, [cart, currentCartState]); 
+
 
     return null;
 };
@@ -50,7 +58,3 @@ export default GoogleAnalytics;
 
 
 //премахва
-gtag('event', 'remove_from_cart', {
-    'event_category': 'Ecommerce',
-    'event_label': 'Product Removed from Cart',
-});

@@ -13,6 +13,7 @@ export const DataProvider = ({ children }) => {
     const [allDogProducts, setAllDogProducts] = useState([]);
     const [allCatProducts, setAllCatProducts] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [currentCartState, setCurrentCartState] = useState(0)
 
     const [choiceToView, setChoiceToView] = useState(() => {
         return JSON.parse(sessionStorage.getItem("choiceToView")) || '';
@@ -93,7 +94,7 @@ export const DataProvider = ({ children }) => {
     return (
         <DataContext.Provider value={{
             cart, setCart, allDogProducts, allCatProducts,
-            choiceToView, setChoiceToView
+            choiceToView, setChoiceToView, currentCartState, setCurrentCartState
         }}>
             {children}
         </DataContext.Provider>
