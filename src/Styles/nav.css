@@ -344,12 +344,16 @@
     border-radius: o.3em;
     background-color: #ffa0a0;
     border: none;
+    border-radius: 0.2em;
 }
 
 .purchase-drawer-button {
     width: 35%;
-    background-color: #b1ec6d;
+    background-color: #3c680a;
     border: none;
+    border-radius: 0.2em;
+    color: #eeecec;
+    
 }
 
 .drawer-totalPrice-info {

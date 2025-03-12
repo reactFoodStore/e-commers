@@ -36,7 +36,7 @@ const CartButton = () => {
         if (!agreedToTerms) {
             notification.error({
                 message: 'You must agree to the Terms of Service',
-                placement: 'topRight', 
+                placement: 'topRight',
                 duration: 2
             });
             return;
@@ -100,7 +100,7 @@ const CartButton = () => {
                                 className="purchase-drawer-button"
                                 onClick={handlePurchase}
                             >
-                                Process to pay
+                                Pay
                             </button>
                         )}
                     </div>
@@ -114,7 +114,7 @@ const CartButton = () => {
                                 onChange={() => setAgreedToTerms(!agreedToTerms)}
                             />
                             <label htmlFor="terms-checkbox">
-                                I agree to the <Link to="/terms-of-service">Terms of Service</Link>
+                                I agree to the <Link to="/terms-of-service" onClick={onClose}>Terms of Service</Link>
                             </label>
                         </div>
                     )}
