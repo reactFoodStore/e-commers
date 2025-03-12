@@ -63,7 +63,6 @@ export const DataProvider = ({ children }) => {
             setAllCatProducts(JSON.parse(storedCatData))
             setAllDogProducts(JSON.parse(storedDogData));
             setIsLoading(false);
-            console.log('Използваме данни от sessionStorage');
         } else {
             const fetchData = async () => {
                 const dogProducts = await DogProducts();
@@ -73,7 +72,6 @@ export const DataProvider = ({ children }) => {
                 setAllDogProducts(dogProducts);
                 setAllCatProducts(catProducts);
                 setIsLoading(false);
-                console.log('Използваме данните от Firebase');
             };
             fetchData();
         }

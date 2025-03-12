@@ -1,13 +1,20 @@
 /* Основни стилове за документа */
 .terms-of-service {
     font-family: 'Arial', sans-serif;
-    line-height: 1.6;
     color: #333;
     background-color: #f9f9f9;
     padding: 40px;
     margin: 0 auto;
     max-width: 1000px;
     border-radius: 10px;
+
+    h2 {
+        margin-left: 2em;
+        background: linear-gradient(rgba(12, 14, 13, 0.9), rgba(10, 7, 185, 0.644));
+        -webkit-text-fill-color: transparent;
+        -webkit-background-clip: text;
+        background-clip: text;
+    }
 }
 
 .terms-of-service__title {

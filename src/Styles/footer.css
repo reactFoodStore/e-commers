@@ -23,15 +23,16 @@
 .payment-method {
     color: rgb(255, 255, 255);
 
-
     p {
         font-size: 0.7em;
+        margin-bottom: 0.5em;
     }
 
 }
 
 .payment-method div {
     display: flex;
+    align-items: center;
     gap: 0.5em;
 }
 

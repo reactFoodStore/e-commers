@@ -100,7 +100,7 @@ const CartButton = () => {
                                 className="purchase-drawer-button"
                                 onClick={handlePurchase}
                             >
-                                Pay
+                               Proces to Pay
                             </button>
                         )}
                     </div>
