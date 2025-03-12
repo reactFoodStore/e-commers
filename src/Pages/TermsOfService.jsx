@@ -86,7 +86,7 @@ const TermsOfService = () => {
 
 
         <h2 className="terms-of-service__section-title">Contact</h2>
-        <p className="terms-of-service__closing">Should you have any questions about our privacy practices or this Privacy Policy, or if you would like to exercise any of the rights available to you, please call or email us at <b>reactFood.store@gmail.com</b> or at <Link to='/contact'>our contact section</Link> or contact us at ul. "Ivan Vazov" 71, Lovech, 5504, BG.</p>
+        <p className="terms-of-service__closing">Should you have any questions about our privacy practices or this Privacy Policy, or if you would like to exercise any of the rights available to you, please call or email us at <b>reactFood.store@gmail.com</b> or at <Link to='/contact'>our contact section</Link> or contact us at 71 Ivan Vazov St., Lovech 5504, Bulgaria</p>
       </section>
       <Footer />
     </>
