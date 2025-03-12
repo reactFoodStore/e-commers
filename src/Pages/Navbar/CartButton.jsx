@@ -2,18 +2,18 @@ import { useState, useEffect, useContext } from "react";
 import { BsCartCheck } from "react-icons/bs";
 import { BsCart } from "react-icons/bs";
 import DataContext from "@/context/DataContext";
-import { Drawer } from 'antd';
+import { Drawer, notification } from 'antd'; // Импортираме notification от Ant Design
 import CartItems from "./CartItems";
 import { loadStripe } from '@stripe/stripe-js';
-
+import { Link } from 'react-router-dom';
 
 const CartButton = () => {
-
     const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
 
-    const [totalPrice, setTotalPrice] = useState('')
-    const { cart, setCart } = useContext(DataContext)
+    const [totalPrice, setTotalPrice] = useState('');
+    const { cart, setCart } = useContext(DataContext);
     const [open, setOpen] = useState(false);
+    const [agreedToTerms, setAgreedToTerms] = useState(false); // Добавяме състояние за чекбокса
 
     useEffect(() => {
         const price = cart.reduce((total, item) => {
@@ -27,15 +27,24 @@ const CartButton = () => {
     const showDrawer = () => {
         setOpen(true);
     };
+
     const onClose = () => {
         setOpen(false);
     };
 
     const handlePurchase = async () => {
+        if (!agreedToTerms) {
+            notification.error({
+                message: 'You must agree to the Terms of Service',
+                placement: 'topRight', 
+                duration: 2
+            });
+            return;
+        }
+
         const stripe = await stripePromise;
-        // Изчисляване на общата цена за количката
         const totalAmount = Math.round(parseFloat(totalPrice) * 100); // конвертиране в центове
-        // Изпрати данни към сървъра
+
         const response = await fetch('/.netlify/functions/create-checkout-session', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -47,9 +56,6 @@ const CartButton = () => {
 
         const session = await response.json();
 
-        console.log("Session from server:", session);  // Логваме отговора от сървъра
-
-        // Уверяваме се, че получаваме session.id
         if (session.id) {
             const { error } = await stripe.redirectToCheckout({ sessionId: session.id });
             if (error) {
@@ -59,8 +65,6 @@ const CartButton = () => {
             console.error("No session ID returned:", session);
         }
     };
-
-
 
     return (
         <>
@@ -90,12 +94,36 @@ const CartButton = () => {
                     />
                     <div className="drawer-buttons-div">
                         <button onClick={onClose} className="close-drawer-button">Close</button>
-                        {cart.length > 0 && <button className="purchase-drawer-button" onClick={handlePurchase}>Purchase</button>}
+
+                        {cart.length > 0 && (
+                            <button
+                                className="purchase-drawer-button"
+                                onClick={handlePurchase}
+                            >
+                                Process to pay
+                            </button>
+                        )}
                     </div>
+
+                    {cart.length > 0 && (
+                        <div className="terms-checkbox">
+                            <input
+                                type="checkbox"
+                                id="terms-checkbox"
+                                checked={agreedToTerms}
+                                onChange={() => setAgreedToTerms(!agreedToTerms)}
+                            />
+                            <label htmlFor="terms-checkbox">
+                                I agree to the <Link to="/terms-of-service">Terms of Service</Link>
+                            </label>
+                        </div>
+                    )}
                 </div>
             </Drawer>
         </>
     );
-}
+};
 
 export default CartButton;
+
+

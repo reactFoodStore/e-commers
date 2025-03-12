@@ -2,11 +2,37 @@ import { Link } from 'react-router-dom';
 import Slider from "react-slick";
 import StarRatings from 'react-star-ratings';
 import "slick-carousel/slick/slick.css";
-//import "slick-carousel/slick/slick-theme.css";
-import { useRef, useEffect } from 'react';
+import { GrPrevious } from "react-icons/gr";
+import { GrNext } from "react-icons/gr";
+import { useRef } from 'react';
 
 const TopProducts = ({ title, product, setChoiceToView, choice }) => {
     const sliderRef = useRef(null);
+
+    const CustomPrevArrow = (props) => {
+        const { onClick } = props;
+        return (
+            <button
+                className={'slick-arrow-prev'}
+                onClick={onClick}
+            >
+                <GrPrevious />
+            </button>
+        );
+    };
+
+    const CustomNextArrow = (props) => {
+        const { onClick } = props;
+        return (
+            <button
+                className={'slick-arrow-next'}
+                onClick={onClick}
+            >
+                <GrNext />
+            </button>
+        );
+    };
+
 
     const settings = {
         infinite: true,
@@ -16,6 +42,9 @@ const TopProducts = ({ title, product, setChoiceToView, choice }) => {
         autoplay: true,
         autoplaySpeed: 2500,
         arrows: true,
+        prevArrow: <CustomPrevArrow />,
+        nextArrow: <CustomNextArrow />,
+
         responsive: [
             {
                 breakpoint: 1024,

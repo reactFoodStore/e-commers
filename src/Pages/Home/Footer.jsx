@@ -28,8 +28,9 @@ const Footer = () => {
             <main className='footer-links'>
                 <Link to="/about">About</Link>
                 <Link to="/contact">Contact</Link>
-                <Link to="/privacy">Privacy policy</Link>
+                <Link to="/privacy-policy">Privacy policy</Link>
                 <Link to="/return">Return policy</Link>
+                <Link to="/terms-of-service">Terms of service</Link>
             </main>
 
 

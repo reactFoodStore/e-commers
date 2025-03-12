@@ -13,6 +13,7 @@ import ProductReviews from './Components/Single Product/Review/ProductReviews';
 import Contact from './Pages/Contact';
 import ReturnPage from './Pages/ReturnPage';
 import PrivacyPolicy from './Pages/PrivacyPolicy';
+import TermsOfService from './Pages/TermsOfService';
 import Cookie from './Cookie/Cookie';
 import GoogleAnalytics from './Cookie/GoogleAnalytics';
 import PageViewTracker from './Cookie/PageViewTracker';
@@ -49,8 +50,9 @@ function App() {
         <Route path='/contact' element={<Contact />} />
         <Route path='/success' element={<SuccessPage />} />
         <Route path='/:brand/:id/reviews' element={<ProductReviews />} />
-        <Route path='/privacy' element={<PrivacyPolicy />} />
+        <Route path='/privacy-policy' element={<PrivacyPolicy />} />
         <Route path='/return' element={<ReturnPage />} />
+        <Route path='/terms-of-service' element={<TermsOfService />} />
       </Routes>
 
     </DataProvider>

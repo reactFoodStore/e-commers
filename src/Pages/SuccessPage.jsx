@@ -18,7 +18,11 @@ const SuccessPage = () => {
         const response = await fetch(`/.netlify/functions/get-session?session_id=${sessionId}`);
         const data = await response.json();
         setSessionData(data);
-        setCart([])
+
+        // Изчистваме количката само ако плащането е успешно
+        if (data.payment_status === "paid") {
+          setCart([]);
+        }
       } catch (error) {
         console.error("Error fetching session data:", error);
       }
@@ -26,6 +30,7 @@ const SuccessPage = () => {
 
     fetchSession();
   }, [sessionId]);
+
 
   console.log(sessionData);
 
