@@ -1,6 +1,5 @@
-import { Link } from 'react-router-dom';
+import SingleTopProduct from './SingleTopProduct';
 import Slider from "react-slick";
-import StarRatings from 'react-star-ratings';
 import "slick-carousel/slick/slick.css";
 import { GrPrevious } from "react-icons/gr";
 import { GrNext } from "react-icons/gr";
@@ -80,30 +79,12 @@ const TopProducts = ({ title, product, setChoiceToView, choice }) => {
                     {product?.slice(0, 10).map((product) => {
                         const brand = product.name;
                         return product.types.map((item) => (
-                            <div key={item.id} className='single-hot-product'>
-
-                                <Link
-                                    to={`/${brand}/${item.id}`}
-                                    onClick={() => setChoiceToView(choice)}
-                                >
-                                    <p className='item-name'>{item.name}</p>
-                                    <img src={item.img} alt="hot-product" loading='lazy' />
-                                    <StarRatings
-                                        rating={item.rating}
-                                        starRatedColor="darkorange"
-                                        numberOfStars={5}
-                                        name='rating'
-                                        starDimension="0.7em"
-                                        starSpacing="1px"
-                                    />
-                                    <small style={{ color: item.inStock ? 'green' : 'red' }}>
-                                        {item.inStock ? 'In stock ✔' : 'Out of order ✖'}
-                                    </small>
-                                    <small>Free delivery</small>
-                                    <small>Price: &pound; <b>{item.choiceItem[0].price}</b></small>
-                                </Link>
-
-                            </div>
+                            <SingleTopProduct
+                                brand={brand}
+                                item={item}
+                                setChoiceToView={setChoiceToView}
+                                choice={choice}
+                            />
                         ));
                     })}
                 </Slider>

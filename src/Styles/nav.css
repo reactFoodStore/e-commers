@@ -183,8 +183,12 @@
 
 .custom-popover {
     overflow: auto;
-    padding: 1.3em;
+    padding: 1em;
     max-height: 50vh;
+    max-width: 70em;
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1em;
 
     b {
         color: #c53333;
@@ -360,7 +364,11 @@
     text-align: center;
     padding: 0.5em;
 }
-
+@media (max-width: 1000px){
+    .custom-popover{
+        grid-template-columns: 1fr;
+    }
+}
 
 /*  Респонсив навигация */
 @media (max-width: 900px) {

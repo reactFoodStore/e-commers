@@ -10,10 +10,7 @@
 
     h2 {
         margin-left: 2em;
-        background: linear-gradient(rgba(12, 14, 13, 0.9), rgba(10, 7, 185, 0.644));
-        -webkit-text-fill-color: transparent;
-        -webkit-background-clip: text;
-        background-clip: text;
+        color: #555;
     }
 }
 

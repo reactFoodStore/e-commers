@@ -1,4 +1,4 @@
-import { Popover} from 'antd';
+import { Popover } from 'antd';
 import { useState, useEffect, useContext } from "react";
 import DataContext from "@/context/DataContext";
 import { Link } from "react-router-dom";
@@ -62,11 +62,15 @@ const SearchBar = ({ closeMenu }) => {
                 <ul>
                     <b>Found in Cat products:({searchResultCat.length})</b>
                     {searchResultCat.map((product, i) => (
-                        <li key={i}
+                        <Link
+                            key={i}
+                            to={`/${product.brandName}/${product.id}`}
                             onClick={() => handleClick('cat')}
                         >
-                            <Link to={`/${product.brandName}/${product.id}`}> {product.name}</Link>
-                        </li>
+                            <li >
+                                {product.name}
+                            </li>
+                        </Link>
                     ))}
                 </ul>
             )}
@@ -75,11 +79,15 @@ const SearchBar = ({ closeMenu }) => {
                 <ul>
                     <b>Found in Dog products:({searchResultDog.length})</b>
                     {searchResultDog.map((product, i) => (
-                        <li key={i}
+                        <Link
+                            key={i}
+                            to={`/${product.brandName}/${product.id}`}
                             onClick={() => handleClick('dog')}
                         >
-                            <Link to={`/${product.brandName}/${product.id}`}> {product.name}</Link>
-                        </li>
+                            <li >
+                                {product.name}
+                            </li>
+                        </Link>
                     ))}
                 </ul>
             )}
@@ -92,6 +100,7 @@ const SearchBar = ({ closeMenu }) => {
             </p>
         </div>
     );
+
 
 
     const handleOpenChange = (e) => {

@@ -8,15 +8,17 @@ import useLoadData from '@/Hooks/LoadData';
 import { useEffect, useContext, useState } from "react";
 import DataContext from "@/context/DataContext";
 import Footer from '@/Pages/Home/Footer'
+import RestProducts from "./Main/RestProducts";
 
 const SingleProduct = () => {
-    const { allDogProducts, allCatProducts, choiceToView } = useContext(DataContext);
+    const { allDogProducts, allCatProducts, choiceToView, setChoiceToView } = useContext(DataContext);
     const { id, brand } = useParams();
     const { currentRating, allRatings, loadRating, reviews } = useLoadData();
     const [isLoading, setIsLoading] = useState(true);
     // Винаги дефинираме тези променливи, за да не нарушим реда на hooks
     const [productBrand, setProductBrand] = useState(null);
     const [product, setProduct] = useState(null);
+
 
     useEffect(() => {
         const findProductBrand = () => {
@@ -30,15 +32,15 @@ const SingleProduct = () => {
 
         const foundBrand = findProductBrand();
 
-        setProductBrand(foundBrand);
-
         if (foundBrand) {
+            setProductBrand(foundBrand);
             const foundProduct = foundBrand.types?.find(t => t.id == id);
             setProduct(foundProduct);
             if (foundProduct) {
                 loadRating(foundProduct.name);
             }
         }
+
 
         const timer = setTimeout(() => setIsLoading(false), 200);
         return () => clearTimeout(timer);
@@ -71,10 +73,17 @@ const SingleProduct = () => {
                     reviews={reviews}
                     loadRating={loadRating}
                 />
+                <RestProducts
+                    choiceToView={choiceToView}
+                    setChoiceToView={setChoiceToView}
+                    allCatProducts={allCatProducts}
+                    allDogProducts={allDogProducts}
+                />
             </main>
+
             <Footer />
         </>
-       
+
     );
 };
 
