@@ -1,18 +1,16 @@
-import { useState, useEffect, useContext } from "react";
+import { useState, useEffect } from "react";
 import { BsCartCheck } from "react-icons/bs";
 import { BsCart } from "react-icons/bs";
-import DataContext from "@/context/DataContext";
 import { Drawer, notification } from 'antd'; // Импортираме notification от Ant Design
 import CartItems from "./CartItems";
 import { loadStripe } from '@stripe/stripe-js';
 import { Link } from 'react-router-dom';
 
-const CartButton = () => {
-    const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
+const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
 
-    const [totalPrice, setTotalPrice] = useState('');
-    const { cart, setCart } = useContext(DataContext);
-    const [open, setOpen] = useState(false);
+const CartButton = ({ cart, setCart }) => {
+    const [openDrawer, setOpenDrawer] = useState(false);
+    const [totalPrice, setTotalPrice] = useState(0);
     const [agreedToTerms, setAgreedToTerms] = useState(false); // Добавяме състояние за чекбокса
 
     useEffect(() => {
@@ -24,12 +22,12 @@ const CartButton = () => {
         setTotalPrice(price.toFixed(2));
     }, [cart]);
 
-    const showDrawer = () => {
-        setOpen(true);
+    const onClose = () => {
+        setOpenDrawer(false);
     };
 
-    const onClose = () => {
-        setOpen(false);
+    const showDrawer = () => {
+        setOpenDrawer(prev => !prev);
     };
 
     const handlePurchase = async () => {
@@ -66,9 +64,10 @@ const CartButton = () => {
         }
     };
 
+
     return (
         <>
-            <div className="cart-info" onClick={showDrawer}>
+            <div className="cart-info" onClick={showDrawer} >
                 {cart.length === 0 ? (
                     <BsCart className="nav-cart-icon" />
                 ) : (
@@ -84,7 +83,7 @@ const CartButton = () => {
                 placement={'right'}
                 closable={false}
                 onClose={onClose}
-                open={open}
+                open={openDrawer}
             >
                 <div className="drawer-cart-content">
                     <CartItems
@@ -100,7 +99,7 @@ const CartButton = () => {
                                 className="purchase-drawer-button"
                                 onClick={handlePurchase}
                             >
-                               Proces to Pay
+                                Proces to Pay
                             </button>
                         )}
                     </div>

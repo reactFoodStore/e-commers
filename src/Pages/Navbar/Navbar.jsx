@@ -1,13 +1,15 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
+import DataContext from "@/context/DataContext";
 import { Link } from "react-router-dom";
 import "@/Styles/nav.css";
 import CartButton from "./CartButton";
 import SearchBar from "./SearchBar";
 
-const Navbar = () => {
+const Navbar = ({ isLoading }) => {
+  const { cart, setCart } = useContext(DataContext);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-
+  
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
@@ -49,10 +51,14 @@ const Navbar = () => {
           </li>
         </ul>
 
-        <div className="cart-icon-container">
-          <CartButton />
-        </div>
-
+        {!isLoading && 
+          <div className="cart-icon-container"  >
+            <CartButton
+              cart={cart}
+              setCart={setCart}
+            />
+          </div>
+        }
       </div>
     </nav>
   );

@@ -2,6 +2,7 @@ import { createContext, useState, useEffect } from "react";
 import { DogProducts } from "../Products/DogProduct";
 import { CatProducts } from "../Products/CatProducts";
 import Header from "../Pages/Home/Header";
+import Navbar from "../Pages/Navbar/Navbar";
 
 
 
@@ -75,14 +76,15 @@ export const DataProvider = ({ children }) => {
             };
             fetchData();
         }
-       
+
     }, []);
 
-    
+
     if (isLoading) {
         return <div className="loading-container">
+            <Navbar isLoading={isLoading}/>
             <Header />
-            <h1>Zoo Store</h1>
+            <h1>Welcome to Zoo Store</h1>
             <h3> The best food for your pet.</h3>
             <div className="spinner"></div>
         </div>;
@@ -92,7 +94,7 @@ export const DataProvider = ({ children }) => {
     return (
         <DataContext.Provider value={{
             cart, setCart, allDogProducts, allCatProducts,
-            choiceToView, setChoiceToView, currentCartState, setCurrentCartState
+            choiceToView, setChoiceToView, currentCartState, setCurrentCartState, isLoading
         }}>
             {children}
         </DataContext.Provider>
