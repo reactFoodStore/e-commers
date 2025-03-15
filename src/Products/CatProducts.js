@@ -1,31 +1,9 @@
 import { db } from "@/Hooks/firebase";
-import { doc, getDocs, collection, setDoc } from 'firebase/firestore'
-
+import { getDocs, collection } from 'firebase/firestore'
 import logoEucanuba from "../assets/Logo's/eukanuba.webp";
 import logoRoyal from "../assets/Logo's/royalCanin.webp";
 import logoIams from "../assets/Logo's/iams-logo.webp"
 import logoPurina from "../assets/Logo's/purina.webp"
-
-/*
-  //запазва данни в firebase
-const onsubmitMovie = async () => {
-    try {
-        for (const product of CatProducts ) {
-            for (const singleProduct of product.types) {
-                const productRef = doc(db, "CatProducts", product.name, "types", singleProduct.name);
-
-                await setDoc(productRef, singleProduct); // Записва продукта с име като ID
-            }
-        }
-        console.log(`Всички продукти са добавени успешно`);
-    } catch (err) {
-        console.error(err);
-    }
-};
-//onsubmitMovie();
-
-*/
-
 
 
 //функция за извличане на 1 марка от продуктите
@@ -46,7 +24,6 @@ const getCatProducts = async (brand) => {
         console.error(err);
     }
 };
-
 
 
 const loadCatData = async () => {

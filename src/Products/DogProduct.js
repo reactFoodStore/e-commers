@@ -2,32 +2,8 @@ import logoBosch from "../assets/Logo's/Bosch.webp";
 import logoEucanuba from "../assets/Logo's/eukanuba.webp";
 import logoRoyal from "../assets/Logo's/royalCanin.webp";
 import logoWolf from "../assets/Logo's/wolf.webp"
-
 import { db } from "@/Hooks/firebase";
-import { doc, getDocs, collection, setDoc } from 'firebase/firestore'
-
-
-
-/*
-import { doc, getDocs, collection, setDoc } from 'firebase/firestore'
-Качва всички продукти 
-const onsubmitMovie = async () => {
-    try {
-        for (const product of nameOfLists ) {
-            for (const singleProduct of product.types) {
-                const productRef = doc(db, "DogProducts", product.name, "types", singleProduct.name);
-
-                await setDoc(productRef, singleProduct); // Записва продукта с име като ID
-            }
-        }
-        console.log(`Всички продукти са добавени успешно`);
-    } catch (err) {
-        console.error(err);
-    }
-};
-//onsubmitMovie();
-*/
-
+import { getDocs, collection } from 'firebase/firestore'
 
 //функция за извличане на 1 марка от продуктите
 const getDogProducts = async (brand) => {
@@ -49,7 +25,6 @@ const getDogProducts = async (brand) => {
 };
 
 
-
 const loadData = async () => {
     // Проверяваме дали данните вече са в sessionStorage
     const storedData = sessionStorage.getItem('allDogProducts');
@@ -63,8 +38,6 @@ const loadData = async () => {
     const royalCanin = await getDogProducts("ROYAL CANIN");
     const wolfOfWilderness = await getDogProducts('WOLF OF WILDERNESS');
     const eucanubaTypes = await getDogProducts('EUCANUBA');
-
-    
 
     const AllDogProducts = [
         {
@@ -88,7 +61,6 @@ const loadData = async () => {
             logo: logoWolf
         }
     ];
-    
     // Записваме данните в sessionStorage за бъдеща употреба
     sessionStorage.setItem('allDogProducts', JSON.stringify(AllDogProducts));
     return AllDogProducts;
@@ -98,6 +70,3 @@ export const DogProducts = async () => {
     const dogProducts = await loadData();
     return dogProducts
 }
-
-
-

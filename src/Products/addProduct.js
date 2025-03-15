@@ -1,0 +1,104 @@
+import { db } from "@/Hooks/firebase";
+import { doc, setDoc } from 'firebase/firestore'
+
+// current Id = 36
+
+const organicAdult = {
+    id: 36,
+
+    inStock: true,
+
+    name: '',
+
+    img: '',
+
+    pictures: [
+        '',
+        '',
+        ''
+    ],
+
+    title: ``,
+
+    choiceItem: [
+        {
+            package: '11.5kg',
+            price: 44.09
+        },
+        {
+            package: "Economy Pack: 2 x 11.5kg",
+            price: 86.49
+        }
+    ],
+
+    description: [
+        ``,
+        ``,
+        ``
+    ],
+
+    descriptionList: [
+        ``,
+        ``,
+        ``,
+        ``,
+        ``,
+        ``,
+        ``,
+        ``,
+        ``,
+    ],
+
+    ingredients: [
+        {
+            ingredients: ``,
+
+            additives: ``
+        },
+
+    ],
+
+    constituents: [
+        { name: 'protein', value: '22.0 %' },
+        { name: 'fat', value: '13.0 %' },
+        { name: 'fibre', value: '3.5 %' },
+        { name: 'ash', value: '6.7 %' },
+        { name: 'calcium', value: '1.2 %' },
+        { name: 'phosphorus', value: '0.8 %' },
+        { name: 'magnesium', value: '0.09 %' },
+        { name: 'potassium', value: '0.55 %' },
+        { name: 'sodium', value: '0.35 %' },
+    ],
+
+    feedingTitle: ``,
+
+    feeding: [
+        { kilo: '2.5kg', grams: '55g' },
+        { kilo: '5kg', grams: '90g' },
+        { kilo: '7.5kg', grams: '125g' },
+        { kilo: '10kg', grams: '150g' },
+        { kilo: '15kg', grams: '205g' },
+        { kilo: '20kg', grams: '255g' },
+        { kilo: '25kg', grams: '305g' },
+        { kilo: '30kg', grams: '345g' },
+        { kilo: '35kg', grams: '390g' },
+        { kilo: '40kg', grams: '430g' },
+        { kilo: '50kg', grams: '510g' },
+    ]
+}
+
+// добавяне на продукт
+const onsubmitMovie = async () => {
+    try {
+        const productRef = doc(db, "DogProducts", 'BOSCH', "types", organicAdult.name);
+
+        await setDoc(productRef, organicAdult);
+
+        console.log(`Всички продукти са добавени успешно`);
+
+    } catch (err) {
+        console.error(err);
+    }
+};
+//onsubmitMovie();
+
