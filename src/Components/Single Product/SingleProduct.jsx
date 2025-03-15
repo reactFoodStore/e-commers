@@ -1,5 +1,3 @@
-//при линк трябва да се изпозлва choiceToView за да знае от къде да търси brand
-
 import { useParams } from "react-router-dom";
 import "@/Styles/singleProduct.css";
 import Header from "./Header/Header";
@@ -7,7 +5,7 @@ import Main from "./Main/Main";
 import useLoadData from '@/Hooks/LoadData';
 import { useEffect, useContext, useState } from "react";
 import DataContext from "@/context/DataContext";
-import Footer from '@/Pages/Home/Footer'
+import Footer from '@/Pages/Home/Footer';
 import RestProducts from "./Main/RestProducts";
 
 const SingleProduct = () => {
@@ -15,19 +13,28 @@ const SingleProduct = () => {
     const { id, brand } = useParams();
     const { currentRating, allRatings, loadRating, reviews } = useLoadData();
     const [isLoading, setIsLoading] = useState(true);
-    // Винаги дефинираме тези променливи, за да не нарушим реда на hooks
     const [productBrand, setProductBrand] = useState(null);
     const [product, setProduct] = useState(null);
 
+    const match = () => {
+        const cat = allCatProducts.find(p => p.name === brand);
+        if (cat?.types.some(t => parseFloat(t.id) === parseFloat(id))) {
+            setChoiceToView('cat');
+            return true;
+        }
+        const dog = allDogProducts.find(p => p.name === brand);
+        if (dog?.types.some(t => parseFloat(t.id) === parseFloat(id))) {
+            setChoiceToView('dog');
+            return true;
+        }
+        return false;
+    };
 
     useEffect(() => {
         const findProductBrand = () => {
-            if (choiceToView === 'dog') {
-                return allDogProducts.find(product => product.name === brand);
-            } else if (choiceToView === 'cat') {
-                return allCatProducts.find(product => product.name === brand);
-            }
-            return null;
+            return choiceToView === 'dog'
+                ? allDogProducts.find(product => product.name === brand)
+                : allCatProducts.find(product => product.name === brand);
         };
 
         const foundBrand = findProductBrand();
@@ -41,11 +48,9 @@ const SingleProduct = () => {
             }
         }
 
-
         const timer = setTimeout(() => setIsLoading(false), 200);
         return () => clearTimeout(timer);
     }, [choiceToView, brand, id]);
-
 
     if (isLoading) {
         return (
@@ -56,11 +61,11 @@ const SingleProduct = () => {
         );
     }
 
-    // Проверка за ненамерена марка
     if (!productBrand || !product) {
-        return <p className="error-message">⚠ No product found!</p>;
+        if (!match()) {
+            return <p className="error-message">⚠ No product found!</p>;
+        }
     }
-
 
     return (
         <>
@@ -83,9 +88,10 @@ const SingleProduct = () => {
 
             <Footer />
         </>
-
     );
 };
 
 export default SingleProduct;
+
+
 
