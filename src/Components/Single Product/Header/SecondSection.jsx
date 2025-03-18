@@ -11,7 +11,11 @@ const SecondSection = ({ choicePackage, setChoicePackage, product }) => {
             <p><b>{choicePackage.package}</b> / Price: <b>&pound;{choicePackage.price}</b></p>
             <div className='package-choice-container'>
                 {product.choiceItem.map((choice, i) => (
-                    <div key={i} className='package-choice' onClick={handleChoiceClick(choice)}>
+                    <div
+                        key={i}
+                        className={`package-choice ${choicePackage.package === choice.package ? 'current-choice' : ''}`}
+                        onClick={handleChoiceClick(choice)}
+                     >
                         <kbd>package: {choice.package}</kbd>
                         <span>price: &pound;{choice.price}</span>
                     </div>

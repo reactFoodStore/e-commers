@@ -166,7 +166,10 @@
     margin-top: 0.5em;
 }
 
-.package-choice:hover {
+.package-choice:hover{
+    background-color: rgb(255, 255, 255);
+}
+.current-choice {
     box-shadow: 0 0 3px 1px rgb(238, 42, 42);
     background-color: white;
 }

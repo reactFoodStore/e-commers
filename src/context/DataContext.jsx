@@ -73,6 +73,18 @@ export const DataProvider = ({ children }) => {
                 setAllDogProducts(dogProducts);
                 setAllCatProducts(catProducts);
                 setIsLoading(false);
+                //Следим размера на данните - max - 5мб 
+               /*
+                    const dogData= JSON.stringify(dogProducts);
+                    const catData = JSON.stringify(catProducts)
+                    const dataDog = new Blob([dogData])
+                    const dataCat = new Blob([catData])
+                    const dogSize = dataDog.size /(1024 *1024)
+                    const catSize = dataCat.size /(1024 *1024)
+                    console.log(catSize);
+                    console.log(dogSize);
+              */              
+                
             };
             fetchData();
         }

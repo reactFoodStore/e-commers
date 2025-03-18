@@ -102,3 +102,48 @@ const onsubmitMovie = async () => {
 };
 //onsubmitMovie();
 
+
+
+
+
+
+
+/*
+
+ функция за откриване на продукт ако не извличаме всичко на веднъж
+
+
+ const getCatProducts = async () => {
+    const dogCollection = collection(db, 'DogProducts', brand, 'types');
+    const catCollection = collection(db, 'CatProducts', brand, 'types');
+
+    const search = async (collectionRef) => {
+        try {
+            const data = await getDocs(collectionRef);
+            if (data.empty) return false;
+            return data.docs.map(doc => ({ ...doc.data() }));
+        } catch (err) {
+            console.error("Error fetching data:", err);
+            return false;
+        }
+    };
+
+    let match = await search(dogCollection);
+    if (!match) {
+        match = await search(catCollection);
+    }
+
+    if (match) {
+        const res = match.find(item => parseFloat(item.id) === parseFloat(id));
+        if (res) {
+            console.log( res.name, res.id);
+            return res; 
+        }
+    }
+
+    console.log("⚠ No matching product found!");
+    return null; // Ако не намери продукт
+};
+
+
+*/
