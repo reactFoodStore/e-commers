@@ -16,19 +16,25 @@ const SingleProduct = () => {
     const [productBrand, setProductBrand] = useState(null);
     const [product, setProduct] = useState(null);
 
+    // Функция за проверка на продукт и промяна на choiceToView
     const match = () => {
         const cat = allCatProducts.find(p => p.name === brand);
         if (cat?.types.some(t => parseFloat(t.id) === parseFloat(id))) {
-            setChoiceToView('cat');
-            return true;
+            return 'cat';
         }
         const dog = allDogProducts.find(p => p.name === brand);
         if (dog?.types.some(t => parseFloat(t.id) === parseFloat(id))) {
-            setChoiceToView('dog');
-            return true;
+            return 'dog';
         }
-        return false;
+        return null;
     };
+
+    useEffect(() => {
+        const productType = match();
+        if (productType) {
+            setChoiceToView(productType);
+        }
+    }, [id, brand, setChoiceToView]); // Следи промените в тези зависимости
 
     useEffect(() => {
         const findProductBrand = () => {
@@ -62,9 +68,7 @@ const SingleProduct = () => {
     }
 
     if (!productBrand || !product) {
-        if (!match()) {
-            return <p className="error-message">⚠ No product found!</p>;
-        }
+        return <p className="error-message">⚠ No product found!</p>;
     }
 
     return (
@@ -92,6 +96,7 @@ const SingleProduct = () => {
 };
 
 export default SingleProduct;
+
 
 
 

@@ -8,12 +8,13 @@ const ProductsBrand = () => {
 
     const [classNameDog, setClassNameDog] = useState('hidden-brand-dog');
     const [classNameCat, setClassNameCat] = useState('hidden-brand-cat');
-    const { allDogProducts, allCatProducts, setChoiceToView } = useContext(DataContext)
-
+    const { allDogProducts, allCatProducts, setChoiceToView, choiceToView } = useContext(DataContext)
+    
     const handleClassChange = (pet) => {
-
         if (pet === "dog" || pet === 'cat') {
-            setChoiceToView(pet);
+            if (pet !== choiceToView) {
+                setChoiceToView(pet);
+            }
             setClassNameCat("hidden-brand-cat");
             setClassNameDog("hidden-brand-dog");
         } else if (pet === 'class dog') {
@@ -24,6 +25,7 @@ const ProductsBrand = () => {
             setClassNameCat(prevClass => prevClass.includes("active") ? "hidden-brand-cat" : "hidden-brand-cat active");
         }
     };
+
 
     return (
         <>
