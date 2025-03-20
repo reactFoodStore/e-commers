@@ -32,7 +32,6 @@ const TopProducts = ({ title, product, setChoiceToView, choice }) => {
         );
     };
 
-
     const settings = {
         infinite: true,
         speed: 500,
@@ -69,29 +68,28 @@ const TopProducts = ({ title, product, setChoiceToView, choice }) => {
         ]
     };
 
-
     return (
         <div className='dog_hot_products'>
             {product ? <h3>{title}</h3> : null}
             <div className='carousel-container'>
-
                 <Slider ref={sliderRef} {...settings}>
-                    {product?.slice(0, 10).map((product) => {
+                    {product?.slice(0, 10).map((product, index) => {
                         const brand = product.name;
                         return product.types.map((item) => (
                             <SingleTopProduct
+                                key={index} 
                                 brand={brand}
                                 item={item}
                                 setChoiceToView={setChoiceToView}
                                 choice={choice}
+                                aria-hidden="false"
                             />
                         ));
                     })}
                 </Slider>
-
             </div>
         </div>
     );
-}
+};
 
 export default TopProducts;

@@ -2,15 +2,15 @@ import useLoadData from '@/Hooks/LoadData';
 import { useEffect } from 'react';
 
 
-const useResultWithRating = () => {
+const useResultWithRating = (num) => {
     const { allProductRating, loadRating } = useLoadData()
 
     useEffect(() => {
         loadRating();
     }, []);
 
-    const highRating = allProductRating.filter((current) => Number(current[1].Averral) > 4.7)
-   
+    const highRating = allProductRating.filter((current) => Number(current[1].Averral) > num)
+
     const curNames = highRating.map(t => (
         [t[0].concat(), t[1].Averral]
     ))

@@ -34,7 +34,7 @@
     background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 75%, #000 100%), url("../assets/bg-mashead.webp");
     background-position: center;
     background-repeat: no-repeat;
-    background-attachment: scroll;
+    background-attachment: fixed;
     background-size: cover;
 }
 
@@ -78,6 +78,9 @@
     background-clip: text;
 }
 
+
+
+
 article {
     width: 100%;
     margin: auto;
@@ -103,6 +106,25 @@ article hr {
     width: 0.1em;
     height: auto;
 }
+
+.header-links {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.4em;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+.header-links summary {
+    background-color: rgba(255, 255, 0, 0.144);
+    width: 100%;
+    color: wheat;
+}
+
 
 /*   CONTENT */
 
@@ -135,6 +157,16 @@ h5 {
 
 .carousel-container {
     position: relative;
+}
+
+/* Премахва фокусиране върху елементите с aria-hidden="true" */
+.slick-slide[aria-hidden="true"] a,
+.slick-slide[aria-hidden="true"] button,
+.slick-slide[aria-hidden="true"] input {
+    pointer-events: none;
+    /* Забранява фокусиране върху тези елементи */
+    tabindex: -1;
+    /* Премахва възможността за фокус върху тези елементи */
 }
 
 .slick-arrow-prev,
@@ -363,6 +395,10 @@ h5 {
     .slick-arrow-prev,
     .slick-arrow-next {
         visibility: hidden;
+    }
+
+    .masthead {
+        background-attachment: scroll;
     }
 }
 

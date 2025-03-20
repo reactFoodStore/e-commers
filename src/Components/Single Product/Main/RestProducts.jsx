@@ -1,4 +1,4 @@
-import Marquee from "react-fast-marquee";
+
 import { useEffect, useState } from "react";
 import useLoadData from '@/Hooks/LoadData';
 import TopProducts from "@/Pages/Home/Content/TopProducts";

@@ -5,6 +5,7 @@ import useResultWithRating from '@/Hooks/ResultWithRating';
 import DataContext from '@/context/DataContext'
 import TopProducts from './TopProducts';
 import ImageProducts from './ImageProducts';
+import Tips from './Tips';
 
 
 const Content = () => {
@@ -12,7 +13,7 @@ const Content = () => {
     const [dogHotProducts, setDogHotProducts] = useState(null)
     const [catHotProducts, setCatHotProducts] = useState(null)
     const { allProductRating, loadRating } = useLoadData()
-    const { filteredResult } = useResultWithRating()
+    const { filteredResult } = useResultWithRating(4.7)
     const { allDogProducts, allCatProducts, setChoiceToView } = useContext(DataContext)
 
     useEffect(() => {
@@ -20,7 +21,7 @@ const Content = () => {
     }, []);
 
     useEffect(() => {
-        
+
         setDogHotProducts(filteredResult(allDogProducts));
         setCatHotProducts(filteredResult(allCatProducts));
 
@@ -97,6 +98,9 @@ const Content = () => {
                     <Link to='/PURINA'> read more...</Link>
                 </p>
             </article>
+            
+            <Tips />
+
         </section>
     );
 }

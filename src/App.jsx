@@ -17,6 +17,9 @@ import TermsOfService from './Pages/TermsOfService';
 import Cookie from './Cookie/Cookie';
 import GoogleAnalytics from './Cookie/GoogleAnalytics';
 import PageViewTracker from './Cookie/PageViewTracker';
+import DogTips from './Pages/DogTips';
+import CatTips from './Pages/CatTips';
+
 
 function App() {
   const location = useLocation(); // Използваме useLocation, за да следим промяната в URL-то
@@ -53,6 +56,8 @@ function App() {
         <Route path='/privacy-policy' element={<PrivacyPolicy />} />
         <Route path='/return' element={<ReturnPage />} />
         <Route path='/terms-of-service' element={<TermsOfService />} />
+        <Route path='/dog-tips' element={<DogTips />} />
+        <Route path='/cat-tips' element={<CatTips />} />
       </Routes>
 
     </DataProvider>

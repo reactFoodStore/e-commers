@@ -5,14 +5,19 @@ const Header = () => {
     return (
         <header className="masthead">
 
-            <div className="d-flex">
+            <main className="d-flex">
                 <div className="text-center">
                     <h1>Cat & Dog foods</h1>
-                    <h4>FREE SHIPPING across the UK on all items!</h4>
-                    <h4>We deliver the best food for your pet.</h4>
-                </div>
-            </div>
+                    <h4>WE DELIVER THE BEST FOOD FOR YOUR PET</h4>
+                    <h4>Free shipping across the UK on all items!</h4>
 
+                </div>
+            </main>
+
+            <div className='header-links'>
+                <summary className='header-link-cat'>Cat dry food</summary>
+                <summary className='header-link-dog'>Dog dry food</summary>
+            </div>
         </header>
     )
 }

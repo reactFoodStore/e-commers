@@ -5,6 +5,7 @@ import logodiscover from "../../assets/Logo's/discover.webp"
 import logomasterCard from "../../assets/Logo's/masterCard.webp"
 import logopaypal from "../../assets/Logo's/paypal.webp"
 import { Link } from "react-router-dom";
+import Tips from './Content/Tips'
 
 
 const Footer = () => {

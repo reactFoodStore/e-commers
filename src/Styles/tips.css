@@ -1,0 +1,151 @@
+.tips-container {
+    text-align: center;
+    padding: 2em;
+    border-radius: 10px;
+    margin: 1em auto;
+    width: 100%;
+}
+
+.tips-text{
+    display: flex;
+    align-items: center;
+    gap: 2em;
+}
+
+.tips-text hr{
+    height: 1px;
+    flex: 1;
+   opacity: 35%;
+}
+
+.tips-text h2 {
+    background: linear-gradient(rgba(32, 143, 10, 0.9), rgba(26, 38, 202, 0.897));
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-size: 1.2rem;
+    
+}
+
+.tips-links {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.tips-link {
+    text-decoration: none;
+    font-size: 1em;
+    color: #fff;
+    background-color: #007bff;
+    padding: 12px 20px;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+.tips-link:hover {
+    background-color: #0056b3;
+}
+
+
+
+/* DOG - TIPS */
+
+
+.dog-tips-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dog-tips-title {
+    text-align: center;
+    color: #ff9800;
+    font-size: 28px;
+}
+
+.dog-tips-section {
+    margin-top: 20px;
+}
+
+.dog-tips-heading {
+    color: #d17b00;
+    font-size: 22px;
+}
+
+.dog-tips-text {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.6;
+}
+
+.dog-tips-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.dog-tips-item {
+    font-size: 16px;
+    margin: 10px 0;
+    margin-left: 1em;
+    display: flex;
+    align-items: center;
+}
+
+
+.dog-tips-item strong {
+    color: #d17b00;
+}
+
+
+/* CAT - TIPS */
+
+.cat-tips-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cat-tips-title {
+    text-align: center;
+    color: #d63384;
+    font-size: 28px;
+}
+
+.cat-tips-section {
+    margin-top: 20px;
+}
+
+.cat-tips-heading {
+    color: #b92b73;
+    font-size: 22px;
+}
+
+.cat-tips-text {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.6;
+}
+
+.cat-tips-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.cat-tips-item {
+    font-size: 16px;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+}
+
+
+.cat-tips-item strong {
+    color: #b92b73;
+}

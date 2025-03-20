@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import { BsCartCheck } from "react-icons/bs";
-import { BsCart } from "react-icons/bs";
+import { FaCartArrowDown } from "react-icons/fa";
+import { FaShoppingCart } from "react-icons/fa";
 import { Drawer, notification } from 'antd'; // Импортираме notification от Ant Design
 import CartItems from "./CartItems";
 import { loadStripe } from '@stripe/stripe-js';
@@ -69,10 +69,10 @@ const CartButton = ({ cart, setCart }) => {
         <>
             <div className="cart-info" onClick={showDrawer} >
                 {cart.length === 0 ? (
-                    <BsCart className="nav-cart-icon" />
+                    <FaShoppingCart className="nav-cart-icon" />
                 ) : (
                     <>
-                        <BsCartCheck className="nav-cart-icon" />
+                        <FaCartArrowDown className="nav-cart-icon" />
                         <p>{cart.length}</p>
                     </>
                 )}
