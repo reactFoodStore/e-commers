@@ -12,7 +12,7 @@ const SingleTopProduct = ({ brand,
                 to={`/${brand}/${item.id}`}
                 onClick={() => setChoiceToView && setChoiceToView(choice)}
             >
-                <p className='item-name'>{item.name}</p>
+                <p className='item-name'>{item.name.slice(0, 21)}...</p>
                 <img src={item.img} alt="hot-product" loading='lazy' />
                 <StarRatings
                     rating={item.rating ? item.rating : rating}

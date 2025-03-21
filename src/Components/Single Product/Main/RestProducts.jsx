@@ -6,9 +6,10 @@ import useResultWithRating from '@/Hooks/ResultWithRating';
 
 const RestProducts = ({ choiceToView, setChoiceToView, allDogProducts, allCatProducts }) => {
     const { allProductRating, loadRating } = useLoadData()
-    const { filteredResult } = useResultWithRating()
+    const { filteredResult } = useResultWithRating(3.5)
     const [dogHotProducts, setDogHotProducts] = useState(null)
     const [catHotProducts, setCatHotProducts] = useState(null)
+  
 
     useEffect(() => {
         loadRating()

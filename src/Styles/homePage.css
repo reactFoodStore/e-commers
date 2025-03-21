@@ -107,22 +107,74 @@ article hr {
     height: auto;
 }
 
-.header-links {
-
+.dog-cat-links {
+    width: 1200px;
+    max-width: 93%;
+    margin: 3em auto;
+    margin-bottom: 6em;
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 0.4em;
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+    column-gap: 4em;
+    row-gap: 2em;
 }
 
-.header-links summary {
-    background-color: rgba(255, 255, 0, 0.144);
-    width: 100%;
-    color: wheat;
+.dog-cat-links div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4em;
+    border-radius: 0.5em;
+    padding: 1em;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    
+}
+
+.dog-cat-links a {
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    /* Премахва синия квадрат при докосване */
+    outline: none;
+    flex-grow: 1;
+}
+
+.dog-cat-links div:hover {
+    transform: scale(1.02);
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.cat-link {
+    background: #dd8ab3;
+}
+
+.dog-link {
+    background: #a4e9ee;
+}
+
+.cat-link p,
+.dog-link p {
+    letter-spacing: 0.2em;
+    font-size: 1.5em;
+    color: #414141;
+}
+
+.cat-link img {
+   margin-left: -1.5em;
+}
+
+.dog-link img {
+   margin-right: -1.5em;
+}
+
+
+.cat-link img,
+.dog-link img {
+    width: 6em;
+    height: 6em;
+    object-fit: cover;
+    border-radius: 50%;
 }
 
 
@@ -228,7 +280,7 @@ h5 {
 }
 
 .single-hot-product img {
-    width: 5em;
+    width: 7em;
     height: auto;
 }
 
@@ -329,10 +381,6 @@ h5 {
 }
 
 @media (min-width: 992px) {
-    .masthead {
-        height: 100vh;
-        padding: 0;
-    }
 
     .masthead h1,
     .masthead .h1 {

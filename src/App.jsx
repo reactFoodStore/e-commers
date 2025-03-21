@@ -19,6 +19,7 @@ import GoogleAnalytics from './Cookie/GoogleAnalytics';
 import PageViewTracker from './Cookie/PageViewTracker';
 import DogTips from './Pages/DogTips';
 import CatTips from './Pages/CatTips';
+import DryFood from './Pages/DryFood';
 
 
 function App() {
@@ -58,6 +59,7 @@ function App() {
         <Route path='/terms-of-service' element={<TermsOfService />} />
         <Route path='/dog-tips' element={<DogTips />} />
         <Route path='/cat-tips' element={<CatTips />} />
+        <Route path='/dry-food' element={<DryFood />} />
       </Routes>
 
     </DataProvider>

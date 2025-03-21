@@ -73,7 +73,7 @@ const TopProducts = ({ title, product, setChoiceToView, choice }) => {
             {product ? <h3>{title}</h3> : null}
             <div className='carousel-container'>
                 <Slider ref={sliderRef} {...settings}>
-                    {product?.slice(0, 10).map((product, index) => {
+                    {product?.slice(0, 7).map((product, index) => {
                         const brand = product.name;
                         return product.types.map((item) => (
                             <SingleTopProduct

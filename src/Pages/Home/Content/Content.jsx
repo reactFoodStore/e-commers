@@ -29,8 +29,7 @@ const Content = () => {
 
     return (
         <section className='home-page-content'>
-            <h5>Welcome to Zoo Store!</h5>
-
+           
             <article onClick={() => setChoiceToView('dog')}>
                 <p><b>Bosch</b> –  Premium German-made dog food crafted with high-quality, natural ingredients and free from artificial additives.
                     <Link to='/BOSCH'> read more...</Link>
