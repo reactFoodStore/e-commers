@@ -15,8 +15,8 @@ const Header = () => {
             </main>
 
             <div className='header-links'>
-                <summary className='header-link-cat'>Cat dry food</summary>
-                <summary className='header-link-dog'>Dog dry food</summary>
+                <summary className='header-link-cat'>Dry Cats food</summary>
+                <summary className='header-link-dog'>Dry Dogs food</summary>
             </div>
         </header>
     )
