@@ -23,7 +23,7 @@ const HomePage = () => {
             <section className="dog-cat-links">
                 <Link to={`/dry-food`} onClick={() => setChoiceToView('cat')} >
                     <div className="cat-link" >
-                        <img src="https://i.ibb.co/r2gn65W1/catLink.webp" alt="Selection of dry cat food" loading='lazy' />
+                        <img src="https://i.ibb.co/FbhJb4wJ/cat-Link-2.webp" alt="Selection of dry cat food" loading='lazy' />
                         <p>Dry Cat Food</p>
                     </div>
                 </Link>

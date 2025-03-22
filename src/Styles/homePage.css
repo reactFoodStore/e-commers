@@ -141,12 +141,12 @@ article hr {
 }
 
 .dog-cat-links div:hover {
-    transform: scale(1.02);
+    transform: scale(1.01);
     box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
 }
 
 .cat-link {
-    background: #dd8ab3;
+    background:  #f687bc ;
 }
 
 .dog-link {
