@@ -40,6 +40,9 @@ const CartButton = ({ cart, setCart }) => {
             return;
         }
 
+        let currentUrl = window.location.href;
+        localStorage.setItem('url', currentUrl)
+
         const stripe = await stripePromise;
         const totalAmount = Math.round(parseFloat(totalPrice) * 100); // конвертиране в центове
 

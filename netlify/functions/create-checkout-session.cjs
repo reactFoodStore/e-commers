@@ -1,4 +1,4 @@
-const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY)
 
 exports.handler = async (event, context) => {
     try {
@@ -28,7 +28,7 @@ exports.handler = async (event, context) => {
             mode: 'payment',
             success_url: `${process.env.BASE_URL}/success?session_id={CHECKOUT_SESSION_ID}`,
             cancel_url: `${process.env.BASE_URL}/cancel`, // 🔴 Добавен URL за отказ от плащане
-           
+
             shipping_address_collection: {
                 allowed_countries: ['GB'], // Ограничаване на страните за доставка
             },

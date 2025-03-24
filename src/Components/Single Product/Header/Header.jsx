@@ -22,20 +22,21 @@ const Header = ({ product, currentRating, allRatings }) => {
         thumbnail: `${img}?w=200&h=200&fit=crop`,
         width: 800, //точни размери
         height: 600,
+        loading: "lazy" //да се премахне ако е дразнещо!!!
     })) || [];
 
     useEffect(() => {
         if (images.length > 0) {
-            const firstImage = images[0].original; 
-            const link = document.createElement("link");
-            link.rel = "preload";
-            link.href = firstImage;
-            link.as = "image";
-            link.type = "image/webp"; 
-            document.head.appendChild(link);
+            images.forEach(img => {
+                const link = document.createElement("link");
+                link.rel = "preload";
+                link.href = img.original;
+                link.as = "image";
+                link.type = "image/webp";
+                document.head.appendChild(link);
+            });
         }
     }, [images]);
-
 
     useEffect(() => {
         setChoicePackage(product.choiceItem[0]);

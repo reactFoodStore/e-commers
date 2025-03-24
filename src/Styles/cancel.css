@@ -2,7 +2,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 60vh;
+    height: 70vh;
 }
 
 .cancel-box {
@@ -11,13 +11,12 @@
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     text-align: center;
     width: 30em;
-    
     max-width: 95%;
-    background:linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 75%, #000 100%), url('https://i.ibb.co/VW5jMVTw/sadDog.webp');
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 75%, #000 100%), url('https://i.ibb.co/VW5jMVTw/sadDog.webp');
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
-    background-size:auto;
+    background-size: auto;
 }
 
 .cancel-title {
@@ -36,7 +35,8 @@
     font-size: 14px;
     color: #d7f388;
     margin-bottom: 20px;
-    a{
+
+    a {
         color: #aef3ff;
     }
 }
@@ -44,14 +44,16 @@
 .cancel-actions {
     display: flex;
     justify-content: center;
+    gap: 0.4em;
 }
 
-.cancel-btn {
-    padding: 10px 20px;
+.cancel-btn,
+.retry-btn {
+    padding: 0.6em 1em;
     text-decoration: none;
     border-radius: 6px;
     font-weight: bold;
-    transition:  0.3s ease;
+    transition: 0.3s ease;
 }
 
 .home-btn {
@@ -60,7 +62,7 @@
 }
 
 .retry-btn {
-    background: #e63947c2;
+    background: #47e639c2;
     color: white;
 }
 
@@ -69,5 +71,11 @@
 }
 
 .retry-btn:hover {
-    background: #c92a2ab7;
+    background: #169741b7;
+}
+
+@media(max-width: 350px) {
+    .cancel-container {
+        height: 85vh;
+    }
 }

@@ -1,7 +1,19 @@
+import { useState, useEffect,  } from "react";
 import { Link } from 'react-router-dom';
 import '../Styles/cancel.css'
 
 const Cancel = () => {
+    const [url, setUrl] = useState('')
+
+    useEffect(()=>{
+       const loadUrl = localStorage.getItem('url')
+       if(loadUrl){
+        setUrl(loadUrl)
+        localStorage.removeItem('url')
+       }
+    },[])
+
+
     return (
         <div className="cancel-container">
             <div className="cancel-box">
@@ -15,6 +27,7 @@ const Cancel = () => {
                 <p className="cancel-subtext">Or you can try again by going to the shopping cart.</p>
                 <div className="cancel-actions">
                     <Link to='/' className="cancel-btn home-btn">Return to Home</Link>
+                    <Link to={url} className="retry-btn">Continue to shopping</Link>
                 </div>
             </div>
         </div>

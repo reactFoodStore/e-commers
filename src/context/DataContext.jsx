@@ -74,17 +74,17 @@ export const DataProvider = ({ children }) => {
                 setAllCatProducts(catProducts);
                 setIsLoading(false);
                 //Следим размера на данните - max - 5мб 
-               /*
-                    const dogData= JSON.stringify(dogProducts);
-                    const catData = JSON.stringify(catProducts)
-                    const dataDog = new Blob([dogData])
-                    const dataCat = new Blob([catData])
-                    const dogSize = dataDog.size /(1024 *1024)
-                    const catSize = dataCat.size /(1024 *1024)
-                    console.log(catSize);
-                    console.log(dogSize);
-              */              
-                
+                /*
+                     const dogData= JSON.stringify(dogProducts);
+                     const catData = JSON.stringify(catProducts)
+                     const dataDog = new Blob([dogData])
+                     const dataCat = new Blob([catData])
+                     const dogSize = dataDog.size /(1024 *1024)
+                     const catSize = dataCat.size /(1024 *1024)
+                     console.log(catSize);
+                     console.log(dogSize);
+               */
+
             };
             fetchData();
         }
@@ -94,7 +94,7 @@ export const DataProvider = ({ children }) => {
 
     if (isLoading) {
         return <div className="loading-container">
-            <Navbar isLoading={isLoading}/>
+            <Navbar isLoading={isLoading} />
             <Header />
             <h1>Welcome to Zoo Store</h1>
             <h3> The best food for your pet.</h3>
@@ -106,7 +106,8 @@ export const DataProvider = ({ children }) => {
     return (
         <DataContext.Provider value={{
             cart, setCart, allDogProducts, allCatProducts,
-            choiceToView, setChoiceToView, currentCartState, setCurrentCartState, isLoading
+            choiceToView, setChoiceToView, currentCartState, setCurrentCartState, isLoading,
+           
         }}>
             {children}
         </DataContext.Provider>
