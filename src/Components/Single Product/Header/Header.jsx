@@ -19,12 +19,23 @@ const Header = ({ product, currentRating, allRatings }) => {
 
     const images = product.pictures?.map((img) => ({
         original: img,
-        thumbnail: img,
+        thumbnail: `${img}?w=200&h=200&fit=crop`, // миниатюра с параметри за компресия
     })) || [];
 
     useEffect(() => {
         setChoicePackage(product.choiceItem[0]);
-    }, [product])
+
+        if (images.length > 0) {
+            const firstImage = images[0].original; // първото изображение
+            const link = document.createElement("link");
+            link.rel = "preload";
+            link.href = firstImage;
+            link.as = "image";
+            link.type = "image/webp"; // ако използваш WebP
+            document.head.appendChild(link);
+        }
+
+    }, [product, images]);
 
     useEffect(() => {
         if (!choicePackage || !choicePackage.price) return;
@@ -42,7 +53,7 @@ const Header = ({ product, currentRating, allRatings }) => {
                 showThumbnails={true}
                 slideInterval={4000}
                 items={images}
-                lazyLoad={true}
+                lazyLoad={true} // остави lazy loading активирано
             />
             <SectionComponent
                 product={product}
@@ -73,4 +84,5 @@ const Header = ({ product, currentRating, allRatings }) => {
 };
 
 export default Header;
+
 
