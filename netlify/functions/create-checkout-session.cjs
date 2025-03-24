@@ -5,7 +5,7 @@ exports.handler = async (event, context) => {
         const { items, totalAmount } = JSON.parse(event.body);
 
         // Проверка на данни
-        console.log("Received event body:", event.body);
+        //console.log("Received event body:", event.body);
 
         // Създаване на Stripe Checkout сесия
         const session = await stripe.checkout.sessions.create({
@@ -27,7 +27,7 @@ exports.handler = async (event, context) => {
             })),
             mode: 'payment',
             success_url: `${process.env.BASE_URL}/success?session_id={CHECKOUT_SESSION_ID}`,
-
+            cancel_url: `${process.env.BASE_URL}/cancel`, // 🔴 Добавен URL за отказ от плащане
            
             shipping_address_collection: {
                 allowed_countries: ['GB'], // Ограничаване на страните за доставка

@@ -1,6 +1,8 @@
-import React, { memo, useCallback } from 'react';
+import React, { memo, useCallback, useEffect } from 'react';
+
 
 const SecondSection = ({ choicePackage, setChoicePackage, product }) => {
+
     const handleChoiceClick = useCallback(
         (choice) => () => setChoicePackage(choice),
         [setChoicePackage]
@@ -15,7 +17,7 @@ const SecondSection = ({ choicePackage, setChoicePackage, product }) => {
                         key={i}
                         className={`package-choice ${choicePackage.package === choice.package ? 'current-choice' : ''}`}
                         onClick={handleChoiceClick(choice)}
-                     >
+                    >
                         <kbd>package: {choice.package}</kbd>
                         <span>price: &pound;{choice.price}</span>
                     </div>

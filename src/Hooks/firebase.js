@@ -30,10 +30,10 @@ export const saveProduct = async (productName, newRating,  newReview, averralRat
             'Comments': newReview,
         });
 
-        console.log("Данните са записани успешно.");
+        //console.log("Данните са записани успешно.");
         
     } catch (error) {
-        console.error("Грешка при записване:", error);
+        //console.error("Грешка при записване:", error);
     }
 };
 

@@ -8,6 +8,7 @@ import SecondSection from './SecondSection';
 import AddButton from './AddButton';
 
 const Header = ({ product, currentRating, allRatings }) => {
+
     if (!product || !product.choiceItem) {
         return <p className="error-message">⚠ Грешка: Продуктът не е намерен!</p>;
     }
@@ -20,6 +21,10 @@ const Header = ({ product, currentRating, allRatings }) => {
         original: img,
         thumbnail: img,
     })) || [];
+
+    useEffect(() => {
+        setChoicePackage(product.choiceItem[0]);
+    }, [product])
 
     useEffect(() => {
         if (!choicePackage || !choicePackage.price) return;
