@@ -1,10 +1,10 @@
-import React, { memo, useCallback, useEffect } from 'react';
+import React, { memo, useCallback } from 'react';
 
 
 const SecondSection = ({ choicePackage, setChoicePackage, product }) => {
 
     const handleChoiceClick = useCallback(
-        (choice) => () => setChoicePackage(choice),
+        (choice) => () => setChoicePackage(choice) ,
         [setChoicePackage]
     );
 

@@ -19,23 +19,27 @@ const Header = ({ product, currentRating, allRatings }) => {
 
     const images = product.pictures?.map((img) => ({
         original: img,
-        thumbnail: `${img}?w=200&h=200&fit=crop`, // миниатюра с параметри за компресия
+        thumbnail: `${img}?w=200&h=200&fit=crop`,
+        width: 800, //точни размери
+        height: 600,
     })) || [];
 
     useEffect(() => {
-        setChoicePackage(product.choiceItem[0]);
-
         if (images.length > 0) {
-            const firstImage = images[0].original; // първото изображение
+            const firstImage = images[0].original; 
             const link = document.createElement("link");
             link.rel = "preload";
             link.href = firstImage;
             link.as = "image";
-            link.type = "image/webp"; // ако използваш WebP
+            link.type = "image/webp"; 
             document.head.appendChild(link);
         }
+    }, [images]);
 
-    }, [product, images]);
+
+    useEffect(() => {
+        setChoicePackage(product.choiceItem[0]);
+    }, [product]);
 
     useEffect(() => {
         if (!choicePackage || !choicePackage.price) return;
