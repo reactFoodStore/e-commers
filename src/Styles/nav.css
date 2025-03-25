@@ -166,7 +166,7 @@
     padding: 1em;
     max-height: 50vh;
     max-width: 70em;
-    display:grid;
+    display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1em;
 
@@ -362,15 +362,16 @@
     border: none;
     border-radius: 0.2em;
     color: #eeecec;
-    
+
 }
 
 .drawer-totalPrice-info {
     text-align: center;
     padding: 0.5em;
 }
-@media (max-width: 1000px){
-    .custom-popover{
+
+@media (max-width: 1000px) {
+    .custom-popover {
         grid-template-columns: 1fr;
     }
 }
@@ -381,6 +382,15 @@
         display: flex;
         margin-right: 0.3em;
         align-self: center;
+    }
+
+    .search-bar {
+        width: 120%;
+        height: 3em;
+    }
+
+    .nav-links>li:last-child::after {
+        right: -2em;
     }
 
     .nav-links {

@@ -29,15 +29,22 @@ const Content = () => {
 
     return (
         <section className='home-page-content'>
-           
+
             <article onClick={() => setChoiceToView('dog')}>
-                <p><b>Bosch</b> –  Premium German-made dog food crafted with high-quality, natural ingredients and free from artificial additives.
-                    <Link to='/BOSCH'> read more...</Link>
-                </p>
+                <div>
+                    <p>
+                        <b>BOSCH</b> –  Premium German-made <b>dog food</b> crafted with high-quality, natural ingredients and free from artificial additives...
+                    </p>
+                    <Link to='/BOSCH'> read more</Link>
+                </div>
                 <hr />
-                <p><b>Eukanuba</b> –  High-protein dog food enriched with quality animal proteins to promote lean muscle development and an active lifestyle.
-                    <Link to='/EUCANUBA'> read more...</Link>
-                </p>
+                <div>
+                    <p>
+                        <b>EUKANUBA</b> –  High-protein <b>dog food</b> enriched with quality animal proteins to promote lean muscle development and an active lifestyle...
+                    </p>
+                    <Link to='/EUCANUBA'> read more</Link>
+                </div>
+
             </article>
 
             <TopProducts
@@ -49,13 +56,21 @@ const Content = () => {
             />
 
             <article onClick={() => setChoiceToView('dog')}>
-                <p><b>Royal Canin</b> – Specialized dog food developed through scientific research to provide precisely balanced nutrition tailored to your dog's age, breed, and specific health needs .
-                    <Link to='/ROYAL CANIN'> read more...</Link>
-                </p>
+                <div>
+                    <p>
+                        <b>ROYAL CANIN</b> – Specialized <b>dog food</b> developed through scientific research to provide precisely balanced nutrition tailored to your dog's age, breed, and specific health needs...
+                    </p>
+                    <Link to='/ROYAL CANIN'> read more</Link>
+                </div>
+
                 <hr />
-                <p><b>Wolf of Wilderness</b> – Grain dog food inspired by the natural diet of wolves. With a high meat content and a blend of wild herbs.
-                    <Link to='/WOLF OF WILDERNESS'> read more...</Link>
-                </p>
+                <div>
+                    <p>
+                        <b>WOLF OF WiILDERNESS</b> – Grain <b>dog food</b> inspired by the natural diet of wolves. With a high meat content and a blend of wild herbs...
+                    </p>
+                    <Link to='/WOLF OF WILDERNESS'> read more</Link>
+                </div>
+
             </article>
 
             <div className='brand-text'>
@@ -71,13 +86,20 @@ const Content = () => {
             />
 
             <article onClick={() => setChoiceToView('cat')}>
-                <p><b>Royal Canin</b> – Scientifically formulated cat food designed to meet the specific nutritional needs of cats based on their breed.
-                    <Link to='/ROYAL CANIN'> read more...</Link>
-                </p>
+                <div>
+                    <p>
+                        <b>ROYAL CANIN</b> – Scientifically formulated <b>cat food</b> designed to meet the specific nutritional needs of cats based on their breed...
+                    </p>
+                    <Link to='/ROYAL CANIN'> read more</Link>
+                </div>
+
                 <hr />
-                <p><b>IAMS</b> – Premium cat food enriched with essential nutrients and high-quality protein to promote healthy muscles, a strong heart, and a vibrant coat.
-                    <Link to='/IAMS'> read more...</Link>
-                </p>
+                <div>
+                    <p>
+                        <b>IAMS</b> – Premium <b>cat food</b> enriched with essential nutrients and high-quality protein to promote healthy muscles, a strong heart, and a vibrant coat...
+                    </p>
+                    <Link to='/IAMS'> read more</Link>
+                </div>
             </article>
 
             <TopProducts
@@ -89,15 +111,23 @@ const Content = () => {
             />
 
             <article onClick={() => setChoiceToView('cat')}>
-                <p><b>Eukanuba</b> – Advanced nutrition for cats, crafted with high animal protein content and vital nutrients to support lean muscles.
-                    <Link to='/EUCANUBA'> read more...</Link>
-                </p>
+                <div>
+                    <p>
+                        <b>EUKANUBA</b> – Advanced nutrition <b>for cats</b>, crafted with high animal protein content and vital nutrients to support lean muscles...
+                    </p>
+                    <Link to='/EUCANUBA'> read more</Link>
+                </div>
+
                 <hr />
-                <p><b>Purina</b> – High-quality cat food developed with veterinarians and nutritionists to support a cat’s overall health.
-                    <Link to='/PURINA'> read more...</Link>
-                </p>
+                <div>
+                    <p>
+                        <b>PURINA</b> – High-quality <b>cat food</b> developed with veterinarians and nutritionists to support a cat’s overall health...
+                    </p>
+                    <Link to='/PURINA'> read more</Link>
+                </div>
+
             </article>
-            
+
             <Tips />
 
         </section>
