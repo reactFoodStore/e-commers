@@ -46,7 +46,7 @@ const loadData = async () => {
             logo: logoBosch
         },
         {
-            name: "EUCANUBA",
+            name: "EUKANUBA",
             types: eucanubaTypes,
             logo: logoEucanuba
         },

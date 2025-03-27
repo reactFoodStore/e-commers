@@ -47,7 +47,7 @@ const loadCatData = async () => {
             logo: logoIams
         },
         {
-            name: "EUCANUBA",
+            name: "EUKANUBA",
             types: eucanubaTypes,
             logo: logoEucanuba
         },

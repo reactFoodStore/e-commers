@@ -3,7 +3,7 @@ import { doc, setDoc } from 'firebase/firestore'
 
 // current Id = 36
 
-const organicAdult = {
+const product = {
     id: 36,
 
     inStock: true,
@@ -90,9 +90,9 @@ const organicAdult = {
 // добавяне на продукт
 const onsubmitMovie = async () => {
     try {
-        const productRef = doc(db, "DogProducts", 'BOSCH', "types", organicAdult.name);
+        const productRef = doc(db, "DogProducts", 'BOSCH', "types", product.name);
 
-        await setDoc(productRef, organicAdult);
+        await setDoc(productRef, product);
 
         console.log(`Всички продукти са добавени успешно`);
 
