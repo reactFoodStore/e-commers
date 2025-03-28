@@ -24,6 +24,7 @@ const HeadComponent = ({ allDogProducts, allCatProducts, handleClassChange }) =>
                 <Link
                     key={i}
                     to={`/${item.name}`}
+                    aria-label="Product brand"
                     onClick={() => {
                         handleClassChange(type);
                         handleLinkClick();
