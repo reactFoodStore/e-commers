@@ -64,7 +64,7 @@ const SuccessPage = () => {
         {sessionData ? (
           <div>
             <hr />
-            <h4 className='notify-text'>We will notify you as soon as we have processed and shipped your order.</h4>
+            <p className='notify-text'>We will notify you as soon as we have processed and shipped your order.</p>
             <p>
               For any questions related to your order, you can contact us in the  <Link to='/contact'>contact session...</Link>
             </p>
