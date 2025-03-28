@@ -27,7 +27,7 @@ exports.handler = async (event, context) => {
             })),
             mode: 'payment',
             success_url: `${process.env.BASE_URL}/success?session_id={CHECKOUT_SESSION_ID}`,
-            cancel_url: `${process.env.BASE_URL}/cancel`, // 🔴 Добавен URL за отказ от плащане
+            cancel_url: `${process.env.BASE_URL}/cancel`, 
 
             shipping_address_collection: {
                 allowed_countries: ['GB'], // Ограничаване на страните за доставка
@@ -46,7 +46,9 @@ exports.handler = async (event, context) => {
             headers: {
                 "Set-Cookie": "secure; HttpOnly; SameSite=None; Secure", 
                 "Access-Control-Allow-Origin": process.env.BASE_URL, 
-                "Access-Control-Allow-Credentials": "true"
+                "Access-Control-Allow-Credentials": "true",
+                "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE",
+                "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Requested-With"
             },
 
             body: JSON.stringify({ id: session.id }),

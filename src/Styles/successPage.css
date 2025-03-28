@@ -42,6 +42,10 @@ hr {
     font-size: 0.8em;
 }
 
+.notify-text {
+    color: black;
+}
+
 strong {
     color: black;
     margin-right: 0.3em;
@@ -61,4 +65,3 @@ footer p {
     margin-top: 1em;
     text-align: center;
 }
-
