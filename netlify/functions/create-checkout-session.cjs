@@ -44,10 +44,11 @@ exports.handler = async (event, context) => {
         return {
             statusCode: 200,
             headers: {
-                "Set-Cookie": "secure; HttpOnly; SameSite=None",
-                "Access-Control-Allow-Origin": "*",
+                "Set-Cookie": "secure; HttpOnly; SameSite=None; Secure", 
+                "Access-Control-Allow-Origin": process.env.BASE_URL, 
                 "Access-Control-Allow-Credentials": "true"
             },
+
             body: JSON.stringify({ id: session.id }),
         };
     } catch (error) {
