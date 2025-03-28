@@ -23,7 +23,7 @@ import Cancel from './Pages/Cancel';
 
 
 function App() {
-  const location = useLocation(); // Използваме useLocation, за да следим промяната в URL-то
+  const location = useLocation(); 
 
   // Следим промените в URL и при всяка промяна поставяме фокуса върху началото на страницата
   useEffect(() => {
