@@ -120,6 +120,8 @@ const SearchBar = ({ closeMenu }) => {
         >
             <input
                 type="search"
+                name='search'
+                id='search-bar'
                 placeholder="Search"
                 className="search-bar"
                 value={currentSearch}
