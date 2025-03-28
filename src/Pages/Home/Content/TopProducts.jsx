@@ -12,6 +12,7 @@ const TopProducts = ({ title, product, setChoiceToView, choice }) => {
         const { onClick } = props;
         return (
             <button
+                aria-label="previous"
                 className={'slick-arrow-prev'}
                 onClick={onClick}
             >
@@ -24,6 +25,7 @@ const TopProducts = ({ title, product, setChoiceToView, choice }) => {
         const { onClick } = props;
         return (
             <button
+                aria-label="next"
                 className={'slick-arrow-next'}
                 onClick={onClick}
             >

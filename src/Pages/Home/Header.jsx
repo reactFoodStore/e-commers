@@ -7,8 +7,8 @@ const Header = () => {
             <main className="d-flex">
                 <div className="text-center">
                     <h1>Cat & Dog foods</h1>
-                    <h4>Welcome to Zoo Store!</h4>
-                    <h4>WE DELIVER THE BEST FOOD FOR YOUR PET</h4>
+                    <h2>Welcome to Zoo Store!</h2>
+                    <h3>WE DELIVER THE BEST FOOD FOR YOUR PET</h3>
                     <h4>Free shipping across the UK on all items!</h4>
                     
                 </div>
