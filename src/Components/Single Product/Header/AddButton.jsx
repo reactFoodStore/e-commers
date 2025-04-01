@@ -9,8 +9,6 @@ const AddButton = React.memo(({ product, choicePackage, quantity, totalPrice }) 
     const [api, contextHolder] = notification.useNotification();
     const { cart, setCart } = useContext(DataContext);
 
-    console.log(choicePackage);
-
     const openNotificationWithIcon = useCallback((type) => {
         api[type]({
             message: 'Cart',

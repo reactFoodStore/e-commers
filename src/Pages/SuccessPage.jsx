@@ -32,7 +32,7 @@ const SuccessPage = () => {
   }, [sessionId]);
 
 
-  console.log(sessionData);
+  //console.log(sessionData);
 
 
   return (
