@@ -23,11 +23,13 @@ const product = {
     choiceItem: [
         {
             package: '11.5kg',
-            price: 44.09
+            price: 44.09,
+            stock: true
         },
         {
             package: "Economy Pack: 2 x 11.5kg",
-            price: 86.49
+            price: 86.49,
+            stock: true
         }
     ],
 

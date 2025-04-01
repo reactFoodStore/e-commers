@@ -9,6 +9,8 @@ const AddButton = React.memo(({ product, choicePackage, quantity, totalPrice }) 
     const [api, contextHolder] = notification.useNotification();
     const { cart, setCart } = useContext(DataContext);
 
+    console.log(choicePackage);
+
     const openNotificationWithIcon = useCallback((type) => {
         api[type]({
             message: 'Cart',
@@ -60,17 +62,17 @@ const AddButton = React.memo(({ product, choicePackage, quantity, totalPrice }) 
             <button
                 className='add-button'
                 onClick={addToCart}
-                disabled={!product.inStock}
-                style={{ backgroundColor: product.inStock ? "" : 'red' }}
+                disabled={!product.inStock || !choicePackage.stock}
+                style={{ backgroundColor: product.inStock ? choicePackage.stock? "" : 'red' : 'red' }}
             >
-                {product.inStock ? 'Add to Cart' : 'Out of stock'}
+                {product.inStock ? choicePackage.stock ? 'Add to Cart' : 'Out of stock' : 'Out of stock'}
                 <MdAddShoppingCart className='button-icon' />
             </button>
             <div className="delivery-info-text">
                 <span><CiDeliveryTruck /></span>
                 <p >  free delivery: 3-5 working days</p>
             </div>
-         
+
         </>
     );
 });

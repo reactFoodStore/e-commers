@@ -9,7 +9,7 @@ const PrivacyPolicy = () => {
     <>
       <section className="privacy-policy">
         <h1>Privacy Policy</h1>
-        <p className="updates"><strong>Last updated:</strong> 26.04.2025</p>
+        <p className="updates"><strong>Last updated:</strong> 01.04.2025</p>
 
         <h2>Introduction</h2>
         <p>Welcome to <strong>Zoo Store</strong>!<br />
