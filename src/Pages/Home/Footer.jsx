@@ -21,7 +21,7 @@ const Footer = () => {
                     <img src={logoamerican} alt="logo" loading='lazy' width={30} height={20} />
                     <img src={logodiscover} alt="logo" loading='lazy' width={30} height={25} />
                     <img src={logomasterCard} alt="logo" loading='lazy' width={30} height={20} />
-                    <img src={logopaypal} alt="logo" loading='lazy' width={30} height={20} />
+                    {/*<img src={logopaypal} alt="logo" loading='lazy' width={30} height={20} />*/}
                 </div>
 
             </section>
