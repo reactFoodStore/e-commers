@@ -29,7 +29,7 @@ const Header = ({ product, currentRating, allRatings }) => {
         if (images.length > 0) {
             images.forEach(img => {
                 const link = document.createElement("link");
-                link.rel = "preload";
+                //link.rel = "preload";
                 link.href = img.original;
                 link.as = "image";
                 link.type = "image/webp";
