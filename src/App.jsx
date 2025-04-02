@@ -25,7 +25,7 @@ import Maintenance from './Pages/Maintenance';
 
 function App() {
   const location = useLocation();
-  const [maintenance, setMaintenance] = useState(false)
+  const [maintenance, setMaintenance] = useState(false)//старт и стоп на сайта
   // Следим промените в URL и при всяка промяна поставяме фокуса върху началото на страницата
   useEffect(() => {
     // Скролиране до началото на страницата

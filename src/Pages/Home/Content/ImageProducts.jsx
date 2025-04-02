@@ -14,7 +14,7 @@ const ImageProducts = ({ setChoiceToView }) => {
                 <div className="dog-links" onClick={() => setChoiceToView('dog')}>
 
                     <Link to='/BOSCH' ><img src={logoBosh} alt="brand" loading='lazy' /></Link>
-                    <Link to='/EUCANUBA'> <img src={logoEukanuba} alt="brand" loading='lazy' /></Link>
+                    <Link to='/EUKANUBA'> <img src={logoEukanuba} alt="brand" loading='lazy' /></Link>
                     <Link to='/ROYAL CANIN'><img src={logoRoyal} alt="brand" loading='lazy' /></Link>
                     <Link to='/WOLF OF WILDERNESS'> <img src={logoWolf} alt="brand" loading='lazy' /></Link>
 
@@ -26,7 +26,7 @@ const ImageProducts = ({ setChoiceToView }) => {
                     
                     <Link to='/ROYAL CANIN'> <img src={logoRoyal} alt="brand" loading='lazy' /></Link>
                     <Link to='/IAMS'><img src={logoIams} alt="brand" loading='lazy' /></Link>
-                    <Link to='/EUCANUBA'> <img src={logoEukanuba} alt="brand" loading='lazy' /></Link>
+                    <Link to='/EUKANUBA'> <img src={logoEukanuba} alt="brand" loading='lazy' /></Link>
                     <Link to='/PURINA' ><img src={logoPurina} alt="brand" loading='lazy' /></Link>
                 </div>
             </section>

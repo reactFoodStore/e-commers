@@ -17,7 +17,7 @@ const SecondSection = ({ choicePackage, setChoicePackage, product }) => {
 
                     <div
                         key={i}
-                        className={`package-choice ${choicePackage.package === choice.package ? 'current-choice' : ''}`}
+                        className={`package-choice ${choicePackage.package === choice.package ? choicePackage.stock? 'current-choice':'current-choice-none' : ''}`}
                         onClick={handleChoiceClick(choice)}
                     >
                         <kbd>package: {choice.package}</kbd>
