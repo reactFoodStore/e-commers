@@ -10,7 +10,7 @@ export default defineConfig({
     viteCompression({ algorithm: 'brotliCompress', ext: '.br' })
   ],
   build: {
-    sourcemap: true,
+    sourcemap: false,
     rollupOptions: {
       output: {
         manualChunks: undefined, // Избягва проблеми с разделянето на код
