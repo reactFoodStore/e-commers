@@ -1,24 +1,46 @@
-require('dotenv').config();  // За да заредим ключовете от .env файла
-const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY); // Използваме Stripe секретния ключ от .env
-const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET;  // Използваме webhook секретния ключ от .env
+require('dotenv').config();
+const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 
-module.exports = (req, res) => {
-    const sig = req.headers['stripe-signature'];
+const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
-    let event;
+exports.handler = async function (event, context) {
+    if (event.httpMethod !== 'POST') {
+        return {
+            statusCode: 405,
+            body: 'Method Not Allowed',
+        };
+    }
+
+    const sig = event.headers['stripe-signature'];
+    let body = event.body;
+
+    // Netlify може да подава тялото като base64 — декодиране:
+    if (event.isBase64Encoded) {
+        body = Buffer.from(body, 'base64').toString('utf8');
+    }
+
+    let stripeEvent;
 
     try {
-        event = stripe.webhooks.constructEvent(req.body, sig, endpointSecret);
+        stripeEvent = stripe.webhooks.constructEvent(body, sig, endpointSecret);
     } catch (err) {
-        console.log(`Webhook error: ${err.message}`);
-        return res.status(400).send(`Webhook error: ${err.message}`);
+        console.log(`⚠️  Webhook error: ${err.message}`);
+        return {
+            statusCode: 400,
+            body: `Webhook error: ${err.message}`,
+        };
     }
 
-    // Обработване на събитията от Stripe
-    if (event.type === 'checkout.session.completed') {
-        const session = event.data.object;
-        console.log(`Payment for session ${session.id} was successful.`);
+    // Обработка на събития
+    if (stripeEvent.type === 'checkout.session.completed') {
+        const session = stripeEvent.data.object;
+        console.log(`✅ Плащане успешно за session: ${session.id}`);
+        // Тук можеш да добавиш още логика (имейл, база, и т.н.)
     }
 
-    res.status(200).json({ received: true });
+    return {
+        statusCode: 200,
+        body: JSON.stringify({ received: true }),
+    };
 };
+
