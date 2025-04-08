@@ -40,7 +40,7 @@ const Cookie = () => {
             buttonText="Accept"
             cookieName="user-consent"
             expires={14}  // Съгласие за 14 дни
-            onAccept={handleAccept}  // Използваме новата функция
+            onAccept={handleAccept} 
             onDecline={() => setCookie('user-consent', 'declined')}
             declineButtonText="No, thanks"
             enableDeclineButton
