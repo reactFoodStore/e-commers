@@ -34,8 +34,46 @@ exports.handler = async function (event, context) {
     // Обработка на събития
     if (stripeEvent.type === 'checkout.session.completed') {
         const session = stripeEvent.data.object;
-        console.log(`✅ Плащане успешно за session: ${session.id}`);
-        // Тук можеш да добавиш още логика (имейл, база, и т.н.)
+
+        const lineItems = await stripe.checkout.sessions.listLineItems(session.id, { limit: 10 });
+
+        const items = lineItems.data
+            .map(item => `${item.quantity} x ${item.description}`)
+            .join('\n');
+
+        // 🏠 Адрес за доставка (ако съществува)
+        const addressObj = session.shipping_details?.address;
+        const shippingAddress = addressObj
+            ? `${addressObj.line1 || ''}, ${addressObj.line2 || ''}\n${addressObj.postal_code || ''} ${addressObj.city || ''}\n${addressObj.state || ''}, ${addressObj.country || ''}`
+            : 'Няма адрес';
+
+        const payload = {
+            access_key: process.env.WEB3FORMS_ACCESS_KEY,
+            subject: `✅ Успешно плащане | Session ID: ${session.id}`,
+            name: session.customer_details?.name || "Неизвестно",
+            email: session.customer_details?.email || "Няма имейл",
+            message: `
+            🧍‍♂️ Име на клиент: ${session.customer_details?.name || "Неизвестно"}
+            📧 Имейл: ${session.customer_details?.email || "Няма"}
+
+            🛒 Поръчани продукти:
+            ${items}
+
+            🏠 Адрес за доставка:
+            ${shippingAddress}
+
+            💳 Общо платено: ${(session.amount_total / 100).toFixed(2)} ${session.currency.toUpperCase()}
+            `
+        };
+
+        await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
     }
 
     return {
