@@ -55,13 +55,10 @@ exports.handler = async function (event, context) {
             message: `
             🧍‍♂️ Име на клиент: ${session.customer_details?.name || "Неизвестно"}
             📧 Имейл: ${session.customer_details?.email || "Няма"}
-
             🛒 Поръчани продукти:
             ${items}
-
             🏠 Адрес за доставка:
             ${shippingAddress}
-
             💳 Общо платено: ${(session.amount_total / 100).toFixed(2)} ${session.currency.toUpperCase()}
             `
         };
