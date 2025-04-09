@@ -40,9 +40,9 @@ function App() {
 
   return (
     maintenance ?
-      <Maintenance />
+      (<Maintenance />)
       :
-      <DataProvider>
+      (<DataProvider>
         <Cookie />
         <GoogleAnalytics />
         <PageViewTracker />
@@ -66,7 +66,7 @@ function App() {
           </Route>
         </Routes>
 
-      </DataProvider>
+      </DataProvider>)
   );
 }
 
