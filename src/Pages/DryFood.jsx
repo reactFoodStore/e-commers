@@ -5,23 +5,26 @@ import TopProducts from "@/Pages/Home/Content/TopProducts";
 import useResultWithRating from '@/Hooks/ResultWithRating';
 import DataContex from '../context/DataContext'
 import SingleTopProduct from './Home/Content/SingleTopProduct';
+import { useParams } from 'react-router-dom';
 
 const DryFood = () => {
     const { choiceToView, setChoiceToView, allCatProducts, allDogProducts } = useContext(DataContex)
     const { allProductRating, loadRating } = useLoadData()
     const { filteredResult } = useResultWithRating(1)
     const [product, setProduct] = useState(null)
-
+    const type = useParams()
 
     useEffect(() => {
         loadRating()
+        console.log(type.type);
+        
     }, [])
 
     useEffect(() => {
         setProduct(() => {
-            if (choiceToView === 'dog') {
+            if (type.type === 'dog') {
                 return filteredResult(allDogProducts)
-            } else if (choiceToView === 'cat') {
+            } else if (type.type === 'cat') {
                 return filteredResult(allCatProducts)
             } else {
                 return null
@@ -31,7 +34,7 @@ const DryFood = () => {
 
     return (
         <>
-         <h3 className='dry-food-title'>Dry {choiceToView} food</h3>
+            <h3 className='dry-food-title'>Dry {choiceToView} food</h3>
             <div className='dry-food-container'>
 
                 {product?.map((product) => {
@@ -49,7 +52,7 @@ const DryFood = () => {
                 })}
             </div>
         </>
-       
+
     );
 }
 

@@ -61,7 +61,7 @@ function App() {
             <Route path='/terms-of-service' element={<TermsOfService />} />
             <Route path='/dog-tips' element={<DogTips />} />
             <Route path='/cat-tips' element={<CatTips />} />
-            <Route path='/dry-food' element={<DryFood />} />
+            <Route path='/:type/dry-food' element={<DryFood />} />
             <Route path='/cancel' element={<Cancel />} />
           </Route>
         </Routes>

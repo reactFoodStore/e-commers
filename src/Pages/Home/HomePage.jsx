@@ -21,14 +21,14 @@ const HomePage = () => {
             </main>
 
             <section className="dog-cat-links">
-                <Link to={`/dry-food`} onClick={() => setChoiceToView('cat')} >
+                <Link to='/cat/dry-food' onClick={() => setChoiceToView('cat')} >
                     <div className="cat-link" >
                         <img src="https://i.ibb.co/FbhJb4wJ/cat-Link-2.webp" alt="Selection of dry cat food" loading='lazy' />
                         <p>Dry Cat Food</p>
                     </div>
                 </Link>
 
-                <Link to='/dry-food' onClick={() => setChoiceToView('dog')}>
+                <Link to='/dog/dry-food' onClick={() => setChoiceToView('dog')}>
                     <div className="dog-link" >
                         <p>Dry Dog Food</p>
                         <img src="https://i.ibb.co/4w8srSpk/dog.webp" alt="Selection of dry dog food" loading='lazy' />
