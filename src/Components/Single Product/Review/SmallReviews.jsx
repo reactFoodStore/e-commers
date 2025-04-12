@@ -3,6 +3,8 @@ import StarRatings from 'react-star-ratings';
 import { useNavigate, useParams } from "react-router-dom";
 import { useContext } from 'react';
 import DataContext from '@/context/DataContext';
+import xssProtect from '../../Utils/xssProtect';
+import '@/Styles/productReview.css'
 
 const SmallReviews = ({ reviews }) => {
     const { allDogProducts, allCatProducts, choiceToView } = useContext(DataContext);
@@ -43,7 +45,7 @@ const SmallReviews = ({ reviews }) => {
                 [...reviews].reverse().slice(0, 5).map((item, i) =>
                     <main key={i} className='section-single-review'>
                         <span>{item.date}</span><hr className='vertical-line' />
-                        <span>{item.name}</span>
+                        <span dangerouslySetInnerHTML={{ __html: xssProtect(item.name) }} />
                         <br />
                         <StarRatings
                             rating={item.rating}
@@ -53,10 +55,11 @@ const SmallReviews = ({ reviews }) => {
                             starDimension="0.7em"
                             starSpacing="0.3px"
                         />
-                        <p>{item.comment}</p>
+                        <p dangerouslySetInnerHTML={{ __html: xssProtect(item.comment) }} />
                     </main>
                 )
             }
+
             {reviews.length > 4 &&
                 <span onClick={handleNavigate} className="navigation-review">
                     View all reviews for this product...
