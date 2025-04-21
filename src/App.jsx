@@ -1,5 +1,5 @@
 import { Route, Routes, useLocation } from 'react-router-dom';
-import { useEffect, useState, lazy, Suspense } from 'react';
+import { useEffect, useState, lazy } from 'react';
 import { DataProvider } from '@/context/DataContext';
 import './App.css';
 import Layout from '../src/Pages/Layout/Layout';
@@ -42,26 +42,25 @@ function App() {
       <GoogleAnalytics />
       <PageViewTracker />
 
-      <Suspense fallback={<div style={{ padding: '2rem', textAlign: 'center' }}>Loading...</div>}>
-        <Routes>
-          <Route path='/' element={<Layout />}>
-            <Route index element={<HomePage />} />
-            <Route path='/:brand' element={<SingleBrandPage />} />
-            <Route path='/:brand/:id' element={<SingleProduct />} />
-            <Route path='/about' element={<About />} />
-            <Route path='/contact' element={<Contact />} />
-            <Route path='/success' element={<SuccessPage />} />
-            <Route path='/:brand/:id/reviews' element={<ProductReviews />} />
-            <Route path='/privacy-policy' element={<PrivacyPolicy />} />
-            <Route path='/return' element={<ReturnPage />} />
-            <Route path='/terms-of-service' element={<TermsOfService />} />
-            <Route path='/dog-tips' element={<DogTips />} />
-            <Route path='/cat-tips' element={<CatTips />} />
-            <Route path='/:type/dry-food' element={<DryFood />} />
-            <Route path='/cancel' element={<Cancel />} />
-          </Route>
-        </Routes>
-      </Suspense>
+      <Routes>
+        <Route path='/' element={<Layout />}>
+          <Route index element={<HomePage />} />
+          <Route path='/:brand' element={<SingleBrandPage />} />
+          <Route path='/:brand/:id' element={<SingleProduct />} />
+          <Route path='/about' element={<About />} />
+          <Route path='/contact' element={<Contact />} />
+          <Route path='/success' element={<SuccessPage />} />
+          <Route path='/:brand/:id/reviews' element={<ProductReviews />} />
+          <Route path='/privacy-policy' element={<PrivacyPolicy />} />
+          <Route path='/return' element={<ReturnPage />} />
+          <Route path='/terms-of-service' element={<TermsOfService />} />
+          <Route path='/dog-tips' element={<DogTips />} />
+          <Route path='/cat-tips' element={<CatTips />} />
+          <Route path='/:type/dry-food' element={<DryFood />} />
+          <Route path='/cancel' element={<Cancel />} />
+        </Route>
+      </Routes>
+
     </DataProvider>
   );
 }
