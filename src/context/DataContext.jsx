@@ -96,8 +96,7 @@ export const DataProvider = ({ children }) => {
         return <div className="loading-container">
             <Navbar isLoading={isLoading} />
             <Header />
-            <h1>Welcome to Zoo Store</h1>
-            <h3> The best food for your pet.</h3>
+          
             <div className="spinner"></div>
         </div>;
     }
