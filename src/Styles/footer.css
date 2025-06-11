@@ -59,7 +59,7 @@
     margin-bottom: 0.3em;
 }
 
-.copyright-conten {
+.copyright-content {
     width: 80%;
     color: rgb(112, 112, 112);
     position: absolute;
@@ -72,6 +72,7 @@
     p {
         font-size: 0.7em;
         letter-spacing: 0.1em;
+        text-align: center;
     }
 }
 

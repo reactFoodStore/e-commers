@@ -36,7 +36,7 @@ const Footer = () => {
 
 
 
-            <main className='copyright-conten'>
+            <main className='copyright-content'>
                 <p>&copy; Zoo Store {year}</p>
             </main>
         </footer>
