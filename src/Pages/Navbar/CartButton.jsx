@@ -5,6 +5,7 @@ import { Drawer, notification } from 'antd'; // Импортираме notificat
 import CartItems from "./CartItems";
 import { loadStripe } from '@stripe/stripe-js';
 import { Link } from 'react-router-dom';
+import { Badge, Space } from 'antd';
 
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
 
@@ -75,8 +76,12 @@ const CartButton = ({ cart, setCart }) => {
                     <FaShoppingCart className="nav-cart-icon" />
                 ) : (
                     <>
-                        <FaCartArrowDown className="nav-cart-icon" />
-                        <p>{cart.length}</p>
+                        <Space size="middle" >
+                            <Badge count={cart.length}>
+                                <FaCartArrowDown className="nav-cart-icon" size={28} />
+                            </Badge>
+
+                        </Space>
                     </>
                 )}
             </div>
