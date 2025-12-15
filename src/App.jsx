@@ -7,6 +7,7 @@ import Cookie from './Cookie/Cookie';
 import GoogleAnalytics from './Cookie/GoogleAnalytics';
 import PageViewTracker from './Cookie/PageViewTracker';
 import Maintenance from './Pages/Maintenance';
+import { FloatButton } from 'antd';
 
 // Lazy-loaded компоненти
 const HomePage = lazy(() => import('@/Pages/Home/HomePage'));
@@ -60,7 +61,7 @@ function App() {
           <Route path='/cancel' element={<Cancel />} />
         </Route>
       </Routes>
-
+        <FloatButton.BackTop visibilityHeight={350} />
     </DataProvider>
   );
 }
