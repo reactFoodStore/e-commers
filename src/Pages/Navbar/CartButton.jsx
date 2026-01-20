@@ -73,14 +73,13 @@ const CartButton = ({ cart, setCart }) => {
         <>
             <div className="cart-info" onClick={showDrawer} >
                 {cart.length === 0 ? (
-                    <FaShoppingCart className="nav-cart-icon" />
+                    <FaShoppingCart className="nav-cart-icon" size={20}/>
                 ) : (
                     <>
                         <Space size="middle" >
-                            <Badge count={cart.length}>
-                                <FaCartArrowDown className="nav-cart-icon" size={28} />
+                            <Badge count={cart.length} size="small" >
+                                <FaShoppingCart className="nav-cart-icon" size={21} />
                             </Badge>
-
                         </Space>
                     </>
                 )}
