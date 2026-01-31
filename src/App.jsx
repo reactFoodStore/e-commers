@@ -27,7 +27,7 @@ const Cancel = lazy(() => import('./Pages/Cancel'));
 
 function App() {
   const location = useLocation();
-  const [maintenance, setMaintenance] = useState(false); // старт и стоп на сайта
+  const [maintenance, setMaintenance] = useState(true); // старт и стоп на сайта
 
   useEffect(() => {
     window.scrollTo(0, 0);
