@@ -1,6 +1,9 @@
-const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+import "dotenv/config";
+import Stripe from "stripe";
 
-exports.handler = async (event) => {
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+
+export const handler = async (event) => {
     try {
         const sessionId = event.queryStringParameters?.session_id;
 
