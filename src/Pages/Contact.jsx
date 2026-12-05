@@ -29,6 +29,7 @@ const Contact = () => {
             });
             return;
         }
+        
 
         if (!isValidEmail(trimmedEmail)) {
             Swal.fire({
