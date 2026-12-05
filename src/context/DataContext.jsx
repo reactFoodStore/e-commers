@@ -17,8 +17,12 @@ export const DataProvider = ({ children }) => {
     const [currentCartState, setCurrentCartState] = useState(0)
 
     const [choiceToView, setChoiceToView] = useState(() => {
-        return JSON.parse(sessionStorage.getItem("choiceToView")) || '';
-        // Ако няма записано, остава празно - избор на вид продукт за раглеждане
+        try {
+            return JSON.parse(sessionStorage.getItem("choiceToView")) || '';
+        } catch {
+            sessionStorage.removeItem("choiceToView");
+            return '';
+        }
     });
 
     //  Възстановява cart от sessionStorage при първоначално зареждане
@@ -57,37 +61,38 @@ export const DataProvider = ({ children }) => {
 
     // Зареждаме продуктите
     useEffect(() => {
-        const storedDogData = sessionStorage.getItem("allDogProducts"); // взема dogProducts
-        const storedCatData = sessionStorage.getItem("allCatProducts"); // взема CatProducts
+        const storedDogData = sessionStorage.getItem("allDogProducts");
+        const storedCatData = sessionStorage.getItem("allCatProducts");
 
         if (storedDogData && storedCatData) {
-            setAllCatProducts(JSON.parse(storedCatData))
-            setAllDogProducts(JSON.parse(storedDogData));
-            setIsLoading(false);
-        } else {
-            const fetchData = async () => {
+            try {
+                const dogProducts = JSON.parse(storedDogData);
+                const catProducts = JSON.parse(storedCatData);
+                setAllCatProducts(catProducts);
+                setAllDogProducts(dogProducts);
+                setIsLoading(false);
+                return;
+            } catch {
+                sessionStorage.removeItem("allDogProducts");
+                sessionStorage.removeItem("allCatProducts");
+            }
+        }
+
+        const fetchData = async () => {
+            try {
                 const dogProducts = await DogProducts();
                 const catProducts = await CatProducts();
                 sessionStorage.setItem("allDogProducts", JSON.stringify(dogProducts));
                 sessionStorage.setItem("allCatProducts", JSON.stringify(catProducts));
                 setAllDogProducts(dogProducts);
                 setAllCatProducts(catProducts);
+            } catch (error) {
+                console.error("Error loading store products:", error);
+            } finally {
                 setIsLoading(false);
-                //Следим размера на данните - max - 5мб 
-                /*
-                     const dogData= JSON.stringify(dogProducts);
-                     const catData = JSON.stringify(catProducts)
-                     const dataDog = new Blob([dogData])
-                     const dataCat = new Blob([catData])
-                     const dogSize = dataDog.size /(1024 *1024)
-                     const catSize = dataCat.size /(1024 *1024)
-                     console.log(catSize);
-                     console.log(dogSize);
-               */
-
-            };
-            fetchData();
-        }
+            }
+        };
+        fetchData();
 
     }, []);
 

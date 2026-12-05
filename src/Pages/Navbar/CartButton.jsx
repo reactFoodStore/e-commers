@@ -13,6 +13,7 @@ const CartButton = ({ cart, setCart }) => {
     const [openDrawer, setOpenDrawer] = useState(false);
     const [totalPrice, setTotalPrice] = useState(0);
     const [agreedToTerms, setAgreedToTerms] = useState(false); // Добавяме състояние за чекбокса
+    const [isCheckingOut, setIsCheckingOut] = useState(false);
 
     useEffect(() => {
         const price = cart.reduce((total, item) => {
@@ -41,30 +42,37 @@ const CartButton = ({ cart, setCart }) => {
             return;
         }
 
-        let currentUrl = window.location.href;
-        localStorage.setItem('url', currentUrl)
+        setIsCheckingOut(true);
+        localStorage.setItem(
+            'url',
+            `${window.location.pathname}${window.location.search}${window.location.hash}`
+        );
 
-        const stripe = await stripePromise;
-        const totalAmount = Math.round(parseFloat(totalPrice) * 100); // конвертиране в центове
+        try {
+            const stripe = await stripePromise;
+            const response = await fetch('/.netlify/functions/create-checkout-session', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ items: cart }),
+            });
+            const session = await response.json();
 
-        const response = await fetch('/.netlify/functions/create-checkout-session', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                items: cart,
-                totalAmount,
-            }),
-        });
-
-        const session = await response.json();
-
-        if (session.id) {
-            const { error } = await stripe.redirectToCheckout({ sessionId: session.id });
-            if (error) {
-                console.error('Stripe Checkout Error:', error);
+            if (!response.ok || !session.id) {
+                throw new Error(session.error || 'Unable to start checkout');
             }
-        } else {
-            console.error("No session ID returned:", session);
+
+            const { error } = await stripe.redirectToCheckout({ sessionId: session.id });
+            if (error) throw error;
+        } catch (error) {
+            console.error('Stripe Checkout Error:', error);
+            notification.error({
+                message: 'Checkout failed',
+                description: 'Please try again in a moment.',
+                placement: 'topRight',
+                duration: 3,
+            });
+        } finally {
+            setIsCheckingOut(false);
         }
     };
 
@@ -105,8 +113,9 @@ const CartButton = ({ cart, setCart }) => {
                             <button
                                 className="purchase-drawer-button"
                                 onClick={handlePurchase}
+                                disabled={isCheckingOut}
                             >
-                                Proces to Pay
+                                {isCheckingOut ? 'Processing...' : 'Proceed to Pay'}
                             </button>
                         )}
                     </div>

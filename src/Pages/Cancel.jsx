@@ -3,14 +3,14 @@ import { Link } from 'react-router-dom';
 import '../Styles/cancel.css'
 
 const Cancel = () => {
-    const [url, setUrl] = useState('')
+    const [url, setUrl] = useState('/')
 
     useEffect(()=>{
        const loadUrl = localStorage.getItem('url')
-       if(loadUrl){
+       if(loadUrl && loadUrl.startsWith('/')){
         setUrl(loadUrl)
-        localStorage.removeItem('url')
        }
+       localStorage.removeItem('url')
     },[])
 
 

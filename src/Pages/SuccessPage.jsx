@@ -29,7 +29,7 @@ const SuccessPage = () => {
     };
 
     fetchSession();
-  }, [sessionId]);
+  }, [sessionId, setCart]);
 
 
   //console.log(sessionData);

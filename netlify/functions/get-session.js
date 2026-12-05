@@ -2,9 +2,9 @@ const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 
 exports.handler = async (event) => {
     try {
-        const sessionId = event.queryStringParameters.session_id;
+        const sessionId = event.queryStringParameters?.session_id;
 
-        if (!sessionId) {
+        if (!sessionId || !/^cs_(test_|live_)?[A-Za-z0-9]+$/.test(sessionId)) {
             return { statusCode: 400, body: JSON.stringify({ error: "Missing session_id" }) };
         }
 
@@ -12,7 +12,11 @@ exports.handler = async (event) => {
 
         return {
             statusCode: 200,
-            body: JSON.stringify(session),
+            body: JSON.stringify({
+                payment_status: session.payment_status,
+                amount_total: session.amount_total,
+                payment_intent: session.payment_intent,
+            }),
         };
     } catch (error) {
         return {

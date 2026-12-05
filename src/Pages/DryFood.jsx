@@ -16,8 +16,6 @@ const DryFood = () => {
 
     useEffect(() => {
         loadRating()
-        console.log(type.type);
-        
     }, [])
 
     useEffect(() => {
@@ -30,7 +28,7 @@ const DryFood = () => {
                 return null
             }
         })
-    }, [allProductRating, choiceToView]);
+    }, [allProductRating, choiceToView, allCatProducts, allDogProducts, type.type]);
 
     return (
         <>
